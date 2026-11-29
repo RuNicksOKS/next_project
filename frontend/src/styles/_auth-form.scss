@@ -1,0 +1,38 @@
+// 로그인 / 회원가입 / 비밀번호 찾기 폼 공통 스타일
+@use "variables" as v;
+
+@mixin base {
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .logo {
+    margin-bottom: v.$space-lg;
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .submit {
+    margin-top: v.$space-sm;
+  }
+
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: v.$space-sm;
+    margin-top: v.$space-md;
+    font-size: 14px;
+
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+}

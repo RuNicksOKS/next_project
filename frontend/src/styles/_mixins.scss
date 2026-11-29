@@ -1,0 +1,5 @@
+@use "breakpoints" as bp;
+
+@mixin tablet { @media (min-width: bp.$bp-tablet) { @content; } }
+@mixin pc { @media (min-width: bp.$bp-pc) { @content; } }
+@mixin flex-center { display: flex; align-items: center; justify-content: center; }

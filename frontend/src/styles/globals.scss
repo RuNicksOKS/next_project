@@ -1,0 +1,4 @@
+@use "variables" as v;
+@use "reset";
+
+body { background: v.$color-bg; color: v.$color-text; font-family: v.$font-base; }

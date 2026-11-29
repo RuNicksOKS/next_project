@@ -1,0 +1,8 @@
+// 모바일 스타일 (기본)
+@use "auth-form";
+
+@include auth-form.base;
+
+.pcOnly {
+  display: none;
+}

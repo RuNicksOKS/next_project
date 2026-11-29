@@ -1,0 +1,31 @@
+// PC (1024px 이상): 비주얼 영역 + 카드 2단 구성
+@use "variables" as v;
+@use "mixins" as m;
+
+@include m.pc {
+  .container {
+    gap: 32px;
+  }
+
+  .visual {
+    @include m.flex-center;
+    align-self: center;
+    width: 440px;
+    height: 520px;
+    border-radius: 12px;
+    background: v.$color-auth-visual;
+    color: v.$color-auth-line;
+  }
+
+  .icon {
+    width: 140px;
+    height: 140px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 520px;
+  }
+}

@@ -1,0 +1,13 @@
+// 태블릿 (768px 이상): 중앙 카드
+@use "variables" as v;
+@use "mixins" as m;
+
+@include m.tablet {
+  .card {
+    max-width: 400px;
+    padding: 48px 40px;
+    border: 2px solid v.$color-auth-line;
+    border-radius: 12px;
+    background: v.$color-auth-surface;
+  }
+}
