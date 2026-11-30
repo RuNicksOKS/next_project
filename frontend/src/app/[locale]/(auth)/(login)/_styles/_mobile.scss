@@ -1,0 +1,18 @@
+// 모바일 스타일 (기본)
+@use "auth-form";
+@use "variables" as v;
+
+@include auth-form.base;
+
+// 로그인 실패 안내 문구
+.error {
+  color: v.$color-auth-error;
+  font-size: 14px;
+  text-align: center;
+}
+
+// 로그인 성공 안내 문구
+.message {
+  font-weight: 600;
+  text-align: center;
+}

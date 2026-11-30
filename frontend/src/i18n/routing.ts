@@ -5,6 +5,6 @@ import { defaultLocale, locales } from "./config";
 export const routing = defineRouting({
   locales,
   defaultLocale,
-  // 기본 언어(ko)는 접두사 없이(/register), 그 외는 접두사 포함(/ja/register, /en/register)
-  localePrefix: "as-needed",
+  // 모든 언어를 URL에 접두사로 표시(/ko/register, /ja/register, /en/register)
+  localePrefix: "always",
 });

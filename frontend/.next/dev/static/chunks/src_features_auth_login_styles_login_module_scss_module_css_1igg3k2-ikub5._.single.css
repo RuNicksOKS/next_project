@@ -1,0 +1,36 @@
+/* [project]/src/features/auth/login/styles/login.module.scss.module.css [app-client] (css) */
+.login-module-scss-module__4gE15G__container {
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+
+.login-module-scss-module__4gE15G__logo {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.login-module-scss-module__4gE15G__form {
+  flex-direction: column;
+  gap: 12px;
+  display: flex;
+}
+
+.login-module-scss-module__4gE15G__submit {
+  margin-top: 8px;
+}
+
+.login-module-scss-module__4gE15G__links {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  display: flex;
+}
+
+.login-module-scss-module__4gE15G__links a:hover {
+  text-decoration: underline;
+}
+
+/*# sourceMappingURL=src_features_auth_login_styles_login_module_scss_module_css_1igg3k2-ikub5._.single.css.map*/

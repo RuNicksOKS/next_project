@@ -1,0 +1,6 @@
+{
+  "/[locale]/(auth)/(login)/page": "app/[locale]/(auth)/(login)/page.js",
+  "/[locale]/(auth)/forgot-password/page": "app/[locale]/(auth)/forgot-password/page.js",
+  "/[locale]/(auth)/login-success/page": "app/[locale]/(auth)/login-success/page.js",
+  "/[locale]/(auth)/register/page": "app/[locale]/(auth)/register/page.js"
+}

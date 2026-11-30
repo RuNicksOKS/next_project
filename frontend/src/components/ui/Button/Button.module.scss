@@ -2,21 +2,38 @@
 
 .button {
   width: 100%;
-  height: 44px;
+  height: 48px;
   padding: 0 v.$space-md;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: v.$color-auth-primary;
   color: #fff;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(v.$color-auth-primary, 0.25);
   cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
 
   &:hover {
-    filter: brightness(1.1);
+    background: v.$color-auth-primary-hover;
+  }
+
+  &:active {
+    box-shadow: 0 2px 6px rgba(v.$color-auth-primary, 0.2);
+    transform: translateY(1px);
   }
 
   &:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid v.$color-auth-focus;
     outline-offset: 2px;
+  }
+
+  // 비활성 상태: 흐리게 표시하고 누르는 효과를 제거
+  &:disabled {
+    background: v.$color-auth-muted;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }

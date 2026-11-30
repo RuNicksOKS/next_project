@@ -1,0 +1,60 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[3]!./node_modules/next/dist/build/webpack/loaders/resolve-url-loader/index.js??ruleSet[1].rules[14].oneOf[7].use[4]!./node_modules/next/dist/compiled/sass-loader/cjs.js??ruleSet[1].rules[14].oneOf[7].use[5]!./src/components/layout/AuthLayout/styles/AuthLayout.module.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.AuthLayout_container__mJ9GX {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: #0f0f10;
+  color: #f5f5f5;
+  color-scheme: dark;
+}
+
+.AuthLayout_visual__ux6Uo {
+  display: none;
+}
+
+.AuthLayout_card__KO8ER {
+  width: 100%;
+  max-width: 360px;
+}
+
+@media (min-width: 768px) {
+  .AuthLayout_card__KO8ER {
+    max-width: 400px;
+    padding: 48px 40px;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    background: #1c1d1f;
+  }
+}
+@media (min-width: 1024px) {
+  .AuthLayout_container__mJ9GX {
+    gap: 32px;
+  }
+  .AuthLayout_visual__ux6Uo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 440px;
+    height: 520px;
+    border-radius: 12px;
+    background: #393d43;
+    color: #94a3b8;
+  }
+  .AuthLayout_icon__rNfax {
+    width: 140px;
+    height: 140px;
+  }
+  .AuthLayout_card__KO8ER {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 520px;
+  }
+}

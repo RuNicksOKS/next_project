@@ -1,11 +1,5 @@
-import { use } from "react";
-import type { Locale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import ForgotPasswordForm from "@/features/auth/forgot-password/ForgotPasswordForm";
+import ForgotPasswordForm from "./_components/ForgotPasswordForm";
 
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale as Locale);
-
+export default function Page() {
   return <ForgotPasswordForm />;
 }

@@ -1,0 +1,65 @@
+/* [project]/src/components/layout/AuthLayout/styles/AuthLayout.module.scss.module.css [app-client] (css) */
+.AuthLayout-module-scss-module__Vn4MiW__container {
+  color: #2f2c28;
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+  color-scheme: light;
+  background: #e8e4dd;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 24px;
+  display: flex;
+}
+
+.AuthLayout-module-scss-module__Vn4MiW__visual {
+  display: none;
+}
+
+.AuthLayout-module-scss-module__Vn4MiW__card {
+  width: 100%;
+  max-width: 360px;
+}
+
+@media (min-width: 768px) {
+  .AuthLayout-module-scss-module__Vn4MiW__card {
+    background: #fff;
+    border: 2px solid #ddd8d0;
+    border-radius: 12px;
+    max-width: 400px;
+    padding: 48px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .AuthLayout-module-scss-module__Vn4MiW__container {
+    gap: 32px;
+  }
+
+  .AuthLayout-module-scss-module__Vn4MiW__visual {
+    color: #2f2c28;
+    background: #f3f0ea;
+    border-radius: 12px;
+    justify-content: center;
+    align-self: center;
+    align-items: center;
+    width: 440px;
+    height: 520px;
+    display: flex;
+  }
+
+  .AuthLayout-module-scss-module__Vn4MiW__icon {
+    width: 140px;
+    height: 140px;
+  }
+
+  .AuthLayout-module-scss-module__Vn4MiW__card {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 520px;
+    display: flex;
+  }
+}
+
+/*# sourceMappingURL=1fos_components_layout_AuthLayout_styles_AuthLayout_module_scss_module_1dska--5zh4_a.css.map*/

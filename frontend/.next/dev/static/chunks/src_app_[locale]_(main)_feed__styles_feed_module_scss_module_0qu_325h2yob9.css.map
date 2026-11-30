@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///turbopack:///[project]/src/app/[locale]/(main)/feed/_styles/feed.module.scss"],"sourcesContent":[".container {\n  width: 100%;\n}"],"names":[],"mappings":"AAIA"}}]
+}

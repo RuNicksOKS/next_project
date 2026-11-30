@@ -1,0 +1,47 @@
+/* [project]/src/app/[locale]/(auth)/(login)/_styles/login.module.scss.module.css [app-client] (css) */
+.login-module-scss-module__vipTnW__container {
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+
+.login-module-scss-module__vipTnW__logo {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.login-module-scss-module__vipTnW__form {
+  flex-direction: column;
+  gap: 12px;
+  display: flex;
+}
+
+.login-module-scss-module__vipTnW__submit {
+  margin-top: 8px;
+}
+
+.login-module-scss-module__vipTnW__links {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  display: flex;
+}
+
+.login-module-scss-module__vipTnW__links a:hover {
+  text-decoration: underline;
+}
+
+.login-module-scss-module__vipTnW__error {
+  color: #b3261e;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-module-scss-module__vipTnW__message {
+  text-align: center;
+  font-weight: 600;
+}
+
+/*# sourceMappingURL=src_app_%5Blocale%5D_%28auth%29_%28login%29__styles_login_module_scss_module_0hh2dwk4fb763.css.map*/

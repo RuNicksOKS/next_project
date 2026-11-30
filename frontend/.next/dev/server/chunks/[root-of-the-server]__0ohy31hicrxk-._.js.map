@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 100, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/config.ts"],"sourcesContent":["// 지원 언어 및 기본 언어 설정\nexport const locales = [\"ko\", \"ja\", \"en\"] as const;\n\nexport type Locale = (typeof locales)[number];\n\nexport const defaultLocale: Locale = \"ko\";\n"],"names":["locales","defaultLocale"],"mappings":"AAAA,mBAAmB;;;;;;;AACZ,MAAMA,UAAU;IAAC;IAAM;IAAM;CAAK;AAIlC,MAAMC,gBAAwB"}},
+    {"offset": {"line": 117, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/routing.ts"],"sourcesContent":["// 언어별 라우팅 설정\nimport { defineRouting } from \"next-intl/routing\";\nimport { defaultLocale, locales } from \"./config\";\n\nexport const routing = defineRouting({\n  locales,\n  defaultLocale,\n  // 모든 언어를 URL에 접두사로 표시(/ko/register, /ja/register, /en/register)\n  localePrefix: \"always\",\n});\n"],"names":["routing","locales","defaultLocale","localePrefix"],"mappings":";;;;AAAA,aAAa;AACb;AACA;;;AAEO,MAAMA,UAAU,IAAA,mPAAa,EAAC;IACnCC,SAAAA,gIAAO;IACPC,eAAAA,sIAAa;IACb,gEAAgE;IAChEC,cAAc;AAChB"}},
+    {"offset": {"line": 136, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/proxy.ts"],"sourcesContent":["// URL과 브라우저 언어를 기준으로 언어를 결정\nimport createMiddleware from \"next-intl/middleware\";\nimport { routing } from \"./i18n/routing\";\n\nexport default createMiddleware(routing);\n\nexport const config = {\n  // API, Next 내부 경로, 확장자가 있는 정적 파일은 제외\n  matcher: \"/((?!api|_next|_vercel|.*\\\\..*).*)\",\n};\n"],"names":["config","matcher"],"mappings":";;;;;;AAAA,4BAA4B;AAC5B;AACA;;;uCAEe,IAAA,iMAAgB,EAAC,iIAAO;AAEhC,MAAMA,SAAS;IACpB,qCAAqC;IACrCC,SAAS;AACX"}}]
+}

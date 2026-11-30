@@ -4,9 +4,22 @@ from rest_framework.response import Response
 from django.http import JsonResponse
 from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
+from django.db import IntegrityError, transaction
 from django.conf import settings
 from .models import User, EmailVerification, PasswordResetToken
+from .validators import validate_signup
 import re
+
+
+# 회원가입 실패 응답(400)을 만드는 함수
+def signup_error(code, message, field):
+    return Response({
+        'success': False,
+        'code': code,
+        'error': message,
+        'field': field
+    }, status=status.HTTP_400_BAD_REQUEST)
+
 
 class TestViewSet(viewsets.ViewSet):
     """
@@ -34,94 +47,106 @@ class TestViewSet(viewsets.ViewSet):
             'version': '1.0.0'
         })
     
-    @action(detail=False, methods=['post'])
+    # 가입 전 사용자가 호출하므로 세션 인증(CSRF 검사)을 적용하지 않음
+    @action(detail=False, methods=['post'], authentication_classes=[])
     def signup(self, request):
         """
-        회원가입 API 엔드포인트
+        회원가입 API 엔드포인트 (이메일 인증번호 확인과 계정 생성을 한 번에 처리)
         """
+        data = request.data if isinstance(request.data, dict) else {}
+        cleaned, invalid_field = validate_signup(data)
+        if invalid_field:
+            return signup_error('invalid_input', '입력값이 올바르지 않습니다.', invalid_field)
+
+        email = User.objects.normalize_email(cleaned['email'])
+        if User.objects.filter(email=email).exists():
+            return signup_error('email_taken', '이미 가입된 이메일입니다.', 'email')
+
         try:
-            data = request.data
-            
-            # 필수 필드 검증
-            required_fields = ['email', 'nickname', 'username', 'password', 'confirmPassword']
-            for field in required_fields:
-                if field not in data or not data[field]:
-                    return Response({
-                        'success': False,
-                        'error': f'{field} 필드는 필수입니다.',
-                        'field': field
-                    }, status=status.HTTP_400_BAD_REQUEST)
-            
-            # 이메일 형식 검증
-            email_regex = r'^[^\s@]+@[^\s@]+\.[^\s@]+$'
-            if not re.match(email_regex, data['email']):
-                return Response({
-                    'success': False,
-                    'error': '올바른 이메일 형식이 아닙니다.',
-                    'field': 'email'
-                }, status=status.HTTP_400_BAD_REQUEST)
-            
-            # 비밀번호 일치 검증
-            if data['password'] != data['confirmPassword']:
-                return Response({
-                    'success': False,
-                    'error': '비밀번호가 일치하지 않습니다.',
-                    'field': 'password'
-                }, status=status.HTTP_400_BAD_REQUEST)
-            
-            # 이메일 중복 검사
-            if User.objects.filter(email=data['email']).exists():
-                return Response({
-                    'success': False,
-                    'error': '이미 존재하는 이메일입니다.',
-                    'field': 'email'
-                }, status=status.HTTP_400_BAD_REQUEST)
-            
-            # 이메일 인증이 완료되었는지 확인
-            email_verification = EmailVerification.objects.filter(
-                email=data['email'],
-                is_verified=True
-            ).first()
-            
-            if not email_verification:
-                return Response({
-                    'success': False,
-                    'error': '이메일 인증이 필요합니다.',
-                    'field': 'email'
-                }, status=status.HTTP_400_BAD_REQUEST)
-            
-            # 사용자 생성
-            user = User.objects.create_user(
-                email=data['email'],
-                nickname=data['nickname'],
-                username=data['username'],
-                password=data['password']
-            )
-            # 이메일 인증 완료 처리
-            user.is_verified = True
-            user.save()
-            
-            # 인증 완료된 이메일 인증 레코드 삭제
-            email_verification.delete()
-            
-            return Response({
-                'success': True,
-                'message': '회원가입이 완료되었습니다.',
-                'user': {
-                    'id': user.id,
-                    'email': user.email,
-                    'nickname': user.nickname,
-                    'username': user.username,
-                    'created_at': user.created_at
-                }
-            }, status=status.HTTP_201_CREATED)
-            
-        except Exception as e:
+            with transaction.atomic():
+                # 같은 인증번호가 동시에 두 번 사용되지 않도록 행을 잠금
+                # 인증번호까지 일치해야 하므로, 이메일만 아는 사람은 가입할 수 없음
+                verification = EmailVerification.objects.select_for_update().filter(
+                    email=cleaned['email'],
+                    verification_code=cleaned['verification_code']
+                ).first()
+
+                if not verification:
+                    return signup_error('invalid_code', '인증번호가 올바르지 않습니다.', 'verification_code')
+
+                if verification.is_expired():
+                    verification.delete()
+                    return signup_error('expired', '인증번호가 만료되었습니다. 다시 요청해주세요.', 'verification_code')
+
+                user = User.objects.create_user(
+                    email=email,
+                    nickname=cleaned['nickname'],
+                    username=cleaned['username'],
+                    password=cleaned['password'],
+                    gender=cleaned['gender'],
+                    birth_date=cleaned['birthDate'],
+                    country=cleaned['country'],
+                    phone=cleaned['phone'],
+                    is_verified=True,
+                )
+                # 사용한 인증번호는 삭제
+                verification.delete()
+        except IntegrityError:
+            # 같은 이메일의 가입 요청이 동시에 처리된 경우
+            return signup_error('email_taken', '이미 가입된 이메일입니다.', 'email')
+
+        return Response({
+            'success': True,
+            'message': '회원가입이 완료되었습니다.',
+            'user': {
+                'id': user.id,
+                'email': user.email,
+                'nickname': user.nickname,
+                'username': user.username,
+                'created_at': user.created_at
+            }
+        }, status=status.HTTP_201_CREATED)
+    
+    # 로그인은 로그인 전 사용자가 호출하므로 세션 인증(CSRF 검사)을 적용하지 않음
+    @action(detail=False, methods=['post'], authentication_classes=[])
+    def login(self, request):
+        """
+        로그인 API 엔드포인트 (이메일 + 비밀번호를 DB 정보와 대조)
+        """
+        data = request.data if isinstance(request.data, dict) else {}
+        email = data.get('email')
+        password = data.get('password')
+
+        if not isinstance(email, str) or not isinstance(password, str) or not email or not password:
             return Response({
                 'success': False,
-                'error': '서버 오류가 발생했습니다.',
-                'details': str(e)
-            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+                'error': '이메일과 비밀번호가 필요합니다.'
+            }, status=status.HTTP_400_BAD_REQUEST)
+
+        # 가입 시와 같은 방식으로 이메일을 정규화(도메인 소문자)해서 조회
+        user = User.objects.filter(email=User.objects.normalize_email(email.strip())).first()
+
+        if user is None:
+            # 응답 시간 차이로 가입 여부가 드러나지 않도록 해시 연산을 한 번 수행
+            User().set_password(password)
+
+        # 계정이 없는 경우와 비밀번호가 틀린 경우는 같은 응답을 반환
+        if user is None or not user.check_password(password):
+            return Response({
+                'success': False,
+                'error': '이메일 또는 비밀번호가 올바르지 않습니다.'
+            }, status=status.HTTP_401_UNAUTHORIZED)
+
+        return Response({
+            'success': True,
+            'message': '로그인에 성공했습니다.',
+            'user': {
+                'id': user.id,
+                'email': user.email,
+                'nickname': user.nickname,
+                'username': user.username
+            }
+        }, status=status.HTTP_200_OK)
     
     @action(detail=False, methods=['post'])
     def send_verification_email(self, request):
@@ -147,9 +172,10 @@ class TestViewSet(viewsets.ViewSet):
                 }, status=status.HTTP_400_BAD_REQUEST)
             
             # 이미 가입된 이메일인지 확인
-            if User.objects.filter(email=email).exists():
+            if User.objects.filter(email=User.objects.normalize_email(email)).exists():
                 return Response({
                     'success': False,
+                    'code': 'email_taken',
                     'error': '이미 가입된 이메일입니다.'
                 }, status=status.HTTP_400_BAD_REQUEST)
             
@@ -229,6 +255,7 @@ class TestViewSet(viewsets.ViewSet):
             if not verification:
                 return Response({
                     'success': False,
+                    'code': 'invalid_code',
                     'error': '인증번호가 올바르지 않습니다.'
                 }, status=status.HTTP_400_BAD_REQUEST)
             
@@ -236,6 +263,7 @@ class TestViewSet(viewsets.ViewSet):
                 verification.delete()
                 return Response({
                     'success': False,
+                    'code': 'expired',
                     'error': '인증번호가 만료되었습니다. 다시 요청해주세요.'
                 }, status=status.HTTP_400_BAD_REQUEST)
             

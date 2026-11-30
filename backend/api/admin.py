@@ -3,9 +3,9 @@ from .models import User, EmailVerification, PasswordResetToken
 
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
-    list_display = ('email', 'nickname', 'username', 'is_verified', 'created_at')
+    list_display = ('email', 'nickname', 'username', 'gender', 'birth_date', 'country', 'phone', 'is_verified', 'created_at')
     list_filter = ('is_verified', 'created_at')
-    search_fields = ('email', 'nickname', 'username')
+    search_fields = ('email', 'nickname', 'username', 'phone')
     readonly_fields = ('created_at', 'updated_at')
 
 @admin.register(EmailVerification)

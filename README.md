@@ -1,3 +1,7 @@
+## 현재 프론트엔드 폴더 구조
+
+> `node_modules/`, `.next/`, `tsconfig.tsbuildinfo` 같은 설치·빌드 산출물은 제외했습니다.
+
 # Next Project
 
 Next.js 프론트엔드와 Django 백엔드, PostgreSQL 데이터베이스를 사용하는 풀스택 웹 애플리케이션입니다.
@@ -7,54 +11,93 @@ Next.js 프론트엔드와 Django 백엔드, PostgreSQL 데이터베이스를 �
 ```
 next_project/
 ├── 📁 backend/                    # Django 백엔드
-│   ├── 📁 api/                   # API 앱
-│   │   ├── 📁 migrations/        # 데이터베이스 마이그레이션
-│   │   ├── 📄 admin.py          # Django 관리자 설정
-│   │   ├── 📄 apps.py           # 앱 설정
-│   │   ├── 📄 models.py         # 데이터 모델
-│   │   ├── 📄 tests.py          # 테스트 파일
-│   │   ├── 📄 urls.py           # API URL 라우팅
-│   │   └── 📄 views.py          # API 뷰
-│   ├── 📁 config/                # Django 프로젝트 설정
-│   │   ├── 📄 __init__.py       # Python 패키지 초기화
-│   │   ├── 📄 asgi.py           # ASGI 설정
-│   │   ├── 📄 settings.py       # Django 설정
-│   │   ├── 📄 urls.py           # 메인 URL 라우팅
-│   │   └── 📄 wsgi.py           # WSGI 설정
-│   ├── 📄 .dockerignore          # Docker 빌드 제외 파일
-│   ├── 📄 Dockerfile             # 백엔드 Docker 이미지 설정
-│   ├── 📄 entrypoint.sh          # 컨테이너 시작 스크립트
-│   ├── 📄 manage.py              # Django 관리 명령어
-│   └── 📄 pyproject.toml         # Python 의존성 관리
+│   ├── 📁 api/                    # API 앱
+│   │   ├── 📁 migrations/         # 데이터베이스 마이그레이션
+│   │   ├── 📄 __init__.py
+│   │   ├── 📄 admin.py            # Django 관리자 설정
+│   │   ├── 📄 apps.py             # 미사용 (빈 파일)
+│   │   ├── 📄 models.py           # 데이터 모델
+│   │   ├── 📄 tests.py            # 미사용 (빈 파일)
+│   │   ├── 📄 urls.py             # API URL 라우팅
+│   │   ├── 📄 validators.py       # 회원가입 입력값 서버 검사
+│   │   └── 📄 views.py            # API 뷰
+│   ├── 📁 config/                 # Django 프로젝트 설정 (__init__, settings, urls, wsgi, asgi는 미사용 빈 파일)
+│   ├── 📄 .dockerignore
+│   ├── 📄 .env.dev                # 개발 환경 변수
+│   ├── 📄 Dockerfile
+│   ├── 📄 entrypoint.sh           # 컨테이너 시작 스크립트
+│   ├── 📄 .env.stg                # 미사용 (빈 파일)
+│   ├── 📄 env.example             # 미사용 (빈 파일)
+│   ├── 📄 manage.py
+│   └── 📄 pyproject.toml          # Python 의존성 관리
 ├── 📁 frontend/                   # Next.js 프론트엔드
-│   ├── 📁 public/                # 정적 파일
-│   │   ├── 📄 favicon.ico        # 파비콘
-│   │   ├── 📄 file.svg           # 파일 아이콘
-│   │   ├── 📄 globe.svg          # 글로브 아이콘
-│   │   ├── 📄 next.svg           # Next.js 로고
-│   │   ├── 📄 vercel.svg         # Vercel 로고
-│   │   └── 📄 window.svg         # 윈도우 아이콘
-│   ├── 📁 src/                   # 소스 코드
-│   │   └── 📁 app/               # Next.js App Router
-│   │       ├── 📄 favicon.ico    # 앱 파비콘
-│   │       ├── 📄 globals.css    # 전역 스타일
-│   │       ├── 📄 layout.tsx     # 루트 레이아웃
-│   │       └── 📄 page.tsx       # 홈페이지
-│   ├── 📄 .dockerignore          # Docker 빌드 제외 파일
-│   ├── 📄 .gitignore             # Git 제외 파일
-│   ├── 📄 Dockerfile             # 프론트엔드 Docker 이미지 설정
-│   ├── 📄 eslint.config.mjs      # ESLint 설정
-│   ├── 📄 next-env.d.ts          # Next.js TypeScript 타입
-│   ├── 📄 next.config.ts         # Next.js 설정
-│   ├── 📄 package-lock.json      # npm 의존성 잠금 파일
-│   ├── 📄 package.json           # Node.js 의존성 및 스크립트
-│   ├── 📄 postcss.config.mjs     # PostCSS 설정
-│   ├── 📄 README.md              # 프론트엔드 README
-│   └── 📄 tsconfig.json          # TypeScript 설정
-├── 📄 .dockerignore              # Docker 빌드 제외 파일
-├── 📄 .gitignore                 # Git 제외 파일
-├── 📄 docker-compose.yml         # Docker Compose 설정
-└── 📄 README.md                  # 프로젝트 README (현재 파일)
+│   ├── 📁 public/                 # 정적 파일 (fonts/, icons/, images/, *.svg)
+│   ├── 📁 src/
+│   │   ├── 📁 app/
+│   │   │   ├── 📁 [locale]/       # 언어별 라우트 (ko, ja, en)
+│   │   │   │   ├── 📁 (auth)/     # 인증 화면
+│   │   │   │   │   ├── 📁 (login)/            # 로그인
+│   │   │   │   │   │   ├── 📁 _components/LoginForm.tsx
+│   │   │   │   │   │   ├── 📁 _services/
+│   │   │   │   │   │   │   └── 📄 login.ts  # 로그인 API 호출
+│   │   │   │   │   │   ├── 📁 _styles/        # login.module.scss, _mobile, _tablet, _pc
+│   │   │   │   │   │   └── 📄 page.tsx
+│   │   │   │   │   ├── 📁 login-success/
+│   │   │   │   │   │   └── 📄 page.tsx        # 로그인 성공
+│   │   │   │   │   ├── 📁 register/           # 회원가입
+│   │   │   │   │   │   ├── 📁 _components/
+│   │   │   │   │   │   │   ├── 📄 BirthDateField.tsx  # 생년월일 선택칸
+│   │   │   │   │   │   │   ├── 📄 RegisterForm.tsx
+│   │   │   │   │   │   │   └── 📄 VerifyEmailForm.tsx # 이메일 인증번호 입력
+│   │   │   │   │   │   ├── 📁 _services/
+│   │   │   │   │   │   │   └── 📄 emailVerification.ts  # 인증번호 전송/회원가입 API 호출
+│   │   │   │   │   │   ├── 📁 _styles/        # register.module.scss, _mobile, _tablet, _pc
+│   │   │   │   │   │   ├── 📁 _utils/
+│   │   │   │   │   │   │   ├── 📄 countries.ts   # 국가와 국가번호 목록
+│   │   │   │   │   │   │   └── 📄 validation.ts  # 입력값 검사 규칙
+│   │   │   │   │   │   └── 📄 page.tsx
+│   │   │   │   │   ├── 📁 forgot-password/    # 비밀번호 찾기 (_components/, _styles/, page.tsx)
+│   │   │   │   │   └── 📄 layout.tsx
+│   │   │   │   ├── 📁 (main)/     # 메인 화면
+│   │   │   │   │   ├── 📁 feed/               # _components/, _hooks/, _services/, _styles/, _types/, page.tsx
+│   │   │   │   │   └── 📄 layout.tsx
+│   │   │   │   └── 📄 layout.tsx  # 루트 레이아웃
+│   │   │   └── 📄 favicon.ico
+│   │   ├── 📁 components/         # 공통 컴포넌트
+│   │   │   ├── 📁 layout/         # AuthLayout/, MainLayout/
+│   │   │   └── 📁 ui/             # Button/, Input/
+│   │   ├── 📁 i18n/               # 다국어 설정
+│   │   │   ├── 📁 locales/        # ko/, ja/, en/ 번역 파일
+│   │   │   └── 📄 config.ts, navigation.ts, request.ts, routing.ts
+│   │   ├── 📁 styles/             # 전역 스타일 (SCSS)
+│   │   ├── 📁 hooks/
+│   │   ├── 📁 lib/
+│   │   ├── 📁 services/
+│   │   ├── 📁 types/
+│   │   ├── 📁 utils/
+│   │   └── 📄 proxy.ts            # 언어 라우팅 미들웨어
+│   ├── 📄 .dockerignore
+│   ├── 📄 .env                    # 환경 변수
+│   ├── 📄 Dockerfile
+│   ├── 📄 eslint.config.mjs
+│   ├── 📄 next-env.d.ts
+│   ├── 📄 next.config.ts
+│   ├── 📄 package-lock.json
+│   ├── 📄 package.json
+│   ├── 📄 postcss.config.mjs
+│   ├── 📄 README.md
+│   └── 📄 tsconfig.json
+├── 📄 .dockerignore
+├── 📄 .env.db                     # DB 환경 변수
+├── 📄 .env.pgadmin                # pgAdmin 환경 변수
+├── 📄 .gitignore
+├── 📄 CLAUDE.md                   # 작업 규칙
+├── 📄 docker-compose.yml
+├── 📄 portainer-manager.sh
+├── 📄 PROJECT_STRUCTURE_GUIDE.txt
+├── 📄 vscode_git_push             # SSH 키
+├── 📄 vscode_git_push.pub         # SSH 공개 키
+└── 📄 README.md                   # 프로젝트 README (현재 파일)
 ```
 
 ## 기술 스택
@@ -160,6 +203,9 @@ next_project/
 ### 기본 API
 - `GET /api/test/hello/` - Hello World API
 - `GET /api/test/health/` - 헬스 체크 API
+- `POST /api/test/send_verification_email/` - 가입 인증번호 전송 (`email`)
+- `POST /api/test/signup/` - 회원가입 (`email`, `password`, `confirmPassword`, `username`(이름), `nickname`, `gender`, `birthDate`, `country`, `phone`, `verification_code` / 성공 201, 실패 400)
+- `POST /api/test/login/` - 로그인 API (`email`, `password` / 성공 200, 불일치 401, 입력 누락 400)
 
 ### Django 관리자
 - `GET /admin/` - Django 관리자 인터페이스

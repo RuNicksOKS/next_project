@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/ja/feed.json.[json].cjs/turbopack:/src/i18n/locales/ja/feed.json"],"sourcesContent":["{\"title\":\"フィード\"}"],"names":[],"mappings":""}}]
+}

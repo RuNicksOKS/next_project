@@ -1,0 +1,3 @@
+{
+  "/[locale]/(auth)/login-success/page": "app/[locale]/(auth)/login-success/page.js"
+}

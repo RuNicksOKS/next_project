@@ -1,0 +1,351 @@
+/* [project]/src/components/ui/Button/Button.module.scss.module.css [app-client] (css) */
+.Button-module-scss-module__VLzsWq__button {
+  color: #fff;
+  letter-spacing: .02em;
+  cursor: pointer;
+  background: #7a6450;
+  border: 0;
+  border-radius: 999px;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-weight: 600;
+  transition: background-color .2s, box-shadow .2s, transform .1s;
+  box-shadow: 0 4px 12px #7a645040;
+}
+
+.Button-module-scss-module__VLzsWq__button:hover {
+  background: #635040;
+}
+
+.Button-module-scss-module__VLzsWq__button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px #7a645033;
+}
+
+.Button-module-scss-module__VLzsWq__button:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #7a6450;
+}
+
+.Button-module-scss-module__VLzsWq__button:disabled {
+  box-shadow: none;
+  opacity: .5;
+  cursor: not-allowed;
+  background: #716b63;
+  transform: none;
+}
+
+/* [project]/src/components/ui/Input/Input.module.scss.module.css [app-client] (css) */
+.Input-module-scss-module__u7FmTq__input {
+  width: 100%;
+  height: 48px;
+  color: inherit;
+  background: #faf9f7;
+  border: 1px solid #ddd8d0;
+  border-radius: 999px;
+  padding: 0 20px;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+
+.Input-module-scss-module__u7FmTq__input:hover {
+  border-color: #716b63;
+}
+
+.Input-module-scss-module__u7FmTq__input::placeholder {
+  color: #716b63;
+}
+
+.Input-module-scss-module__u7FmTq__input:focus {
+  background: #fff;
+  border-color: #7a6450;
+  outline: 2px solid #0000;
+  box-shadow: 0 0 0 3px #7a64501f;
+}
+
+/* [project]/src/app/[locale]/(auth)/register/_styles/register.module.scss.module.css [app-client] (css) */
+.register-module-scss-module__jaSMla__container {
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__logo {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.register-module-scss-module__jaSMla__form {
+  flex-direction: column;
+  gap: 12px;
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__submit {
+  margin-top: 8px;
+}
+
+.register-module-scss-module__jaSMla__links {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__links a:hover {
+  text-decoration: underline;
+}
+
+.register-module-scss-module__jaSMla__field {
+  border: 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__label {
+  color: #716b63;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+legend.register-module-scss-module__jaSMla__label {
+  color: #2f2c28;
+  margin-bottom: 6px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.register-module-scss-module__jaSMla__options {
+  background: #faf9f7;
+  border: 1px solid #ddd8d0;
+  border-radius: 999px;
+  gap: 4px;
+  height: 48px;
+  padding: 4px;
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__option {
+  cursor: pointer;
+  flex: 1;
+  position: relative;
+}
+
+.register-module-scss-module__jaSMla__option input {
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+  position: absolute;
+}
+
+.register-module-scss-module__jaSMla__option span {
+  color: #716b63;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  transition: background-color .2s, color .2s, box-shadow .2s;
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__option:hover span {
+  color: #2f2c28;
+}
+
+.register-module-scss-module__jaSMla__option input:checked + span {
+  color: #fff;
+  background: #7a6450;
+  font-weight: 600;
+  box-shadow: 0 2px 6px #7a64504d;
+}
+
+.register-module-scss-module__jaSMla__option input:focus-visible + span {
+  outline-offset: 1px;
+  outline: 2px solid #7a6450;
+}
+
+.register-module-scss-module__jaSMla__options:has( + .register-module-scss-module__jaSMla__error) {
+  border-color: #b3261e;
+}
+
+fieldset.register-module-scss-module__jaSMla__field {
+  position: relative;
+}
+
+.register-module-scss-module__jaSMla__helpButton {
+  color: #716b63;
+  cursor: pointer;
+  background: none;
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  position: absolute;
+  top: 0;
+  right: 20px;
+}
+
+.register-module-scss-module__jaSMla__helpButton:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #7a6450;
+}
+
+.register-module-scss-module__jaSMla__helpText {
+  color: #716b63;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 13px;
+}
+
+.register-module-scss-module__jaSMla__selects {
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 8px;
+  display: grid;
+}
+
+.register-module-scss-module__jaSMla__selectBox {
+  min-width: 0;
+  position: relative;
+}
+
+.register-module-scss-module__jaSMla__selectBox:after {
+  content: "";
+  pointer-events: none;
+  border-bottom: 2px solid #2f2c28;
+  border-right: 2px solid #2f2c28;
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.register-module-scss-module__jaSMla__select {
+  color: #2f2c28;
+  width: 100%;
+  height: 56px;
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  background: #faf9f7;
+  border: 1px solid #ddd8d0;
+  border-radius: 14px;
+  padding: 0 28px 0 14px;
+}
+
+.register-module-scss-module__jaSMla__select:focus {
+  border-color: #7a6450;
+  outline: 2px solid #0000;
+  box-shadow: 0 0 0 3px #7a64501f;
+}
+
+.register-module-scss-module__jaSMla__select option {
+  color: #2f2c28;
+}
+
+.register-module-scss-module__jaSMla__empty {
+  color: #716b63;
+}
+
+.register-module-scss-module__jaSMla__phoneRow {
+  display: flex;
+}
+
+.register-module-scss-module__jaSMla__phoneRow .register-module-scss-module__jaSMla__countryBox {
+  flex: 0 0 38%;
+}
+
+.register-module-scss-module__jaSMla__phoneRow select {
+  text-overflow: ellipsis;
+  border-radius: 999px 0 0 999px;
+  height: 48px;
+  padding: 0 30px 0 16px;
+}
+
+.register-module-scss-module__jaSMla__phoneRow input {
+  border-radius: 0 999px 999px 0;
+  flex: 1;
+  min-width: 0;
+  margin-left: -1px;
+  padding: 0 14px;
+}
+
+.register-module-scss-module__jaSMla__phoneRow select:focus, .register-module-scss-module__jaSMla__phoneRow input:focus, .register-module-scss-module__jaSMla__phoneRow select[aria-invalid="true"], .register-module-scss-module__jaSMla__phoneRow input[aria-invalid="true"] {
+  z-index: 1;
+  position: relative;
+}
+
+.register-module-scss-module__jaSMla__phoneRow .register-module-scss-module__jaSMla__countryBox:after {
+  z-index: 2;
+}
+
+.register-module-scss-module__jaSMla__field select[aria-invalid="true"], .register-module-scss-module__jaSMla__field input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.register-module-scss-module__jaSMla__error {
+  color: #b3261e;
+  padding: 0 20px;
+  font-size: 13px;
+}
+
+.register-module-scss-module__jaSMla__hint {
+  color: #716b63;
+  text-align: center;
+  margin: 0;
+  font-size: 13px;
+}
+
+.register-module-scss-module__jaSMla__notice {
+  text-align: center;
+  font-size: 14px;
+}
+
+.register-module-scss-module__jaSMla__title {
+  text-align: center;
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.register-module-scss-module__jaSMla__description {
+  color: #716b63;
+  text-align: center;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 14px;
+}
+
+.register-module-scss-module__jaSMla__form .register-module-scss-module__jaSMla__code {
+  text-align: center;
+}
+
+.register-module-scss-module__jaSMla__textButton {
+  color: #2f2c28;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 4px;
+  font-size: 14px;
+}
+
+.register-module-scss-module__jaSMla__textButton:hover {
+  text-decoration: underline;
+}
+
+.register-module-scss-module__jaSMla__textButton:disabled {
+  color: #716b63;
+  cursor: not-allowed;
+}
+
+/*# sourceMappingURL=src_0tckyiz93g4wb._.css.map*/

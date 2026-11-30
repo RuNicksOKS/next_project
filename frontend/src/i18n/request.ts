@@ -1,11 +1,13 @@
 // 요청별 언어 및 번역 파일 로딩
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { notFound } from "next/navigation";
+import * as rootParams from "next/root-params";
 import { routing } from "./routing";
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const requested = await requestLocale;
-  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
+export default getRequestConfig(async () => {
+  const locale = await rootParams.locale();
+  if (!hasLocale(routing.locales, locale)) notFound();
 
   const [common, login, register, forgotPassword, feed] = await Promise.all([
     import(`./locales/${locale}/common.json`),

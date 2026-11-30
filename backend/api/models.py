@@ -9,7 +9,8 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 
 # 1. 매니저 추가 (create_user를 가능하게 함)
 class UserManager(BaseUserManager):
-    def create_user(self, email, nickname, username, password=None):
+    # 비밀번호를 해시해 사용자를 저장하는 함수 (extra_fields: 성별, 생년월일 등 추가 항목)
+    def create_user(self, email, nickname, username, password=None, **extra_fields):
         if not email:
             raise ValueError('이메일은 필수 항목입니다.')
         
@@ -17,6 +18,7 @@ class UserManager(BaseUserManager):
             email=self.normalize_email(email),
             nickname=nickname,
             username=username,
+            **extra_fields,
         )
         user.set_password(password) # 비밀번호를 해시(암호화) 처리
         user.save(using=self._db)
@@ -29,10 +31,16 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
         return user
     
+# 웹사이트 회원 정보를 저장하는 모델 (username에는 회원의 이름을 저장)
 class User(AbstractBaseUser):
     email = models.EmailField(unique=True, validators=[EmailValidator()])
     nickname = models.CharField(max_length=100)
     username = models.CharField(max_length=100)
+    # 아래 항목은 가입 화면 없이 만든 계정(관리자 등)을 위해 빈 값을 허용
+    gender = models.CharField(max_length=10, choices=[('male', '남성'), ('female', '여성')], blank=True, default='')
+    birth_date = models.DateField(null=True, blank=True)
+    country = models.CharField(max_length=2, blank=True, default='')  # ISO 국가 코드 (예: KR)
+    phone = models.CharField(max_length=15, blank=True, default='')  # 국가번호를 제외한 숫자
     is_verified = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
