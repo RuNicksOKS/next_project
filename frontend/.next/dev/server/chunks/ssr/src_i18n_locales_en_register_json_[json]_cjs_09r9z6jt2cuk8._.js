@@ -27,7 +27,7 @@ module.exports = {
         "nameRequired": "Enter your name.",
         "nameFormat": "Use 2-50 letters for your name.",
         "nicknameRequired": "Enter a nickname.",
-        "nicknameFormat": "Use 2-20 letters, numbers or underscores, without spaces.",
+        "nicknameFormat": "Use 2-20 letters, numbers or underscores, with single spaces between words.",
         "countryRequired": "Select a country."
     },
     "name": "Name",
@@ -72,6 +72,7 @@ module.exports = {
     "sending": "Sending code...",
     "sendErrors": {
         "emailTaken": "This email is already registered.",
+        "tooMany": "Too many requests. Please try again later.",
         "error": "Could not send the code. Please try again later."
     },
     "verify": {
@@ -86,6 +87,7 @@ module.exports = {
         "resent": "A new code has been sent. The previous code no longer works.",
         "errors": {
             "invalidCode": "Incorrect code.",
+            "tooManyAttempts": "This code was entered incorrectly 5 times and can no longer be used. Please request a new code.",
             "expired": "The code has expired. Please request a new one.",
             "emailTaken": "This email is already registered.",
             "invalidInput": "Please check your details. You can go back to the form and edit them.",

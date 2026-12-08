@@ -2,5 +2,5 @@
   "version": 3,
   "sources": [],
   "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/ja/login.json.[json].cjs/turbopack:/src/i18n/locales/ja/login.json"],"sourcesContent":["{\"submit\":\"ログイン\",\"register\":\"新規登録\",\"forgotPassword\":\"パスワードをお忘れの方\",\"errors\":{\"required\":\"メールアドレスとパスワードを入力してください。\",\"invalid\":\"ログイン失敗：メールアドレスまたはパスワードが正しくありません。\",\"error\":\"ログインできません。しばらくしてから再度お試しください。\"},\"success\":{\"message\":\"ログインに成功しました。\",\"back\":\"ログイン画面へ\"}}"],"names":[],"mappings":""}}]
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/ja/login.json.[json].cjs/turbopack:/src/i18n/locales/ja/login.json"],"sourcesContent":["{\"submit\":\"ログイン\",\"register\":\"新規登録\",\"forgotPassword\":\"パスワードをお忘れの方\",\"errors\":{\"required\":\"メールアドレスとパスワードを入力してください。\",\"invalid\":\"ログイン失敗：メールアドレスまたはパスワードが正しくありません。\",\"tooMany\":\"ログインの試行回数が多すぎます。1分後にもう一度お試しください。\",\"error\":\"ログインできません。しばらくしてから再度お試しください。\"}}"],"names":[],"mappings":""}}]
 }

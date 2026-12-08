@@ -1,0 +1,8 @@
+// PC (1024px 이상): 프로필 이미지 영역 확대
+@use "mixins" as m;
+
+@include m.pc {
+  .header {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+}

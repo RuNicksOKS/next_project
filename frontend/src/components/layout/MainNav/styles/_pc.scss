@@ -1,0 +1,32 @@
+// PC (1024px 이상): 글자가 함께 보이는 왼쪽 사이드바
+@use "mixins" as m;
+@use "variables" as v;
+
+@include m.pc {
+  .nav {
+    width: v.$nav-width-pc;
+  }
+
+  .navLogo {
+    display: block;
+    padding: v.$space-sm 12px v.$space-lg;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .navItem {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: v.$space-md;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
+  .navLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}

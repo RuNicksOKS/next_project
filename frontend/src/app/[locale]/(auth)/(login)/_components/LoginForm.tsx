@@ -1,22 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import Button from "@/components/ui/Button/Button";
 import Input from "@/components/ui/Input/Input";
+import { fetchSession } from "@/services/session";
 import { login } from "../_services/login";
 import styles from "../_styles/login.module.scss";
 
-// 로그인 입력 폼을 보여주고 제출을 처리하는 컴포넌트
+// 코드적 해석: 표시 직후 로그인 상태를 확인해 로그인되어 있으면 개인계정 화면으로 교체 이동하고, 제출 시 로그인 요청
+// 기능적 설명: 로그인 입력 폼
 export default function LoginForm() {
   const t = useTranslations("login");
   const tCommon = useTranslations("common");
   const router = useRouter();
-  const [errorKey, setErrorKey] = useState<"required" | "invalid" | "error" | null>(null);
+  const [errorKey, setErrorKey] = useState<"required" | "invalid" | "tooMany" | "error" | null>(null);
   const [isPending, setIsPending] = useState(false);
 
-  // 입력값을 확인한 뒤 로그인을 요청하고, 성공하면 성공 페이지로 이동하는 함수
+  // 코드적 해석: 컴포넌트가 표시되면 로그인 상태를 조회. 응답 전에 화면을 벗어나면 결과를 무시
+  // 기능적 설명: 이미 로그인한 사용자를 개인계정 화면으로 이동
+  useEffect(() => {
+    let isActive = true;
+
+    // 코드적 해석: 조회 결과가 로그인 상태일 때만 /profile로 교체 이동
+    // 기능적 설명: 로그인 상태 확인 처리
+    async function redirectIfLoggedIn() {
+      const session = await fetchSession();
+      if (isActive && session.status === "authenticated") {
+        router.replace("/profile");
+      }
+    }
+
+    redirectIfLoggedIn();
+
+    return () => {
+      isActive = false;
+    };
+  }, [router]);
+
+  // 코드적 해석: 빈 값을 확인한 뒤 로그인을 요청하고, 성공하면 /profile로 교체 이동
+  // 기능적 설명: 로그인 폼 제출 처리
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -36,7 +60,7 @@ export default function LoginForm() {
 
     if (result === "success") {
       // 이동이 끝날 때까지 버튼을 비활성 상태로 유지
-      router.push("/login-success");
+      router.replace("/profile");
       return;
     }
 

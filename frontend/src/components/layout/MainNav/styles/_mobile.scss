@@ -1,0 +1,61 @@
+// 모바일 스타일 (기본, 768px 미만): 하단에 고정한 메뉴
+@use "variables" as v;
+
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid v.$color-border;
+  background: v.$color-bg;
+}
+
+.navLogo {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  height: v.$nav-height;
+
+  li {
+    flex: 1;
+  }
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.navItemActive {
+  font-weight: 700;
+}
+
+.navIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}

@@ -1,5 +1,9 @@
+// PC: 왼쪽 사이드바 너비만큼 여백 확보
 @use "mixins" as m;
+@use "variables" as v;
 
 @include m.pc {
-  // PC 스타일
+  .container {
+    padding-left: v.$nav-width-pc;
+  }
 }

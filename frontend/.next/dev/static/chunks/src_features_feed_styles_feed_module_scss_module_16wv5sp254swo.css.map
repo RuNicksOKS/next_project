@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///turbopack:///[project]/src/features/feed/styles/feed.module.scss"],"sourcesContent":["@use \"mobile\";\n@use \"tablet\";\n@use \"pc\";\n\n.container {\n  width: 100%;\n}\n"],"names":[],"mappings":"AAIA"}}]
-}

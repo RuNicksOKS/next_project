@@ -2,5 +2,5 @@
   "version": 3,
   "sources": [],
   "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/ko/common.json.[json].cjs/turbopack:/src/i18n/locales/ko/common.json"],"sourcesContent":["{\"appName\":\"Next Project\",\"appDescription\":\"Next Project\",\"logo\":\"LOGO\",\"email\":\"이메일\",\"password\":\"비밀번호\"}"],"names":[],"mappings":""}}]
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/ko/common.json.[json].cjs/turbopack:/src/i18n/locales/ko/common.json"],"sourcesContent":["{\"appName\":\"Next Project\",\"appDescription\":\"Next Project\",\"logo\":\"LOGO\",\"email\":\"이메일\",\"password\":\"비밀번호\",\"nav\":{\"label\":\"메뉴\",\"feed\":\"게시판\",\"shorts\":\"쇼츠\",\"aiChat\":\"AI챗\",\"profile\":\"프로필\"}}"],"names":[],"mappings":""}}]
 }

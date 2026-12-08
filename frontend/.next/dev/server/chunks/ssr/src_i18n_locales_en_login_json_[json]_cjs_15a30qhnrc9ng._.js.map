@@ -2,5 +2,5 @@
   "version": 3,
   "sources": [],
   "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/en/login.json.[json].cjs/turbopack:/src/i18n/locales/en/login.json"],"sourcesContent":["{\"submit\":\"Log in\",\"register\":\"Sign up\",\"forgotPassword\":\"Forgot password?\",\"errors\":{\"required\":\"Enter your email and password.\",\"invalid\":\"Login failed: incorrect email or password.\",\"error\":\"Unable to log in. Please try again later.\"},\"success\":{\"message\":\"You have logged in successfully.\",\"back\":\"Back to login\"}}"],"names":[],"mappings":""}}]
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/i18n/locales/en/login.json.[json].cjs/turbopack:/src/i18n/locales/en/login.json"],"sourcesContent":["{\"submit\":\"Log in\",\"register\":\"Sign up\",\"forgotPassword\":\"Forgot password?\",\"errors\":{\"required\":\"Enter your email and password.\",\"invalid\":\"Login failed: incorrect email or password.\",\"tooMany\":\"Too many login attempts. Please try again in a minute.\",\"error\":\"Unable to log in. Please try again later.\"}}"],"names":[],"mappings":""}}]
 }

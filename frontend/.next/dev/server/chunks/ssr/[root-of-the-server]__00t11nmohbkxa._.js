@@ -112,7 +112,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$i18n$2f$routing$2e$ts
 const __TURBOPACK__default__export__ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$intl$2f$dist$2f$esm$2f$development$2f$server$2f$react$2d$server$2f$getRequestConfig$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__getRequestConfig$3e$__["getRequestConfig"])(async ()=>{
     const locale = await __TURBOPACK__imported__module__$5b$next$5d2f$root$2d$params$2f$locale$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["locale"]();
     if (!(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$use$2d$intl$2f$dist$2f$esm$2f$development$2f$core$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$locals$3e$__["hasLocale"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$i18n$2f$routing$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["routing"].locales, locale)) (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["notFound"])();
-    const [common, login, register, forgotPassword, feed] = await Promise.all([
+    const [common, login, register, forgotPassword, resetPassword, feed, profile] = await Promise.all([
         __turbopack_context__.f({
             "./locales/en/common.json": {
                 id: ()=>"[project]/src/i18n/locales/en/common.json.[json].cjs [app-rsc] (ecmascript, async loader)",
@@ -170,6 +170,20 @@ const __TURBOPACK__default__export__ = (0, __TURBOPACK__imported__module__$5b$pr
             }
         }).import(`./locales/${locale}/forgot-password.json`),
         __turbopack_context__.f({
+            "./locales/en/reset-password.json": {
+                id: ()=>"[project]/src/i18n/locales/en/reset-password.json.[json].cjs [app-rsc] (ecmascript, async loader)",
+                module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/en/reset-password.json.[json].cjs [app-rsc] (ecmascript, async loader)")
+            },
+            "./locales/ja/reset-password.json": {
+                id: ()=>"[project]/src/i18n/locales/ja/reset-password.json.[json].cjs [app-rsc] (ecmascript, async loader)",
+                module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/ja/reset-password.json.[json].cjs [app-rsc] (ecmascript, async loader)")
+            },
+            "./locales/ko/reset-password.json": {
+                id: ()=>"[project]/src/i18n/locales/ko/reset-password.json.[json].cjs [app-rsc] (ecmascript, async loader)",
+                module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/ko/reset-password.json.[json].cjs [app-rsc] (ecmascript, async loader)")
+            }
+        }).import(`./locales/${locale}/reset-password.json`),
+        __turbopack_context__.f({
             "./locales/en/feed.json": {
                 id: ()=>"[project]/src/i18n/locales/en/feed.json.[json].cjs [app-rsc] (ecmascript, async loader)",
                 module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/en/feed.json.[json].cjs [app-rsc] (ecmascript, async loader)")
@@ -182,7 +196,21 @@ const __TURBOPACK__default__export__ = (0, __TURBOPACK__imported__module__$5b$pr
                 id: ()=>"[project]/src/i18n/locales/ko/feed.json.[json].cjs [app-rsc] (ecmascript, async loader)",
                 module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/ko/feed.json.[json].cjs [app-rsc] (ecmascript, async loader)")
             }
-        }).import(`./locales/${locale}/feed.json`)
+        }).import(`./locales/${locale}/feed.json`),
+        __turbopack_context__.f({
+            "./locales/en/profile.json": {
+                id: ()=>"[project]/src/i18n/locales/en/profile.json.[json].cjs [app-rsc] (ecmascript, async loader)",
+                module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/en/profile.json.[json].cjs [app-rsc] (ecmascript, async loader)")
+            },
+            "./locales/ja/profile.json": {
+                id: ()=>"[project]/src/i18n/locales/ja/profile.json.[json].cjs [app-rsc] (ecmascript, async loader)",
+                module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/ja/profile.json.[json].cjs [app-rsc] (ecmascript, async loader)")
+            },
+            "./locales/ko/profile.json": {
+                id: ()=>"[project]/src/i18n/locales/ko/profile.json.[json].cjs [app-rsc] (ecmascript, async loader)",
+                module: ()=>__turbopack_context__.A("[project]/src/i18n/locales/ko/profile.json.[json].cjs [app-rsc] (ecmascript, async loader)")
+            }
+        }).import(`./locales/${locale}/profile.json`)
     ]);
     return {
         locale,
@@ -191,7 +219,9 @@ const __TURBOPACK__default__export__ = (0, __TURBOPACK__imported__module__$5b$pr
             login: login.default,
             register: register.default,
             forgotPassword: forgotPassword.default,
-            feed: feed.default
+            resetPassword: resetPassword.default,
+            feed: feed.default,
+            profile: profile.default
         }
     };
 });

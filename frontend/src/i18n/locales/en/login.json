@@ -5,10 +5,7 @@
   "errors": {
     "required": "Enter your email and password.",
     "invalid": "Login failed: incorrect email or password.",
+    "tooMany": "Too many login attempts. Please try again in a minute.",
     "error": "Unable to log in. Please try again later."
-  },
-  "success": {
-    "message": "You have logged in successfully.",
-    "back": "Back to login"
   }
 }

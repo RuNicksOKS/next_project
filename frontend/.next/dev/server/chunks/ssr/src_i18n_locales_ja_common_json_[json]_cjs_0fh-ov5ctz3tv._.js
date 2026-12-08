@@ -6,7 +6,14 @@ module.exports = {
     "appDescription": "Next Project",
     "logo": "LOGO",
     "email": "メールアドレス",
-    "password": "パスワード"
+    "password": "パスワード",
+    "nav": {
+        "label": "メニュー",
+        "feed": "掲示板",
+        "shorts": "ショート",
+        "aiChat": "AIチャット",
+        "profile": "プロフィール"
+    }
 };
 }),
 ];

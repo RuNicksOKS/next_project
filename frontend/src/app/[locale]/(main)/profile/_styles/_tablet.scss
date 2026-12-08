@@ -1,0 +1,110 @@
+// 태블릿 (768px 이상): 이미지 옆에 정보를 배치
+@use "mixins" as m;
+@use "variables" as v;
+
+@include m.tablet {
+  .content {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: v.$space-md 20px 30px;
+  }
+
+  .header {
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas:
+      "avatar nickname"
+      "avatar stats";
+    align-content: center;
+    column-gap: v.$space-md;
+    row-gap: 20px;
+    padding: 0 0 44px;
+  }
+
+  .logout {
+    height: 36px;
+  }
+
+  .avatarArea {
+    justify-self: center;
+    margin-left: 0;
+  }
+
+  .avatar {
+    width: 150px;
+    height: 150px;
+  }
+
+  .avatarBadge {
+    right: 8px;
+    bottom: 8px;
+    width: 34px;
+    height: 34px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .avatarBackdrop {
+    display: none;
+  }
+
+  // 태블릿 이상은 사진 바로 아래의 작은 메뉴
+  .avatarMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    min-width: 96px;
+    padding-bottom: 0;
+    border: 1px solid v.$color-border;
+    border-radius: v.$space-sm;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(-50%);
+
+    button {
+      min-height: 40px;
+      font-size: 14px;
+
+      & + button {
+        border-top: 0;
+      }
+    }
+  }
+
+  .nicknameArea {
+    align-self: end;
+  }
+
+  .nickname {
+    overflow: visible;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .stats {
+    align-self: start;
+    gap: 40px;
+    margin-top: 0;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .stat {
+    flex: none;
+    flex-direction: row;
+    gap: 4px;
+    font-size: 16px;
+
+    span {
+      color: inherit;
+    }
+  }
+
+  .grid {
+    gap: v.$space-sm;
+  }
+}

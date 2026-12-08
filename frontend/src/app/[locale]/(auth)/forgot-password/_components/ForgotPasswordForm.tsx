@@ -1,20 +1,47 @@
+"use client";
+
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import Button from "@/components/ui/Button/Button";
-import Input from "@/components/ui/Input/Input";
-import styles from "../_styles/forgot-password.module.scss";
+import EmailResetForm from "./EmailResetForm";
+import PhoneResetForm from "./PhoneResetForm";
+import styles from "../../register/_styles/register.module.scss";
 
+const METHODS = ["email", "phone"] as const;
+
+type Method = (typeof METHODS)[number];
+
+// 코드적 해석: 선택한 방식의 상태에 따라 이메일 폼 또는 번호 폼을 렌더링
+// 기능적 설명: 비밀번호를 찾을 방법(이메일, 핸드폰 번호)을 고르는 화면
 export default function ForgotPasswordForm() {
   const t = useTranslations("forgotPassword");
   const tCommon = useTranslations("common");
+  const [method, setMethod] = useState<Method>("email");
 
   return (
     <div className={styles.container}>
       <h1 className={styles.logo}>{tCommon("logo")}</h1>
-      <form className={styles.form}>
-        <Input type="email" placeholder={tCommon("email")} aria-label={tCommon("email")} autoComplete="email" />
-        <Button type="submit" className={styles.submit}>{t("submit")}</Button>
-      </form>
+      <div className={styles.form}>
+        {/* 회원가입의 성별 선택과 같은 모양의 선택 컨트롤 */}
+        <fieldset className={styles.field}>
+          <legend className={styles.label}>{t("method")}</legend>
+          <div className={styles.options}>
+            {METHODS.map((value) => (
+              <label key={value} className={styles.option}>
+                <input
+                  type="radio"
+                  name="method"
+                  value={value}
+                  checked={method === value}
+                  onChange={() => setMethod(value)}
+                />
+                <span>{t(`methods.${value}`)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {method === "email" ? <EmailResetForm /> : <PhoneResetForm />}
+      </div>
       <nav className={styles.links}>
         <Link href="/">{t("login")}</Link>
       </nav>

@@ -12,7 +12,6 @@ import {
   EMAIL_MAX_LENGTH,
   GENDERS,
   NAME_MAX_LENGTH,
-  NICKNAME_MAX_LENGTH,
   PASSWORD_MAX_LENGTH,
   sanitizePhone,
   toBirthDate,
@@ -20,6 +19,7 @@ import {
   type RegisterField,
   type RegisterValues,
 } from "../_utils/validation";
+import { NICKNAME_MAX_LENGTH } from "@/utils/nickname";
 import { COUNTRIES } from "../_utils/countries";
 import styles from "../_styles/register.module.scss";
 
@@ -45,7 +45,7 @@ export default function RegisterForm() {
   const [birth, setBirth] = useState(INITIAL_BIRTH);
   const [touched, setTouched] = useState<Partial<Record<RegisterField, boolean>>>({});
   const [isSending, setIsSending] = useState(false);
-  const [sendError, setSendError] = useState<"emailTaken" | "error" | null>(null);
+  const [sendError, setSendError] = useState<"emailTaken" | "tooMany" | "error" | null>(null);
   // 값이 있으면 인증번호 입력 화면을 표시 (인증번호를 보낸 시점의 입력값)
   const [pendingSignup, setPendingSignup] = useState<SignupData | null>(null);
   const errors = validateRegister({ ...values, birthDate: toBirthDate(birth.year, birth.month, birth.day) });

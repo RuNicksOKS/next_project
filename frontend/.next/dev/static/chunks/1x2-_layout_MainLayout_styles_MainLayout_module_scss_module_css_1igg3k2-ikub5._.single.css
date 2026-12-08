@@ -1,0 +1,23 @@
+/* [project]/src/components/layout/MainLayout/styles/MainLayout.module.scss.module.css [app-client] (css) */
+.MainLayout-module-scss-module__ke5gAa__container {
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  flex-direction: column;
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .MainLayout-module-scss-module__ke5gAa__container {
+    padding-bottom: 0;
+    padding-left: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .MainLayout-module-scss-module__ke5gAa__container {
+    padding-left: 240px;
+  }
+}
+
+/*# sourceMappingURL=1x2-_layout_MainLayout_styles_MainLayout_module_scss_module_css_1igg3k2-ikub5._.single.css.map*/

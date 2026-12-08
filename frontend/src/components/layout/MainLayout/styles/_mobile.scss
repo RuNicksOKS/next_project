@@ -1,1 +1,10 @@
-// 모바일 스타일 (기본)
+// 모바일 스타일 (기본): 하단 메뉴에 가려지지 않도록 아래 여백 확보
+@use "variables" as v;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: calc(#{v.$nav-height} + env(safe-area-inset-bottom));
+}

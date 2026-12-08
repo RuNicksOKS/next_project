@@ -1,5 +1,10 @@
+// 태블릿: 왼쪽 메뉴 너비만큼 여백 확보
 @use "mixins" as m;
+@use "variables" as v;
 
 @include m.tablet {
-  // 태블릿 스타일
+  .container {
+    padding-bottom: 0;
+    padding-left: v.$nav-width-tablet;
+  }
 }

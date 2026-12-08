@@ -17,7 +17,7 @@ type Props = {
 };
 
 type Message =
-  | { type: "error"; key: `verify.errors.${"invalidCode" | "expired" | "emailTaken" | "invalidInput" | "error"}` | `sendErrors.${"emailTaken" | "error"}` }
+  | { type: "error"; key: `verify.errors.${"invalidCode" | "tooManyAttempts" | "expired" | "emailTaken" | "invalidInput" | "error"}` | `sendErrors.${"emailTaken" | "tooMany" | "error"}` }
   | { type: "notice"; key: "verify.resent" };
 
 // 이메일로 받은 인증번호를 입력받아 회원가입을 완료하는 화면 컴포넌트

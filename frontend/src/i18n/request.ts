@@ -9,12 +9,14 @@ export default getRequestConfig(async () => {
   const locale = await rootParams.locale();
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const [common, login, register, forgotPassword, feed] = await Promise.all([
+  const [common, login, register, forgotPassword, resetPassword, feed, profile] = await Promise.all([
     import(`./locales/${locale}/common.json`),
     import(`./locales/${locale}/login.json`),
     import(`./locales/${locale}/register.json`),
     import(`./locales/${locale}/forgot-password.json`),
+    import(`./locales/${locale}/reset-password.json`),
     import(`./locales/${locale}/feed.json`),
+    import(`./locales/${locale}/profile.json`),
   ]);
 
   return {
@@ -24,7 +26,9 @@ export default getRequestConfig(async () => {
       login: login.default,
       register: register.default,
       forgotPassword: forgotPassword.default,
+      resetPassword: resetPassword.default,
       feed: feed.default,
+      profile: profile.default,
     },
   };
 });

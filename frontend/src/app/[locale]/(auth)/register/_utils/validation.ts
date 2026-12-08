@@ -1,4 +1,5 @@
 // 회원가입 입력값 검사 규칙
+import { NICKNAME_PATTERN, normalizeNickname } from "@/utils/nickname";
 import { COUNTRIES } from "./countries";
 
 // 회원가입 폼의 입력값
@@ -48,22 +49,17 @@ export const PASSWORD_MAX_LENGTH = 64;
 
 export const NAME_MAX_LENGTH = 50;
 
-export const NICKNAME_MAX_LENGTH = 20;
-
 // 백엔드의 이메일 형식 검사와 같은 규칙
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // 공백 없이 8~64자, 영문·숫자·특수문자를 각각 1개 이상 포함
-const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d])\S{8,64}$/;
+export const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d])\S{8,64}$/;
 
 // 글자로 시작하는 2~50자 (공백과 . ' · - 허용, 숫자는 불가)
 const NAME_PATTERN = /^(?=.{2,50}$)\p{L}[\p{L}\p{M} .'·-]*$/u;
 
-// 2~20자의 글자, 숫자, 밑줄 (공백 불가)
-const NICKNAME_PATTERN = /^[\p{L}\p{N}_]{2,20}$/u;
-
 // 여러 나라의 번호를 받기 위해 자릿수만 확인: 7~15자리 숫자 (국가번호는 국가 선택칸에서 지정)
-const PHONE_PATTERN = /^\d{7,15}$/;
+export const PHONE_PATTERN = /^\d{7,15}$/;
 
 // 입력한 번호에서 숫자와 맨 앞의 +만 남기는 함수 (-, 공백, 괄호 등은 제거)
 // 맨 앞의 +는 국가번호를 함께 입력한 것을 알려주기 위해 남기며, 검사에서 오류가 됨
@@ -120,8 +116,9 @@ export function validateRegister(values: RegisterValues, today: Date = new Date(
   if (!name) errors.name = "nameRequired";
   else if (!NAME_PATTERN.test(name)) errors.name = "nameFormat";
 
-  if (!values.nickname) errors.nickname = "nicknameRequired";
-  else if (!NICKNAME_PATTERN.test(values.nickname)) errors.nickname = "nicknameFormat";
+  const nickname = normalizeNickname(values.nickname);
+  if (!nickname) errors.nickname = "nicknameRequired";
+  else if (!NICKNAME_PATTERN.test(nickname)) errors.nickname = "nicknameFormat";
 
   if (!(GENDERS as readonly string[]).includes(values.gender)) errors.gender = "genderRequired";
 

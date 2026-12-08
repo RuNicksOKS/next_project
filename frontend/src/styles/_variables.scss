@@ -19,3 +19,8 @@ $color-auth-primary: #7a6450;
 $color-auth-primary-hover: #635040;
 $color-auth-focus: #7a6450;
 $color-auth-error: #b3261e;
+
+// 메인 메뉴 크기 (모바일 하단 높이, 태블릿·PC 왼쪽 너비)
+$nav-height: 56px;
+$nav-width-tablet: 72px;
+$nav-width-pc: 240px;

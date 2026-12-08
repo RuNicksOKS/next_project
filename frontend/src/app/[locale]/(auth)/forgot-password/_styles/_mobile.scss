@@ -1,4 +1,45 @@
 // 모바일 스타일 (기본)
 @use "auth-form";
+@use "variables" as v;
 
 @include auth-form.base;
+
+// 번호로 조회한 계정(가린 이메일) 선택 목록
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: v.$space-sm;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: v.$space-sm;
+  padding: 12px 20px;
+  border: 1px solid v.$color-auth-line;
+  border-radius: 14px;
+  background: v.$color-auth-field;
+  cursor: pointer;
+
+  input {
+    accent-color: v.$color-auth-primary;
+  }
+
+  span {
+    overflow-wrap: anywhere; // 긴 이메일 주소가 화면을 벗어나지 않도록 줄바꿈
+  }
+
+  &:has(input:checked) {
+    border-color: v.$color-auth-primary;
+  }
+}

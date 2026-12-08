@@ -1,0 +1,43 @@
+// 태블릿 (768px 이상): 아이콘만 있는 좁은 왼쪽 메뉴
+@use "mixins" as m;
+@use "variables" as v;
+
+@include m.tablet {
+  .nav {
+    top: 0;
+    right: auto;
+    width: v.$nav-width-tablet;
+    padding: v.$space-md 12px;
+    border-top: 0;
+    border-right: 1px solid v.$color-border;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: v.$space-sm;
+    height: auto;
+
+    li {
+      flex: none;
+    }
+  }
+
+  .navItem {
+    height: 48px;
+    border-radius: v.$space-sm;
+
+    &:hover:not(:disabled) {
+      background: v.$color-auth-visual;
+    }
+  }
+
+  // 글자는 화면에서만 숨기고 화면 읽기 프로그램에는 남김
+  .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
