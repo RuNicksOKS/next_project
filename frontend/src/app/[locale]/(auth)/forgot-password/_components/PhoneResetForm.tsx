@@ -7,13 +7,16 @@ import Input from "@/components/ui/Input/Input";
 import { lookupAccounts, requestResetLink, type ResetAccount, type SendLinkResult } from "../_services/passwordReset";
 import { COUNTRIES } from "../../register/_utils/countries";
 import { PHONE_PATTERN, sanitizePhone } from "../../register/_utils/validation";
-import styles from "../../register/_styles/register.module.scss";
+import styles from "../../_styles/auth-common.module.scss";
 import resetStyles from "../_styles/forgot-password.module.scss";
 
 type ErrorKey = "notFound" | Exclude<SendLinkResult, "success">;
 
-// 코드적 해석: 번호 조회 → 가린 이메일 선택 → 링크 전송의 단계를 accounts와 sentEmail 상태로 구분
-// 기능적 설명: 핸드폰 번호로 가입 이메일을 확인하고 그 메일로 재설정 링크를 받는 폼
+/**
+ * 기능적 설명: 핸드폰 번호로 가입 이메일을 확인하고, 그 메일로 재설정 링크를 받는 폼.
+ * 코드적 해석: 번호 조회, 가린 이메일 선택, 링크 전송의 3단계로 진행한다.
+ * 단계는 accounts(조회 결과)와 sentEmail(전송 완료 여부) 상태로 구분하며, 전송이 끝나면 안내 문구만 보여준다.
+ */
 export default function PhoneResetForm() {
   const t = useTranslations("forgotPassword");
   const tRegister = useTranslations("register");
@@ -28,8 +31,10 @@ export default function PhoneResetForm() {
   const canLookup = country !== "" && PHONE_PATTERN.test(phone);
   const selectedAccount = accounts?.find((account) => account.selection === selected);
 
-  // 코드적 해석: 조회 결과, 선택, 전송 결과, 오류 상태를 초기화
-  // 기능적 설명: 번호가 바뀌었는데 이전 조회 결과로 전송되는 것을 방지
+  /**
+   * 기능적 설명: 번호가 바뀌었는데 이전 조회 결과로 링크가 전송되는 것을 막는다.
+   * 코드적 해석: 조회된 계정 목록, 선택값, 전송 완료 이메일, 오류 상태를 모두 초기값으로 되돌린다.
+   */
   function clearResult() {
     setAccounts(null);
     setSelected("");
@@ -37,8 +42,11 @@ export default function PhoneResetForm() {
     setError(null);
   }
 
-  // 코드적 해석: 번호로 계정을 조회해 결과가 하나면 바로 선택하고, 없으면 오류 표시
-  // 기능적 설명: 입력한 번호의 가입 이메일 확인
+  /**
+   * 기능적 설명: 입력한 번호로 가입된 이메일 계정을 조회한다.
+   * 코드적 해석: 입력이 유효할 때 이전 결과를 비우고 조회 API를 호출한다.
+   * 실패하면 해당 오류를, 결과가 없으면 notFound 오류를 표시하고, 계정이 있으면 목록을 저장한다. 계정이 하나뿐이면 자동으로 선택한다.
+   */
   async function lookup() {
     if (!canLookup) return;
 
@@ -57,8 +65,13 @@ export default function PhoneResetForm() {
     }
   }
 
-  // 코드적 해석: 선택값으로 전송을 요청하며, 선택값이 만료되면 조회 전 상태로 되돌림
-  // 기능적 설명: 사용자가 맞다고 확인한 메일로 재설정 링크 전송
+  /**
+   * 기능적 설명: 사용자가 확인한 이메일로 재설정 링크를 전송한다.
+   * 코드적 해석: 계정의 선택값으로 전송 API를 호출한다. 성공하면 가린 이메일을 저장해 완료 화면으로 바꾸고,
+   * 선택값이 만료되었으면(invalidSelection) 조회 전 상태로 되돌린 뒤 오류를 표시한다.
+   *
+   * @param account 사용자가 선택한 계정
+   */
   async function sendLink(account: ResetAccount) {
     setIsPending(true);
     setError(null);
@@ -73,8 +86,12 @@ export default function PhoneResetForm() {
     setError(result);
   }
 
-  // 코드적 해석: 조회 전에는 조회를, 계정을 선택한 뒤에는 링크 전송을 실행
-  // 기능적 설명: 단계에 맞는 제출 처리 (중복 제출 방지)
+  /**
+   * 기능적 설명: 현재 단계에 맞는 제출 동작을 실행한다. 처리 중에는 중복 제출을 막는다.
+   * 코드적 해석: 기본 제출 동작을 막고, 아직 조회 전이면 계정 조회를, 계정을 선택한 상태면 링크 전송을 실행한다.
+   *
+   * @param event 폼 제출 이벤트
+   */
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isPending) return;

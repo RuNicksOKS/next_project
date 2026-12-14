@@ -1,10 +1,10 @@
 // 모바일 스타일 (기본)
-@use "auth-form";
+// 인증 화면이 함께 쓰는 스타일(container, form 등)은 (auth)/_styles/auth-common.module.scss에 있음
+// 이 파일에는 비밀번호 찾기 화면에서만 쓰는 스타일을 둠
 @use "variables" as v;
 
-@include auth-form.base;
-
 // 번호로 조회한 계정(가린 이메일) 선택 목록
+// fieldset의 기본 테두리와 여백을 없애고 항목을 세로로 나열
 .accounts {
   display: flex;
   flex-direction: column;
@@ -21,6 +21,7 @@
   }
 }
 
+// 선택 목록의 항목 한 줄(라디오 + 가린 이메일). 선택되면 테두리 색으로 표시
 .account {
   display: flex;
   align-items: center;

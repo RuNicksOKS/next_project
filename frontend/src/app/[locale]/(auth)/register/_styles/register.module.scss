@@ -1,3 +1,5 @@
+// 모바일(기본) 스타일을 먼저 불러온 뒤 태블릿, PC 스타일이 차례로 덮어쓰도록 하는 진입 파일
+// 회원가입 화면 전용 스타일 (인증 화면 공통 스타일은 (auth)/_styles/auth-common.module.scss)
 @use "mobile";
 @use "tablet";
 @use "pc";

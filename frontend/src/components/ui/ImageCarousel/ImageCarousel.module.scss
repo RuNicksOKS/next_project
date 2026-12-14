@@ -1,0 +1,86 @@
+@use "variables" as v;
+
+// 점을 사진 위에 겹쳐 놓기 위한 기준 영역
+.carousel {
+  position: relative;
+}
+
+// 사진 목록: 한 장씩 멈추며 가로로 넘기고, 스크롤바는 숨김
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    background: v.$color-auth-visual;
+  }
+}
+
+// 마우스로 끄는 동안에는 멈춤 동작을 꺼서 손을 따라 자연스럽게 움직이게 함
+.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+// 사진 개수만큼의 동그란 표시: 사진 아래쪽에 겹쳐 표시하고, 점이 아닌 곳을 눌러도 사진 드래그가 되도록 클릭은 통과시킴
+.dots {
+  position: absolute;
+  right: 0;
+  bottom: v.$space-sm;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: v.$space-sm;
+  pointer-events: none;
+}
+
+// 눌러서 이동하는 표시: 보이는 크기는 8px이고 누를 수 있는 영역만 넓게 잡음
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s, transform 0.2s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: 2px;
+  }
+}
+
+// 지금 보고 있는 사진의 표시
+.active {
+  background: #fff;
+  transform: scale(1.25);
+}

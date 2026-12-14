@@ -4,6 +4,9 @@
   "logo": "LOGO",
   "email": "Email",
   "password": "Password",
+  "carousel": {
+    "goTo": "Show photo {index} of {total}"
+  },
   "nav": {
     "label": "Menu",
     "feed": "Board",

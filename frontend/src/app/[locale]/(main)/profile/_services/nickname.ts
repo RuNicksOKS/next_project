@@ -1,5 +1,4 @@
-// 닉네임 변경 API 호출
-import { fetchSession, type SessionUser } from "@/services/session";
+import { fetchSession, type SessionUser } from "@/api/session";
 
 // 화면에 표시할 오류 종류 (번역 파일의 profile.nickname.errors 항목 이름)
 export type NicknameError = "format" | "tooMany" | "failed";
@@ -9,8 +8,14 @@ export type NicknameResult =
   | { status: "anonymous" }
   | { status: "error"; error: NicknameError };
 
-// 코드적 해석: 최신 CSRF 토큰을 조회해 PATCH로 요청하고, 응답 상태와 오류 코드를 화면용 결과로 변환
-// 기능적 설명: 본인 닉네임 변경
+/**
+ * 기능적 설명: 본인의 닉네임을 변경한다.
+ * 코드적 해석: 먼저 세션을 조회해 최신 CSRF 토큰을 얻고(비로그인이나 조회 실패면 바로 결과 반환), PATCH로 변경을 요청한다.
+ * 응답 상태 401은 anonymous, 429는 tooMany, 성공이면 갱신된 회원 정보를 돌려주고, 오류 코드 invalid_nickname은 format, 그 외 실패는 failed로 변환한다.
+ *
+ * @param nickname 새 닉네임
+ * @returns 변경 결과
+ */
 export async function updateNickname(nickname: string): Promise<NicknameResult> {
   const session = await fetchSession();
   if (session.status === "anonymous") return { status: "anonymous" };

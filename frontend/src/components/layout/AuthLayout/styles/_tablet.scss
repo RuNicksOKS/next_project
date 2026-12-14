@@ -3,6 +3,7 @@
 @use "mixins" as m;
 
 @include m.tablet {
+  // 테두리와 안쪽 여백을 추가해 카드 모양으로 표시
   .card {
     max-width: 400px;
     padding: 48px 40px;

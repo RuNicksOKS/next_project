@@ -3,6 +3,7 @@
 @use "variables" as v;
 
 @include m.tablet {
+  // 하단 고정을 왼쪽 세로 고정으로 바꿈 (top: 0과 width로 화면 높이를 채움)
   .nav {
     top: 0;
     right: auto;
@@ -12,6 +13,7 @@
     border-right: 1px solid v.$color-border;
   }
 
+  // 항목을 세로로 나열하고 너비 나누기를 해제
   .navList {
     flex-direction: column;
     gap: v.$space-sm;
@@ -22,6 +24,7 @@
     }
   }
 
+  // 고정 높이의 둥근 항목. 마우스를 올리면 배경색으로 표시 (비활성 항목 제외)
   .navItem {
     height: 48px;
     border-radius: v.$space-sm;

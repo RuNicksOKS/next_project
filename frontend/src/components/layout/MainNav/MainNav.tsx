@@ -43,9 +43,11 @@ const NAV_ITEMS = [
   },
 ] as const;
 
-// 코드적 해석: 메뉴 목록을 순서대로 그리고 현재 경로와 일치하는 항목을 강조. 경로가 없는 항목은 비활성 버튼으로 표시
-//   화면 너비에 따라 CSS로 하단 탭(모바일), 아이콘 메뉴(태블릿), 사이드바(PC)가 됨
-// 기능적 설명: 로그인 후 화면에서 공통으로 사용하는 메뉴
+/**
+ * 기능적 설명: 로그인 후 화면에서 공통으로 사용하는 메뉴.
+ * 코드적 해석: 메뉴 목록을 순서대로 그리면서 현재 경로와 일치하는 항목을 강조하고 현재 페이지로 표시한다.
+ * 경로가 없는 항목은 누를 수 없는 비활성 버튼으로 그린다. 화면 너비에 따라 CSS가 하단 탭(모바일), 아이콘 메뉴(태블릿), 사이드바(PC)로 바꿔 보여준다.
+ */
 export default function MainNav() {
   const t = useTranslations("common.nav");
   const tCommon = useTranslations("common");
@@ -57,6 +59,7 @@ export default function MainNav() {
       <ul className={styles.navList}>
         {NAV_ITEMS.map((item) => {
           const isActive = item.href === pathname;
+          // 링크와 비활성 버튼이 같은 모양(아이콘 + 이름)을 쓰도록 내용을 한 번만 만들어 공유
           const content = (
             <>
               <svg className={styles.navIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

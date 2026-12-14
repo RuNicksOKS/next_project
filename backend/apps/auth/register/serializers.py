@@ -1,68 +1,35 @@
-# 회원가입 입력값의 서버 검사 규칙
-# 화면의 검사(frontend의 register/_utils/validation.ts, countries.ts)와 같은 규칙이므로 함께 수정해야 함
+# 회원가입 입력값의 서버 검사 규칙 (여러 기능이 함께 쓰는 규칙은 ../validators.py)
+# 화면의 검사(frontend의 register/_utils/validation.ts)와 같은 규칙이므로 함께 수정해야 함
 import re
-import unicodedata
 from datetime import date, datetime, timedelta, timezone
 
+from ..validators import (
+    COUNTRY_CODES,
+    PHONE_PATTERN,
+    is_valid_email,
+    is_valid_name,
+    is_valid_nickname,
+    is_valid_password,
+    normalize_nickname,
+)
 
-EMAIL_PATTERN = re.compile(r'[^\s@]+@[^\s@]+\.[^\s@]+')
-EMAIL_MAX_LENGTH = 254
-PHONE_PATTERN = re.compile(r'[0-9]{7,15}')
 BIRTH_DATE_PATTERN = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
 MIN_BIRTH_DATE = date(1900, 1, 1)
 GENDERS = ('male', 'female')
-COUNTRY_CODES = frozenset({
-    'KR', 'JP', 'US', 'CA', 'CN', 'TW', 'HK', 'SG', 'VN', 'TH', 'PH',
-    'ID', 'MY', 'IN', 'AU', 'NZ', 'GB', 'DE', 'FR', 'IT', 'ES',
-})
 
 
-# 문자가 지정한 유니코드 분류(L: 글자, M: 결합 문자, N: 숫자)에 속하는지 확인하는 함수
-def _is_category(char, categories):
-    return unicodedata.category(char)[0] in categories
-
-
-# 이메일 형식과 길이를 확인하는 함수
-def is_valid_email(value):
-    return len(value) <= EMAIL_MAX_LENGTH and EMAIL_PATTERN.fullmatch(value) is not None
-
-
-# 공백 없이 8~64자이며 영문, 숫자, 특수문자를 모두 포함하는지 확인하는 함수
-def is_valid_password(value):
-    return (
-        8 <= len(value) <= 64
-        and not any(char.isspace() for char in value)
-        and all(re.search(pattern, value) for pattern in (r'[A-Za-z]', r'[0-9]', r'[^A-Za-z0-9]'))
-    )
-
-
-# 글자로 시작하는 2~50자의 이름인지 확인하는 함수 (공백과 . ' · - 허용)
-def is_valid_name(value):
-    return (
-        2 <= len(value) <= 50
-        and _is_category(value[0], 'L')
-        and all(_is_category(char, 'LM') or char in " .'·-" for char in value)
-    )
-
-
-# 코드적 해석: 전각 공백(U+3000)을 일반 공백(U+0020)으로 바꾼 뒤 앞뒤 공백 제거 (탭 등은 남겨 검사에서 거부)
-# 기능적 설명: 일본어 키보드 입력을 포함해 검사와 저장 전에 닉네임 정리
-def normalize_nickname(value):
-    return value.replace('\u3000', ' ').strip(' ')
-
-
-# 코드적 해석: 전체 길이를 확인하고 일반 공백으로 나눈 각 조각이 비어 있지 않은 글자, 숫자, 밑줄인지 확인
-#   (앞뒤 공백이나 연속 공백은 빈 조각이 생겨 거부)
-# 기능적 설명: 글자 사이의 띄어쓰기 한 칸을 허용하는 2~20자 닉네임 검사
-def is_valid_nickname(value):
-    return 2 <= len(value) <= 20 and all(
-        word and all(_is_category(char, 'LN') or char == '_' for char in word)
-        for word in value.split(' ')
-    )
-
-
-# YYYY-MM-DD 문자열을 허용 범위의 날짜로 바꾸는 함수 (잘못된 값이면 None)
 def parse_birth_date(value):
+    """기능적 설명: YYYY-MM-DD 문자열을 허용 범위의 생년월일 날짜로 바꾼다.
+
+    코드적 해석: 형식을 확인하고 실제 존재하는 날짜로 변환한다. 변환한 날짜가 최소 날짜 이상이고
+    오늘 이하일 때만 날짜를 반환하며, 형식이 틀리거나 범위를 벗어나면 None을 반환한다.
+
+    Args:
+        value: 검사할 날짜 문자열.
+
+    Returns:
+        날짜 객체. 올바르지 않으면 None.
+    """
     if not BIRTH_DATE_PATTERN.fullmatch(value):
         return None
     try:
@@ -74,8 +41,19 @@ def parse_birth_date(value):
     return parsed if MIN_BIRTH_DATE <= parsed <= latest else None
 
 
-# 가입 요청 전체를 검사해 (정리된 값, 문제가 있는 첫 번째 항목 이름)을 반환하는 함수
 def validate_signup(data):
+    """기능적 설명: 가입 요청 전체를 검사하고 저장에 쓸 정리된 값을 만든다.
+
+    코드적 해석: 모든 항목이 비어 있지 않은 문자열인지 먼저 확인한 뒤, 이메일, 이름, 닉네임은 앞뒤 공백을 정리한다.
+    그 다음 항목별 규칙을 순서대로 검사해 처음으로 문제가 있는 항목의 이름을 반환한다. 모두 통과하면 생년월일을 날짜로 바꿔 반환한다.
+
+    Args:
+        data: 가입 요청에서 받은 값.
+
+    Returns:
+        (정리된 값, 문제가 있는 첫 번째 항목 이름) 튜플. 문제가 없으면 항목 이름은 None이고,
+        문제가 있으면 정리된 값이 None이다.
+    """
     fields = ('email', 'password', 'confirmPassword', 'username', 'nickname',
               'gender', 'birthDate', 'country', 'phone', 'verification_code')
     # 모든 항목은 비어 있지 않은 문자열이어야 함

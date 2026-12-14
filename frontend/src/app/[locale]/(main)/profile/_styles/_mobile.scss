@@ -13,6 +13,7 @@
   text-align: center;
 }
 
+// 불러오기 실패 후 다시 시도 버튼
 .retry {
   padding: v.$space-sm v.$space-md;
   border: 1px solid v.$color-border;
@@ -31,6 +32,7 @@
   padding: v.$space-md v.$space-md 0;
 }
 
+// 둥근 알약 모양 버튼. 마우스를 올리면 강조 색으로 채워지고, 요청 중(disabled)에는 흐리게 표시
 .logout {
   display: inline-flex;
   align-items: center;
@@ -72,6 +74,7 @@
   height: 16px;
 }
 
+// 로그아웃 실패 안내 (버튼 아래)
 .logoutError {
   color: v.$color-auth-error;
   font-size: 12px;
@@ -97,6 +100,7 @@
   margin-left: v.$space-md * 2;
 }
 
+// 원형 사진 버튼. 사진을 원 안에 잘라 채우고, 요청 중에는 흐리게 표시
 .avatar {
   display: flex;
   align-items: center;
@@ -121,6 +125,7 @@
   }
 }
 
+// 사진 비율이 달라도 원을 빈틈없이 채우도록 가운데 기준으로 잘라 표시
 .avatarImage {
   width: 100%;
   height: 100%;
@@ -170,6 +175,7 @@
   animation: avatar-spin 0.8s linear infinite;
 }
 
+// 로딩 표시를 한 바퀴 회전시키는 애니메이션
 @keyframes avatar-spin {
   to {
     transform: rotate(360deg);
@@ -239,6 +245,7 @@
   }
 }
 
+// 확인창(삭제 확인, 닉네임 편집) 하단의 버튼 묶음. 버튼을 같은 너비로 나란히 배치
 .confirmActions {
   display: flex;
   gap: v.$space-sm;
@@ -321,6 +328,7 @@
   }
 }
 
+// 닉네임 편집창의 제목
 .dialogTitle {
   margin-bottom: v.$space-md;
   font-size: 16px;
@@ -337,12 +345,14 @@
   font-size: 16px;
 }
 
+// 닉네임 편집창의 오류 안내
 .dialogError {
   margin-top: v.$space-sm;
   color: v.$color-auth-error;
   font-size: 13px;
 }
 
+// 게시물, 팔로워, 팔로잉 수: 프로필 영역의 아래 행 전체에 같은 너비로 나눠 표시
 .stats {
   grid-area: stats;
   display: flex;
@@ -363,7 +373,7 @@
   }
 }
 
-// 게시물 영역
+// 게시물 영역: 탭 제목, 3열 격자, 게시물이 없을 때의 빈 상태 안내
 .tab {
   display: flex;
   align-items: center;
@@ -386,6 +396,7 @@
   gap: 2px;
 }
 
+// 게시물이 없을 때 격자 전체 너비를 사용해 가운데에 안내를 표시
 .empty {
   grid-column: 1 / -1;
   display: flex;
@@ -401,4 +412,134 @@
 .emptyIcon {
   width: 64px;
   height: 64px;
+}
+
+// 다른 회원의 프로필 사진: 눌러서 편집하는 버튼이 아니므로 누르는 모양을 쓰지 않음
+.avatarReadonly {
+  cursor: default;
+}
+
+// 닉네임 옆(모바일은 아래줄 정렬 없이 한 줄)의 팔로우 버튼 영역
+.followArea {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: v.$space-sm;
+}
+
+// 팔로우 전에는 강조색, 팔로우 중에는 테두리만 있는 버튼
+.follow,
+.following {
+  min-height: 36px;
+  padding: 0 v.$space-md;
+  border: 1px solid v.$color-auth-primary;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+}
+
+.follow {
+  background: v.$color-auth-primary;
+  color: #fff;
+}
+
+.following {
+  background: v.$color-bg;
+  color: v.$color-auth-primary;
+}
+
+// 게시물 격자의 한 칸: 정사각형으로 사진을 채우고, 사진이 없는 글은 글 일부를 표시
+.postTile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: v.$color-auth-visual;
+  color: inherit;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: -2px;
+  }
+}
+
+.postTileText {
+  display: -webkit-box;
+  padding: v.$space-sm;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+}
+
+// 사진이 여러 장인 게시글임을 알리는 표시
+.postTileBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 12px;
+}
+
+// 게시글 목록의 불러오는 중, 실패, 더 보기 안내
+.postsStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$space-sm;
+  padding: v.$space-md;
+  text-align: center;
+}
+
+// 게시글 상세창은 내용이 길면 창 안에서 스크롤
+.detailDialog {
+  width: min(480px, calc(100% - #{v.$space-md * 2}));
+  max-height: calc(100% - #{v.$space-lg * 2});
+  overflow-y: auto;
+  text-align: left;
+}
+
+.detailContent {
+  margin: v.$space-sm 0;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.detailMeta {
+  color: v.$color-auth-muted;
+  font-size: 13px;
+}
+
+// 수정한 글에 날짜 아래 줄로 표시하는 "수정됨"
+.detailEdited {
+  display: block;
 }

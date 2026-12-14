@@ -5,14 +5,16 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import EmailResetForm from "./EmailResetForm";
 import PhoneResetForm from "./PhoneResetForm";
-import styles from "../../register/_styles/register.module.scss";
+import styles from "../../_styles/auth-common.module.scss";
 
 const METHODS = ["email", "phone"] as const;
 
 type Method = (typeof METHODS)[number];
 
-// 코드적 해석: 선택한 방식의 상태에 따라 이메일 폼 또는 번호 폼을 렌더링
-// 기능적 설명: 비밀번호를 찾을 방법(이메일, 핸드폰 번호)을 고르는 화면
+/**
+ * 기능적 설명: 비밀번호를 찾을 방법(이메일, 핸드폰 번호)을 고르는 화면.
+ * 코드적 해석: 선택한 방식을 상태로 저장하고, 값에 따라 EmailResetForm 또는 PhoneResetForm을 렌더링한다.
+ */
 export default function ForgotPasswordForm() {
   const t = useTranslations("forgotPassword");
   const tCommon = useTranslations("common");

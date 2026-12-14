@@ -4,6 +4,9 @@
   "logo": "LOGO",
   "email": "メールアドレス",
   "password": "パスワード",
+  "carousel": {
+    "goTo": "{total}枚中{index}枚目の写真を表示"
+  },
   "nav": {
     "label": "メニュー",
     "feed": "掲示板",

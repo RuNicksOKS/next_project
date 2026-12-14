@@ -1,5 +1,4 @@
-// 프로필 사진 변경, 삭제 API 호출
-import { fetchSession, type SessionUser } from "@/services/session";
+import { fetchSession, type SessionUser } from "@/api/session";
 
 // 화면에 표시할 오류 종류 (번역 파일의 profile.photo.errors 항목 이름)
 export type ProfileImageError = "tooLarge" | "invalidImage" | "tooMany" | "failed";
@@ -12,8 +11,15 @@ export type ProfileImageResult =
 // 서버의 허용 용량과 같은 값 (backend의 apps/auth/profile/serializers.py)
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
-// 코드적 해석: 최신 CSRF 토큰을 조회해 X-CSRFToken 헤더로 요청하고, 응답 상태와 오류 코드를 화면용 결과로 변환
-// 기능적 설명: 사진 변경과 삭제가 함께 쓰는 요청 처리
+/**
+ * 기능적 설명: 프로필 사진 변경과 삭제가 함께 쓰는 요청 처리 함수.
+ * 코드적 해석: 세션을 조회해 최신 CSRF 토큰을 얻고(비로그인이나 조회 실패면 바로 결과 반환), X-CSRFToken 헤더에 담아 요청한다.
+ * 응답 상태 401은 anonymous, 429는 tooMany, 성공이면 갱신된 회원 정보를 돌려주고, 오류 코드에 따라 tooLarge, invalidImage, failed로 변환한다.
+ *
+ * @param method 변경은 POST, 삭제는 DELETE
+ * @param body 변경 시 전송할 이미지 데이터
+ * @returns 요청 결과
+ */
 async function requestProfileImage(method: "POST" | "DELETE", body?: FormData): Promise<ProfileImageResult> {
   const session = await fetchSession();
   if (session.status === "anonymous") return { status: "anonymous" };
@@ -40,8 +46,13 @@ async function requestProfileImage(method: "POST" | "DELETE", body?: FormData): 
   }
 }
 
-// 코드적 해석: 용량을 넘으면 전송 없이 오류를 반환하고, 아니면 multipart의 image 항목으로 전송
-// 기능적 설명: 선택한 파일로 프로필 사진 변경
+/**
+ * 기능적 설명: 선택한 파일로 프로필 사진을 변경한다.
+ * 코드적 해석: 파일 용량이 허용치를 넘으면 전송 없이 tooLarge 오류를 반환한다. 아니면 파일을 image 항목에 담은 폼 데이터로 POST 요청한다.
+ *
+ * @param file 업로드할 이미지 파일
+ * @returns 변경 결과
+ */
 export async function uploadProfileImage(file: File): Promise<ProfileImageResult> {
   if (file.size > MAX_FILE_SIZE) return { status: "error", error: "tooLarge" };
 
@@ -50,8 +61,12 @@ export async function uploadProfileImage(file: File): Promise<ProfileImageResult
   return requestProfileImage("POST", body);
 }
 
-// 코드적 해석: DELETE 요청 전송
-// 기능적 설명: 프로필 사진을 삭제해 기본 이미지로 되돌림
+/**
+ * 기능적 설명: 프로필 사진을 삭제해 기본 이미지로 되돌린다.
+ * 코드적 해석: 공통 요청 함수에 DELETE 방식으로 요청을 위임한다.
+ *
+ * @returns 삭제 결과
+ */
 export async function deleteProfileImage(): Promise<ProfileImageResult> {
   return requestProfileImage("DELETE");
 }

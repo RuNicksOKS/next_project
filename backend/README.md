@@ -6,57 +6,62 @@ next_project/
 │   ├── 📁 apps/                   # 기능별 Django 앱
 │   │   ├── 📁 auth/               # 인증 및 회원 관리 (앱 라벨: api)
 │   │   │   ├── 📁 migrations/     # 데이터베이스 마이그레이션
-│   │   │   ├── 📁 tests/          # test_register.py, test_login.py, test_logout.py, test_forgot_password.py, test_profile_image.py, test_profile_nickname.py
+│   │   │   ├── 📁 tests/          # test_register.py, test_login.py, test_logout.py, test_forgot_password.py, test_profile_image.py, test_profile_nickname.py, test_user_code.py
 │   │   │   ├── 📄 __init__.py
 │   │   │   ├── 📄 admin.py        # 관리자 설정
 │   │   │   ├── 📄 apps.py         # 앱 설정
 │   │   │   ├── 📄 models.py       # 회원 및 인증 데이터 모델
+│   │   │   ├── 📄 payloads.py     # 로그인, 프로필 응답이 함께 쓰는 회원 정보 데이터 구성
 │   │   │   ├── 📄 session.py      # 로그인 세션 관리, 세션 인증 클래스
 │   │   │   ├── 📄 urls.py         # 인증 API 라우팅
-│   │   │   ├── 📁 login/          # 로그인
+│   │   │   ├── 📄 validators.py   # 회원가입, 비밀번호 찾기, 프로필이 함께 쓰는 입력값 검사 규칙
+│   │   │   ├── 📁 login/          # 로그인, 로그아웃
 │   │   │   │   ├── 📄 __init__.py
-│   │   │   │   ├── 📄 views.py        # 로그인 API, 로그인 상태 확인 API
-│   │   │   │   ├── 📄 serializers.py  # 구현 전
+│   │   │   │   ├── 📄 views.py        # 로그인 API, 로그인 상태 확인 API, 로그아웃 API
 │   │   │   │   └── 📄 throttles.py    # 로그인 시도 횟수 제한
 │   │   │   ├── 📁 register/       # 회원가입
 │   │   │   │   ├── 📄 __init__.py
-│   │   │   │   ├── 📄 views.py        # 회원가입 API
-│   │   │   │   ├── 📄 serializers.py  # 가입 입력값 서버 검사
-│   │   │   │   ├── 📄 email_verification.py # 가입 인증번호 전송 API
+│   │   │   │   ├── 📄 views.py        # 회원가입 API, 가입 인증번호 전송 API
+│   │   │   │   ├── 📄 serializers.py  # 가입 전용 입력값 검사 (생년월일, 성별, 가입 요청 전체)
 │   │   │   │   └── 📄 throttles.py    # 인증번호 전송 횟수 제한
 │   │   │   ├── 📁 forgot_password/ # 비밀번호 찾기 및 재설정
 │   │   │   │   ├── 📄 __init__.py
 │   │   │   │   ├── 📄 views.py        # 번호로 계정 조회, 재설정 링크 전송, 비밀번호 변경 API
 │   │   │   │   ├── 📄 serializers.py  # 입력값 검사, 계정 선택값 서명
 │   │   │   │   └── 📄 throttles.py    # 요청 횟수 제한
-│   │   │   ├── 📁 logout/         # 로그아웃
-│   │   │   │   ├── 📄 __init__.py
-│   │   │   │   └── 📄 views.py        # 로그아웃 API
 │   │   │   └── 📁 profile/        # 프로필
 │   │   │       ├── 📄 __init__.py
 │   │   │       ├── 📄 views.py        # 프로필 사진 변경/삭제, 닉네임 변경 API
 │   │   │       ├── 📄 serializers.py  # 사진 검사와 변환
 │   │   │       └── 📄 throttles.py    # 요청 횟수 제한
-│   │   ├── 📁 feed/               # 피드 및 게시글 관리 (구현 전)
+│   │   ├── 📁 feed/               # 피드, 게시글, 팔로우
 │   │   │   ├── 📁 migrations/
-│   │   │   ├── 📁 tests/          # test_posts.py
+│   │   │   ├── 📁 posts/          # 게시글 작성, 회원별 목록
+│   │   │   │   ├── 📄 __init__.py
+│   │   │   │   ├── 📄 views.py        # 게시글 작성, 회원별 게시글 목록 API
+│   │   │   │   ├── 📄 serializers.py  # 글, 공개 범위, 사진 검사와 사진 변환
+│   │   │   │   └── 📄 throttles.py    # 작성 횟수 제한
+│   │   │   ├── 📁 follows/        # 팔로우
+│   │   │   │   ├── 📄 __init__.py
+│   │   │   │   ├── 📄 views.py        # 팔로우, 언팔로우 API
+│   │   │   │   └── 📄 throttles.py    # 요청 횟수 제한
+│   │   │   ├── 📁 profile/        # 다른 회원의 프로필 요약
+│   │   │   │   ├── 📄 __init__.py
+│   │   │   │   └── 📄 views.py        # 프로필 요약(게시글, 팔로워, 팔로잉 수) API
+│   │   │   ├── 📁 tests/          # test_posts.py, test_follows.py
 │   │   │   ├── 📄 __init__.py
 │   │   │   ├── 📄 admin.py
 │   │   │   ├── 📄 apps.py
-│   │   │   ├── 📄 models.py       # 게시글 데이터 모델
-│   │   │   ├── 📄 urls.py         # 피드 API 라우팅
-│   │   │   └── 📄 posts.py        # 게시글 작성, 조회, 수정, 삭제
+│   │   │   ├── 📄 models.py       # Follow, Post(공개 규칙 visible_to 포함), PostImage 모델
+│   │   │   ├── 📄 payloads.py     # 응답용 데이터 구성 (공개 회원 정보, 게시글)
+│   │   │   └── 📄 urls.py         # 피드 API 라우팅
 │   │   ├── 📁 ai_chat/            # AI 채팅 (구현 전)
 │   │   │   ├── 📁 migrations/
-│   │   │   ├── 📁 tests/          # test_conversations.py, test_messages.py
 │   │   │   ├── 📄 __init__.py
 │   │   │   ├── 📄 admin.py
 │   │   │   ├── 📄 apps.py
 │   │   │   ├── 📄 models.py       # 대화 및 메시지 데이터 모델
-│   │   │   ├── 📄 urls.py         # AI 채팅 API 라우팅
-│   │   │   ├── 📄 conversations.py # 대화방 관리
-│   │   │   ├── 📄 messages.py     # 메시지 및 AI 응답 처리
-│   │   │   └── 📄 providers.py    # AI 모델 API 연동
+│   │   │   └── 📄 urls.py         # AI 채팅 API 라우팅
 │   │   └── 📄 __init__.py
 │   ├── 📁 common/                 # 여러 앱에서 사용하는 공통 기능
 │   │   ├── 📄 __init__.py

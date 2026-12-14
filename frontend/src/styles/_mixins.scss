@@ -1,5 +1,15 @@
 @use "breakpoints" as bp;
 
+/// 기능적 설명: 태블릿 이상 화면(768px 이상)에서만 적용할 스타일을 감싸는 미디어 쿼리.
+/// 코드적 해석: 태블릿 기준 너비 변수를 min-width 조건으로 쓰는 @media 블록을 만들고, 호출한 쪽이 넘긴 스타일을 그 안에 넣는다.
+/// @content 태블릿 이상에서 적용할 스타일
 @mixin tablet { @media (min-width: bp.$bp-tablet) { @content; } }
+
+/// 기능적 설명: PC 화면(1024px 이상)에서만 적용할 스타일을 감싸는 미디어 쿼리.
+/// 코드적 해석: PC 기준 너비 변수를 min-width 조건으로 쓰는 @media 블록을 만들고, 호출한 쪽이 넘긴 스타일을 그 안에 넣는다.
+/// @content PC에서 적용할 스타일
 @mixin pc { @media (min-width: bp.$bp-pc) { @content; } }
+
+/// 기능적 설명: 내용을 가로, 세로 가운데에 정렬한다.
+/// 코드적 해석: flex 배치로 바꾸고 세로(align-items)와 가로(justify-content) 정렬을 모두 가운데로 지정한다.
 @mixin flex-center { display: flex; align-items: center; justify-content: center; }

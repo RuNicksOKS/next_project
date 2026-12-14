@@ -1,6 +1,7 @@
 // 모바일 스타일 (기본): 하단 메뉴에 가려지지 않도록 아래 여백 확보
 @use "variables" as v;
 
+// 화면 전체 높이를 채우는 세로 배치. 아래 여백은 하단 메뉴 높이에 기기의 하단 안전 영역(홈 바 등)을 더한 값
 .container {
   display: flex;
   flex-direction: column;

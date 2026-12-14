@@ -3,10 +3,12 @@
 @use "variables" as v;
 
 @include m.pc {
+  // 글자를 함께 보여주기 위해 태블릿보다 넓은 사이드바 너비 사용
   .nav {
     width: v.$nav-width-pc;
   }
 
+  // 모바일에서 숨겼던 로고를 사이드바 맨 위에 표시
   .navLogo {
     display: block;
     padding: v.$space-sm 12px v.$space-lg;
@@ -14,6 +16,7 @@
     font-weight: 600;
   }
 
+  // 아이콘 오른쪽에 이름을 두는 가로 배치
   .navItem {
     flex-direction: row;
     justify-content: flex-start;
@@ -22,6 +25,7 @@
     font-size: 16px;
   }
 
+  // 태블릿에서 화면에서만 숨겼던 항목 이름을 다시 표시
   .navLabel {
     position: static;
     width: auto;

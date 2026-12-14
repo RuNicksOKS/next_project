@@ -1,3 +1,61 @@
 {
-  "title": "フィード"
+  "loading": "読み込み中…",
+  "loadError": "投稿を読み込めません。",
+  "retry": "再試行",
+  "loadMore": "もっと見る",
+  "empty": "表示できる投稿がまだありません。他のユーザーをフォローしてみましょう。",
+  "viewProfile": "{nickname}さんのプロフィールを見る",
+  "visibility": {
+    "public": "全体に公開",
+    "followers": "フォロワーに公開"
+  },
+  "edited": "編集済み",
+  "add": "投稿を追加",
+  "logoAlt": "ロゴ",
+  "compose": {
+    "title": "投稿を追加",
+    "contentLabel": "投稿の内容",
+    "contentPlaceholder": "今どうしていますか？",
+    "addImages": "写真を追加 ({count}/{max})",
+    "removeImage": "写真を削除",
+    "visibility": {
+      "label": "公開範囲",
+      "public": "全体に公開",
+      "followers": "フォロワーのみに公開"
+    },
+    "cancel": "キャンセル",
+    "submit": "投稿する",
+    "submitting": "投稿中…",
+    "errors": {
+      "emptyPost": "テキストまたは写真を1つ以上入力してください。",
+      "contentTooLong": "テキストは2000文字以内で入力してください。",
+      "tooManyImages": "写真は10枚までアップロードできます。",
+      "tooLarge": "写真は1枚あたり15MB以下にしてください。",
+      "invalidImage": "JPG、PNG、WebPの写真のみアップロードできます。",
+      "tooMany": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
+      "failed": "投稿できませんでした。もう一度お試しください。",
+      "notFound": "投稿が見つかりません。すでに削除された可能性があります。"
+    },
+    "editTitle": "投稿を編集",
+    "save": "保存"
+  },
+  "menu": {
+    "create": "新しい投稿",
+    "manage": "自分の投稿を管理"
+  },
+  "manage": {
+    "title": "自分の投稿を管理",
+    "photoOnly": "(写真のみの投稿)",
+    "empty": "投稿がありません。",
+    "loading": "読み込み中…",
+    "loadError": "投稿を読み込めません。",
+    "retry": "再試行",
+    "loadMore": "もっと見る",
+    "edit": "編集",
+    "delete": "削除",
+    "confirmDelete": "この投稿を削除しますか？削除すると元に戻せません。",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "viewTitle": "投稿を見る"
+  }
 }

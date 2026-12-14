@@ -10,7 +10,14 @@
   },
   "posts": {
     "tab": "Posts",
-    "empty": "No posts yet"
+    "empty": "No posts yet",
+    "emptyOther": "No posts yet",
+    "loading": "Loading…",
+    "loadError": "Could not load posts.",
+    "retry": "Try again",
+    "loadMore": "Load more",
+    "open": "View post",
+    "imageCount": "{count} photos"
   },
   "logout": "Log out",
   "logoutError": "Couldn't log out. Please try again.",
@@ -38,5 +45,20 @@
       "tooMany": "Too many requests. Please try again later.",
       "failed": "Couldn't change your nickname. Please try again."
     }
+  },
+  "notFound": "This user does not exist.",
+  "detail": {
+    "title": "Post",
+    "close": "Close",
+    "visibility": {
+      "public": "Everyone",
+      "followers": "Followers only"
+    },
+    "edited": "Edited"
+  },
+  "follow": {
+    "follow": "Follow",
+    "following": "Following",
+    "error": "Something went wrong. Please try again."
   }
 }

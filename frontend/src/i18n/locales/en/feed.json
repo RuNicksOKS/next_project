@@ -1,3 +1,61 @@
 {
-  "title": "Feed"
+  "loading": "Loading…",
+  "loadError": "Could not load posts.",
+  "retry": "Try again",
+  "loadMore": "Load more",
+  "empty": "No posts to show yet. Try following other users.",
+  "viewProfile": "View {nickname}'s profile",
+  "visibility": {
+    "public": "Everyone",
+    "followers": "Followers only"
+  },
+  "edited": "Edited",
+  "add": "Add post",
+  "logoAlt": "Logo",
+  "compose": {
+    "title": "Add post",
+    "contentLabel": "Post content",
+    "contentPlaceholder": "What's on your mind?",
+    "addImages": "Add photos ({count}/{max})",
+    "removeImage": "Remove photo",
+    "visibility": {
+      "label": "Audience",
+      "public": "Everyone",
+      "followers": "Followers only"
+    },
+    "cancel": "Cancel",
+    "submit": "Post",
+    "submitting": "Posting…",
+    "errors": {
+      "emptyPost": "Enter some text or add at least one photo.",
+      "contentTooLong": "Keep your text within 2000 characters.",
+      "tooManyImages": "You can upload up to 10 photos.",
+      "tooLarge": "Each photo must be 15MB or smaller.",
+      "invalidImage": "Only JPG, PNG and WebP photos can be uploaded.",
+      "tooMany": "Too many requests. Please try again later.",
+      "failed": "Could not post. Please try again.",
+      "notFound": "Post not found. It may have already been deleted."
+    },
+    "editTitle": "Edit post",
+    "save": "Save"
+  },
+  "menu": {
+    "create": "New post",
+    "manage": "Manage my posts"
+  },
+  "manage": {
+    "title": "Manage my posts",
+    "photoOnly": "(Photo-only post)",
+    "empty": "You have no posts yet.",
+    "loading": "Loading…",
+    "loadError": "Could not load posts.",
+    "retry": "Try again",
+    "loadMore": "Load more",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this post? This cannot be undone.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "viewTitle": "View post"
+  }
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import type { SessionUser } from "@/services/session";
+import type { SessionUser } from "@/api/session";
 import {
   deleteProfileImage,
   uploadProfileImage,
@@ -17,10 +17,16 @@ type ProfileAvatarProps = {
   onUserChange: (user: SessionUser) => void;
 };
 
-// 코드적 해석: 원형 버튼을 누르면 편집, 삭제 메뉴를 표시 (모바일은 화면 아래, 태블릿·PC는 사진 아래). 편집은 숨겨 둔 파일 입력을 열어 선택 즉시 업로드하고,
-//   삭제는 확인창에서 한 번 더 확인한 뒤 요청. 사진이 없으면 사람 모양을 표시하고 삭제 항목은 숨김
-//   요청 중에는 로딩 표시를 겹치며, 오류 문구는 상위 grid의 전체 너비를 쓰도록 사진 영역 밖에 둠
-// 기능적 설명: 프로필 사진 표시, 변경, 삭제
+/**
+ * 기능적 설명: 프로필 사진을 표시하고 변경, 삭제할 수 있게 하는 컴포넌트.
+ * 코드적 해석: 원형 사진 버튼을 누르면 편집, 삭제 메뉴가 열린다(모바일은 화면 아래, 태블릿과 PC는 사진 아래).
+ * 편집은 숨겨 둔 파일 입력을 열어 파일을 고르는 즉시 업로드하고, 삭제는 확인창에서 한 번 더 확인한 뒤 요청한다.
+ * 사진이 없으면 사람 모양을 보여주고 삭제 항목은 숨긴다. 요청 중에는 로딩 표시를 겹치고,
+ * 오류 문구는 상위 grid의 전체 너비를 쓰도록 사진 영역 밖에 둔다.
+ *
+ * @param props.user 현재 로그인한 회원 정보
+ * @param props.onUserChange 사진이 바뀌어 회원 정보가 갱신되었을 때 호출
+ */
 export default function ProfileAvatar({ user, onUserChange }: ProfileAvatarProps) {
   const t = useTranslations("profile.photo");
   const router = useRouter();
@@ -32,21 +38,29 @@ export default function ProfileAvatar({ user, onUserChange }: ProfileAvatarProps
   const [error, setError] = useState<ProfileImageError | null>(null);
   const [isPending, setIsPending] = useState(false);
 
-  // 코드적 해석: 메뉴가 열린 동안에만 문서의 누르기와 키 입력을 감시해, 바깥을 누르거나 Esc를 누르면 닫음
-  // 기능적 설명: 선택하지 않고 메뉴 닫기
+  // 메뉴가 열린 동안에만 문서의 누르기와 키 입력을 감시해, 바깥을 누르거나 Esc를 누르면 메뉴를 닫는다.
+  // 메뉴가 닫히거나 화면이 사라지면 감시를 해제한다.
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    // 코드적 해석: 누른 위치가 사진과 메뉴 영역 밖이면 메뉴를 닫음
-    // 기능적 설명: 바깥 누르기 처리
+    /**
+     * 기능적 설명: 메뉴 바깥을 눌렀을 때 메뉴를 닫는다.
+     * 코드적 해석: 누른 위치가 사진과 메뉴 영역 밖이면 메뉴를 닫는다.
+     *
+     * @param event 포인터 누름 이벤트
+     */
     function handlePointerDown(event: PointerEvent) {
       if (!areaRef.current?.contains(event.target as Node)) {
         setIsMenuOpen(false);
       }
     }
 
-    // 코드적 해석: Esc 입력이면 메뉴를 닫고 사진 버튼으로 초점을 되돌림
-    // 기능적 설명: 키보드로 메뉴 닫기
+    /**
+     * 기능적 설명: 키보드의 Esc로 메뉴를 닫는다.
+     * 코드적 해석: 눌린 키가 Esc이면 메뉴를 닫고 키보드 사용자가 위치를 잃지 않도록 사진 버튼으로 초점을 되돌린다.
+     *
+     * @param event 키 입력 이벤트
+     */
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
@@ -63,8 +77,13 @@ export default function ProfileAvatar({ user, onUserChange }: ProfileAvatarProps
     };
   }, [isMenuOpen]);
 
-  // 코드적 해석: 요청 결과에 따라 회원 정보 갱신, 로그인 화면 이동, 오류 표시 중 하나를 수행
-  // 기능적 설명: 사진 변경과 삭제의 공통 진행 상태 처리
+  /**
+   * 기능적 설명: 사진 변경과 삭제가 함께 쓰는 진행 상태 처리 함수.
+   * 코드적 해석: 오류를 지우고 요청 중 상태로 바꾼 뒤 전달받은 요청을 실행한다.
+   * 결과가 비로그인이면 로그인 화면으로 이동하고, 성공이면 회원 정보를 갱신하며, 실패면 오류를 표시한다.
+   *
+   * @param request 실행할 사진 변경 또는 삭제 요청
+   */
   async function applyChange(request: () => Promise<ProfileImageResult>) {
     setError(null);
     setIsPending(true);
@@ -83,8 +102,13 @@ export default function ProfileAvatar({ user, onUserChange }: ProfileAvatarProps
     setIsPending(false);
   }
 
-  // 코드적 해석: 선택한 파일을 업로드하고, 같은 파일을 다시 선택해도 동작하도록 입력값을 비움
-  // 기능적 설명: 파일 선택 처리
+  /**
+   * 기능적 설명: 사진 파일을 고르면 바로 업로드한다.
+   * 코드적 해석: 선택한 첫 번째 파일을 꺼내고, 같은 파일을 다시 선택해도 변경 이벤트가 발생하도록 입력값을 비운다.
+   * 파일이 있으면 업로드 요청을 실행한다.
+   *
+   * @param event 파일 입력 변경 이벤트
+   */
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -93,30 +117,38 @@ export default function ProfileAvatar({ user, onUserChange }: ProfileAvatarProps
     }
   }
 
-  // 코드적 해석: 메뉴를 닫고 사진 버튼으로 초점을 되돌림
-  // 기능적 설명: 어두운 배경을 눌러 선택 없이 메뉴 닫기
+  /**
+   * 기능적 설명: 어두운 배경을 눌러 선택 없이 메뉴를 닫는다.
+   * 코드적 해석: 메뉴를 닫고 사진 버튼으로 초점을 되돌린다.
+   */
   function handleMenuClose() {
     setIsMenuOpen(false);
     avatarRef.current?.focus();
   }
 
-  // 코드적 해석: 메뉴를 닫고 파일 선택창을 열기
-  // 기능적 설명: 편집 선택 처리
+  /**
+   * 기능적 설명: 메뉴에서 편집을 선택했을 때 사진 파일을 고르게 한다.
+   * 코드적 해석: 메뉴를 닫고 숨겨 둔 파일 입력을 클릭해 파일 선택창을 연다.
+   */
   function handleEdit() {
     setIsMenuOpen(false);
     inputRef.current?.click();
   }
 
-  // 코드적 해석: 확인창이 닫힐 때 초점이 돌아올 수 있도록 사진 버튼에 초점을 둔 뒤 모달로 열기
-  // 기능적 설명: 삭제 선택 시 확인 요청
+  /**
+   * 기능적 설명: 메뉴에서 삭제를 선택했을 때 삭제 여부를 한 번 더 확인받는다.
+   * 코드적 해석: 메뉴를 닫고, 확인창이 닫힐 때 초점이 돌아올 수 있도록 사진 버튼에 초점을 둔 뒤 확인창을 모달로 연다.
+   */
   function handleDeleteRequest() {
     setIsMenuOpen(false);
     avatarRef.current?.focus();
     dialogRef.current?.showModal();
   }
 
-  // 코드적 해석: 확인창을 닫고 삭제 요청
-  // 기능적 설명: 삭제 확정 처리
+  /**
+   * 기능적 설명: 확인창에서 삭제를 확정했을 때 사진을 삭제한다.
+   * 코드적 해석: 확인창을 닫고 삭제 요청을 공통 진행 상태 처리 함수로 실행한다.
+   */
   function handleDeleteConfirm() {
     dialogRef.current?.close();
     applyChange(deleteProfileImage);

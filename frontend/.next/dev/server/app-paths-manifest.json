@@ -1,6 +1,0 @@
-{
-  "/[locale]/(auth)/(login)/page": "app/[locale]/(auth)/(login)/page.js",
-  "/[locale]/(auth)/register/page": "app/[locale]/(auth)/register/page.js",
-  "/[locale]/(main)/feed/page": "app/[locale]/(main)/feed/page.js",
-  "/[locale]/(main)/profile/page": "app/[locale]/(main)/profile/page.js"
-}

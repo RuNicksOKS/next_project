@@ -131,6 +131,9 @@ REST_FRAMEWORK = {
         'login': '5/min',
         'profile_image': '20/hour',
         'profile_nickname': '20/hour',
+        'post_create': '30/hour',
+        'post_modify': '60/hour',
+        'follow': '60/hour',
     },
     # 클라이언트가 X-Forwarded-For를 바꿔 제한을 피하지 못하도록 접속 IP만 사용
     # nginx 같은 프록시를 앞에 두면 프록시 개수에 맞게 변경해야 함

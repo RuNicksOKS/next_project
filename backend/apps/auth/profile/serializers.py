@@ -10,10 +10,20 @@ ALLOWED_FORMATS = ('JPEG', 'PNG', 'WEBP')
 OUTPUT_SIZE = 512
 
 
-# 코드적 해석: 파일 이름이나 Content-Type이 아닌 내용으로 형식을 판별하고, 촬영 방향을 반영한 뒤
-#   가운데를 정사각형으로 잘라 최대 512px WebP로 다시 인코딩 (원본의 EXIF 등 부가 정보는 옮기지 않음)
-# 기능적 설명: 업로드 파일을 저장해도 안전한 프로필 사진으로 변환. 반환값은 (WebP 바이트, 오류 코드)
 def convert_profile_image(upload):
+    """기능적 설명: 업로드된 파일을 저장해도 안전한 프로필 사진으로 변환한다.
+
+    코드적 해석: 파일이 없거나 용량이 크면 오류 코드를 반환한다. 파일 이름이나 Content-Type이 아닌
+    내용으로 형식(JPEG, PNG, WebP)을 판별하고, 픽셀 수가 상한을 넘으면 거부한다. 촬영 방향을 반영한 뒤
+    가운데를 정사각형으로 잘라 최대 512px WebP로 다시 인코딩한다. 원본의 EXIF 등 부가 정보는 옮기지 않는다.
+
+    Args:
+        upload: 업로드된 파일. 없으면 None.
+
+    Returns:
+        (WebP 바이트, 오류 코드) 튜플. 성공이면 오류 코드는 None이고, 실패이면 바이트가 None이다.
+        오류 코드는 file_required, file_too_large, invalid_image 중 하나이다.
+    """
     if upload is None:
         return None, 'file_required'
     if upload.size > MAX_FILE_SIZE:

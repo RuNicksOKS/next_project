@@ -1,7 +1,4 @@
+// 모바일(기본) 스타일을 먼저 불러온 뒤 태블릿, PC 스타일이 차례로 덮어쓰도록 하는 진입 파일
 @use "mobile";
 @use "tablet";
 @use "pc";
-
-.container {
-  width: 100%;
-}

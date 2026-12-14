@@ -10,8 +10,12 @@ type Props = {
   searchParams: Promise<{ token?: string | string[] }>;
 };
 
-// 코드적 해석: 주소의 token 쿼리가 문자열 하나일 때만 폼에 전달
-// 기능적 설명: 메일의 재설정 링크로 접속하는 새 비밀번호 설정 페이지
+/**
+ * 기능적 설명: 메일의 재설정 링크로 접속하는 새 비밀번호 설정 페이지.
+ * 코드적 해석: 주소의 쿼리 값을 비동기로 읽어 token이 문자열 하나일 때만 폼에 전달하고, 없거나 여러 개면 빈 문자열을 전달한다.
+ *
+ * @param props.searchParams 주소의 쿼리 파라미터
+ */
 export default async function Page({ searchParams }: Props) {
   const { token } = await searchParams;
   return <ResetPasswordForm token={typeof token === "string" ? token : ""} />;

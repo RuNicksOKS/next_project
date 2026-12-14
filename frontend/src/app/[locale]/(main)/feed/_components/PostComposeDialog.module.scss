@@ -1,0 +1,151 @@
+// 게시글 작성, 수정 창의 스타일 (프로필 화면과 게시판 화면이 함께 사용)
+@use "variables" as v;
+
+// 작성 창의 바탕: 전역 여백 초기화와 관계없이 화면 가운데에 배치
+.confirm {
+  margin: auto;
+  width: min(320px, calc(100% - #{v.$space-lg * 2}));
+  padding: v.$space-lg;
+  border: 0;
+  border-radius: 12px;
+  background: v.$color-bg;
+  color: v.$color-text;
+  text-align: center;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+// 작성 창 하단의 버튼 묶음. 버튼을 같은 너비로 나란히 배치
+.confirmActions {
+  display: flex;
+  gap: v.$space-sm;
+  margin-top: v.$space-lg;
+
+  button {
+    flex: 1;
+    min-height: 44px;
+    padding: v.$space-sm;
+    border: 1px solid v.$color-border;
+    border-radius: v.$space-sm;
+    background: v.$color-bg;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .primary {
+    border-color: v.$color-auth-primary;
+    background: v.$color-auth-primary;
+    color: #fff;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+}
+
+// 작성 창의 제목
+.dialogTitle {
+  margin-bottom: v.$space-md;
+  font-size: 16px;
+}
+
+// 작성 창의 오류 안내
+.dialogError {
+  margin-top: v.$space-sm;
+  color: v.$color-auth-error;
+  font-size: 13px;
+}
+
+// 게시글 작성창은 내용이 길면 창 안에서 스크롤
+.composeDialog {
+  width: min(480px, calc(100% - #{v.$space-md * 2}));
+  max-height: calc(100% - #{v.$space-lg * 2});
+  overflow-y: auto;
+  text-align: left;
+}
+
+.composeText {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid v.$color-border;
+  border-radius: v.$space-sm;
+  background: v.$color-auth-field;
+  font-size: 16px;
+  resize: vertical;
+}
+
+// 선택한 사진의 미리보기: 3열 정사각형, 오른쪽 위의 버튼으로 뺌
+.composePreviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: v.$space-sm;
+  margin-top: v.$space-sm;
+  padding: 0;
+  list-style: none;
+}
+
+.composePreview {
+  position: relative;
+  aspect-ratio: 1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.composeAddImage {
+  width: 100%;
+  min-height: 44px;
+  margin-top: v.$space-sm;
+  border: 1px dashed v.$color-border;
+  border-radius: v.$space-sm;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.composeVisibility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space-md;
+  margin: v.$space-md 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+
+  legend {
+    margin-bottom: v.$space-sm;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+}

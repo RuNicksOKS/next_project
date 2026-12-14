@@ -3,10 +3,12 @@
 @use "mixins" as m;
 
 @include m.pc {
+  // 비주얼 영역과 카드 사이 간격
   .container {
     gap: 32px;
   }
 
+  // 모바일에서 숨겼던 비주얼 영역을 표시: 아이콘을 가운데에 둔 고정 크기 상자
   .visual {
     @include m.flex-center;
     align-self: center;
@@ -22,6 +24,7 @@
     height: 140px;
   }
 
+  // 비주얼 영역과 높이를 맞추고 내용을 세로 가운데에 배치
   .card {
     display: flex;
     flex-direction: column;

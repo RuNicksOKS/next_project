@@ -3,19 +3,25 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { logout } from "@/services/session";
+import { logout } from "@/api/session";
 import styles from "../_styles/profile.module.scss";
 
-// 코드적 해석: 로그아웃 요청 중에는 버튼을 비활성화하고, 실패하면 버튼 아래에 안내 문구 표시
-// 기능적 설명: 개인계정 화면의 로그아웃 버튼
+/**
+ * 기능적 설명: 개인계정 화면의 로그아웃 버튼.
+ * 코드적 해석: 클릭하면 로그아웃을 요청하며, 요청 중에는 버튼을 비활성화한다.
+ * 성공하면 로그인 화면으로 이동하고 실패하면 버튼 아래에 안내 문구를 표시한다.
+ */
 export default function LogoutButton() {
   const t = useTranslations("profile");
   const router = useRouter();
   const [hasError, setHasError] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
-  // 코드적 해석: 로그아웃에 성공하면 로그인 화면으로 교체 이동, 실패하면 안내 문구 표시
-  // 기능적 설명: 로그아웃 버튼 처리
+  /**
+   * 기능적 설명: 로그아웃 버튼 클릭을 처리한다.
+   * 코드적 해석: 이전 오류를 지우고 요청 중 상태로 바꾼 뒤 로그아웃을 요청한다.
+   * 성공하면 로그인 화면으로 교체 이동하고, 실패하면 오류 문구를 표시하며 요청 중 상태를 해제한다.
+   */
   async function handleLogout() {
     setHasError(false);
     setIsPending(true);

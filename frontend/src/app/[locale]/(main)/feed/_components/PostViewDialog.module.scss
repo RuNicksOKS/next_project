@@ -1,0 +1,40 @@
+// 게시글 보기 창의 스타일: 게시판 카드를 그대로 담는 창
+@use "variables" as v;
+
+// 창 바탕: 전역 여백 초기화와 관계없이 화면 가운데에 배치하고, 내용이 길면 창 안에서 스크롤
+.dialog {
+  margin: auto;
+  width: min(560px, calc(100% - #{v.$space-md * 2}));
+  max-height: calc(100% - #{v.$space-lg * 2});
+  padding: v.$space-md 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 12px;
+  background: v.$color-bg;
+  color: v.$color-text;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: v.$space-md v.$space-md 0;
+
+  button {
+    min-height: 44px;
+    padding: 0 v.$space-md;
+    border: 1px solid v.$color-border;
+    border-radius: v.$space-sm;
+    background: v.$color-bg;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid v.$color-auth-focus;
+      outline-offset: 2px;
+    }
+  }
+}

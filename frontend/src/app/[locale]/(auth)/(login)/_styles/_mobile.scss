@@ -2,6 +2,7 @@
 @use "auth-form";
 @use "variables" as v;
 
+// 인증 화면 공통 레이아웃(container, logo, form, submit, links)을 이 모듈에 적용
 @include auth-form.base;
 
 // 로그인 실패 안내 문구

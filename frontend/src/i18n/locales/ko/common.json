@@ -4,6 +4,9 @@
   "logo": "LOGO",
   "email": "이메일",
   "password": "비밀번호",
+  "carousel": {
+    "goTo": "{total}장 중 {index}번째 사진 보기"
+  },
   "nav": {
     "label": "메뉴",
     "feed": "게시판",

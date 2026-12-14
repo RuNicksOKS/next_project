@@ -1,5 +1,21 @@
+// 태블릿 (768px 이상): 카드 너비를 제한하고 가운데 정렬
 @use "mixins" as m;
+@use "variables" as v;
 
 @include m.tablet {
-  // 태블릿 스타일
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .card {
+    margin-bottom: v.$space-md;
+    border: 1px solid v.$color-border;
+    border-radius: v.$space-sm;
+    overflow: hidden;
+  }
+
+  .content {
+    padding-bottom: v.$space-md;
+  }
 }

@@ -7,6 +7,7 @@
 │   │   ├── 📁 app/
 │   │   │   ├── 📁 [locale]/       # 언어별 라우트 (ko, ja, en)
 │   │   │   │   ├── 📁 (auth)/     # 인증 화면
+│   │   │   │   │   ├── 📁 _styles/            # auth-common.module.scss, _mobile, _tablet, _pc (회원가입, 비밀번호 찾기/재설정 공용 폼 스타일)
 │   │   │   │   │   ├── 📁 (login)/            # 로그인
 │   │   │   │   │   │   ├── 📁 _components/LoginForm.tsx
 │   │   │   │   │   │   ├── 📁 _services/
@@ -20,7 +21,7 @@
 │   │   │   │   │   │   │   └── 📄 VerifyEmailForm.tsx # 이메일 인증번호 입력
 │   │   │   │   │   │   ├── 📁 _services/
 │   │   │   │   │   │   │   └── 📄 emailVerification.ts  # 인증번호 전송/회원가입 API 호출
-│   │   │   │   │   │   ├── 📁 _styles/        # register.module.scss, _mobile, _tablet, _pc
+│   │   │   │   │   │   ├── 📁 _styles/        # register.module.scss, _mobile, _tablet, _pc (회원가입 전용 스타일)
 │   │   │   │   │   │   ├── 📁 _utils/
 │   │   │   │   │   │   │   ├── 📄 countries.ts   # 국가와 국가번호 목록
 │   │   │   │   │   │   │   └── 📄 validation.ts  # 입력값 검사 규칙
@@ -32,7 +33,7 @@
 │   │   │   │   │   │   │   └── 📄 PhoneResetForm.tsx      # 핸드폰 번호로 찾기
 │   │   │   │   │   │   ├── 📁 _services/
 │   │   │   │   │   │   │   └── 📄 passwordReset.ts  # 계정 조회/재설정 링크 API 호출
-│   │   │   │   │   │   ├── 📁 _styles/        # forgot-password.module.scss, _mobile, _tablet, _pc
+│   │   │   │   │   │   ├── 📁 _styles/        # forgot-password.module.scss, _mobile, _tablet, _pc (계정 선택 목록 전용 스타일)
 │   │   │   │   │   │   └── 📄 page.tsx
 │   │   │   │   │   ├── 📁 reset-password/     # 새 비밀번호 설정
 │   │   │   │   │   │   ├── 📁 _components/ResetPasswordForm.tsx
@@ -41,18 +42,48 @@
 │   │   │   │   │   │   └── 📄 page.tsx
 │   │   │   │   │   └── 📄 layout.tsx
 │   │   │   │   ├── 📁 (main)/     # 메인 화면
-│   │   │   │   │   ├── 📁 feed/               # _components/, _hooks/, _services/, _styles/, _types/, page.tsx
+│   │   │   │   │   ├── 📁 _hooks/
+│   │   │   │   │   │   └── 📄 useUserPosts.ts       # 회원 게시글 페이지 단위 불러오기 (프로필, 내 게시글 관리 공용)
+│   │   │   │   │   ├── 📁 feed/               # 게시판 (로그인 필요)
+│   │   │   │   │   │   ├── 📁 _components/
+│   │   │   │   │   │   │   ├── 📄 FeedList.tsx      # 로그인 확인 후 게시판 표시
+│   │   │   │   │   │   │   ├── 📄 FeedTimeline.tsx  # 상단(+ 메뉴, 로고), 게시글 카드 목록, 더 보기
+│   │   │   │   │   │   │   ├── 📄 PostComposeDialog.tsx         # 게시글 작성/수정창(글, 사진, 공개 범위)
+│   │   │   │   │   │   │   ├── 📄 PostComposeDialog.module.scss # 작성/수정창 스타일
+│   │   │   │   │   │   │   ├── 📄 ManagePostsDialog.tsx         # 내 게시글 관리 창(목록, 수정, 삭제)
+│   │   │   │   │   │   │   ├── 📄 ManagePostsDialog.module.scss # 관리 창 스타일
+│   │   │   │   │   │   │   ├── 📄 PostViewDialog.tsx            # 게시판 카드 모양 그대로 보여주는 게시글 보기 창
+│   │   │   │   │   │   │   ├── 📄 PostViewDialog.module.scss    # 보기 창 스타일
+│   │   │   │   │   │   │   └── 📄 FeedPostCard.tsx  # 게시글 카드 한 건
+│   │   │   │   │   │   ├── 📁 _hooks/
+│   │   │   │   │   │   │   └── 📄 useFeedPosts.ts   # 게시판 게시글 페이지 단위 불러오기
+│   │   │   │   │   │   ├── 📁 _services/
+│   │   │   │   │   │   │   ├── 📄 feed.ts           # 게시판 목록 API 호출
+│   │   │   │   │   │   │   └── 📄 postWrite.ts      # 게시글 작성, 수정, 삭제 API 호출과 입력 검사
+│   │   │   │   │   │   ├── 📁 _styles/
+│   │   │   │   │   │   └── 📄 page.tsx
 │   │   │   │   │   ├── 📁 profile/            # 개인계정 (로그인 필요)
 │   │   │   │   │   │   ├── 📁 _components/
 │   │   │   │   │   │   │   ├── 📄 ProfileAvatar.tsx  # 프로필 사진 표시, 변경, 삭제
 │   │   │   │   │   │   │   ├── 📄 ProfileHeader.tsx  # 사진, 닉네임, 항목별 수
+│   │   │   │   │   │   │   ├── 📄 OwnProfileContent.tsx # 본인 프로필 본문(헤더, 게시글 추가, 목록)
+│   │   │   │   │   │   │   ├── 📄 PostDetailDialog.tsx  # 게시글 상세 창(보기 전용)
+│   │   │   │   │   │   │   ├── 📄 PublicProfileHeader.tsx # 다른 회원의 프로필 상단
+│   │   │   │   │   │   │   ├── 📄 FollowButton.tsx   # 팔로우/언팔로우 버튼
 │   │   │   │   │   │   │   ├── 📄 ProfileNickname.tsx # 닉네임 표시와 편집창
 │   │   │   │   │   │   │   ├── 📄 LogoutButton.tsx   # 로그아웃 버튼
 │   │   │   │   │   │   │   ├── 📄 ProfilePosts.tsx   # 게시물 영역
 │   │   │   │   │   │   │   └── 📄 ProfileView.tsx    # 로그인 확인 후 화면 표시
+│   │   │   │   │   │   ├── 📁 _hooks/
+│   │   │   │   │   │   │   ├── 📄 useProfileSummary.ts # 프로필 요약 불러오기
 │   │   │   │   │   │   ├── 📁 _services/
 │   │   │   │   │   │   │   ├── 📄 nickname.ts      # 닉네임 변경 API 호출
+│   │   │   │   │   │   │   ├── 📄 posts.ts         # 프로필 요약, 팔로우 API 호출
 │   │   │   │   │   │   │   └── 📄 profileImage.ts  # 프로필 사진 변경/삭제 API 호출
+│   │   │   │   │   │   ├── 📁 [userCode]/     # 다른 회원의 프로필 (/profile/{유저코드})
+│   │   │   │   │   │   │   ├── 📁 _components/
+│   │   │   │   │   │   │   │   └── 📄 PublicProfileView.tsx # 프로필 요약과 게시글 표시
+│   │   │   │   │   │   │   └── 📄 page.tsx
 │   │   │   │   │   │   ├── 📁 _styles/        # profile.module.scss, _mobile, _tablet, _pc
 │   │   │   │   │   │   └── 📄 page.tsx
 │   │   │   │   │   └── 📄 layout.tsx
@@ -60,17 +91,15 @@
 │   │   │   └── 📄 favicon.ico
 │   │   ├── 📁 components/         # 공통 컴포넌트
 │   │   │   ├── 📁 layout/         # AuthLayout/, MainLayout/
-│   │   │   └── 📁 ui/             # Button/, Input/
+│   │   │   └── 📁 ui/             # Button/, Input/, ImageCarousel/
 │   │   ├── 📁 i18n/               # 다국어 설정
 │   │   │   ├── 📁 locales/        # ko/, ja/, en/ 번역 파일
 │   │   │   └── 📄 config.ts, navigation.ts, request.ts, routing.ts
 │   │   ├── 📁 styles/             # 전역 스타일 (SCSS)
-│   │   ├── 📁 hooks/
-│   │   ├── 📁 lib/
-│   │   ├── 📁 services/
+│   │   ├── 📁 api/                # 여러 화면이 함께 쓰는 백엔드 API 호출
+│   │   │   ├── 📄 posts.ts        # 게시글 타입, 회원별 게시글 목록 API 호출 (프로필, 게시판 공용)
 │   │   │   └── 📄 session.ts      # 로그인 상태 확인, 로그아웃 API 호출
-│   │   ├── 📁 types/
-│   │   ├── 📁 utils/
+│   │   ├── 📁 validation/         # 여러 화면이 함께 쓰는 입력값 검사 규칙
 │   │   │   └── 📄 nickname.ts     # 닉네임 규칙 (회원가입, 프로필 편집 공용)
 │   │   └── 📄 proxy.ts            # 언어 라우팅 미들웨어
 │   ├── 📄 .dockerignore

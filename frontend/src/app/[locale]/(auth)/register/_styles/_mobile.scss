@@ -1,95 +1,14 @@
 // 모바일 스타일 (기본)
-@use "auth-form";
+// 인증 화면이 함께 쓰는 스타일(container, form, field 등)은 (auth)/_styles/auth-common.module.scss에 있음
+// 이 파일에는 회원가입 화면에서만 쓰는 스타일을 둠
 @use "variables" as v;
-
-@include auth-form.base;
-
-// 입력 항목 하나(라벨 + 입력창 + 오류 문구)
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.label {
-  padding: 0 20px;
-  color: v.$color-auth-muted;
-  font-size: 14px;
-}
-
-// legend는 flex 간격이 적용되지 않아 아래 여백을 따로 지정
-legend.label {
-  margin-bottom: 6px;
-  padding: 0 4px;
-  color: v.$color-auth-text;
-  font-weight: 600;
-}
-
-// 성별 선택: 하나의 트랙 안에서 선택한 쪽이 채워지는 세그먼트 컨트롤
-.options {
-  display: flex;
-  gap: 4px;
-  height: 48px;
-  padding: 4px;
-  border: 1px solid v.$color-auth-line;
-  border-radius: 999px;
-  background: v.$color-auth-field;
-}
-
-.option {
-  position: relative;
-  flex: 1;
-  cursor: pointer;
-
-  // 라디오 버튼은 화면에서만 숨김 (키보드와 화면 낭독기에서는 계속 사용)
-  input {
-    position: absolute;
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    border-radius: 999px;
-    color: v.$color-auth-muted;
-    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
-  }
-
-  &:hover span {
-    color: v.$color-auth-text;
-  }
-
-  input:checked + span {
-    background: v.$color-auth-primary;
-    box-shadow: 0 2px 6px rgba(v.$color-auth-primary, 0.3);
-    color: #fff;
-    font-weight: 600;
-  }
-
-  input:focus-visible + span {
-    outline: 2px solid v.$color-auth-focus;
-    outline-offset: 1px;
-  }
-}
-
-// 성별을 선택하지 않아 오류가 있을 때는 트랙 테두리를 강조
-.options:has(+ .error) {
-  border-color: v.$color-auth-error;
-}
 
 // 생년월일 제목 옆의 도움말(?) 버튼: 제목(legend)과 같은 줄에 배치
 fieldset.field {
   position: relative;
 }
 
+// 위 fieldset.field를 기준으로 오른쪽 위에 겹쳐 배치
 .helpButton {
   position: absolute;
   top: 0;
@@ -111,6 +30,7 @@ fieldset.field {
   }
 }
 
+// 도움말 버튼을 누르면 펼쳐지는 설명 문구
 .helpText {
   margin: 0;
   padding: 0 4px;
@@ -125,107 +45,6 @@ fieldset.field {
   gap: v.$space-sm;
 }
 
-.selectBox {
-  position: relative;
-  min-width: 0;
-
-  // 오른쪽의 아래 방향 화살표
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 14px;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid v.$color-auth-text;
-    border-bottom: 2px solid v.$color-auth-text;
-    transform: translateY(-70%) rotate(45deg);
-    pointer-events: none;
-  }
-}
-
-.select {
-  width: 100%;
-  height: 56px;
-  padding: 0 28px 0 14px;
-  border: 1px solid v.$color-auth-line;
-  border-radius: 14px;
-  background: v.$color-auth-field;
-  color: v.$color-auth-text;
-  font: inherit;
-  appearance: none;
-  cursor: pointer;
-
-  &:focus {
-    border-color: v.$color-auth-focus;
-    box-shadow: 0 0 0 3px rgba(v.$color-auth-focus, 0.12);
-    outline: 2px solid transparent;
-  }
-
-  option {
-    color: v.$color-auth-text;
-  }
-}
-
-// 선택 전에는 안내 글자를 흐리게 표시
-.empty {
-  color: v.$color-auth-muted;
-}
-
-// 국가 선택(왼쪽)과 휴대폰 번호(오른쪽)를 이어 붙인 입력칸
-.phoneRow {
-  display: flex;
-
-  .countryBox {
-    flex: 0 0 38%;
-  }
-
-  select {
-    height: 48px;
-    padding: 0 30px 0 16px;
-    border-radius: 999px 0 0 999px;
-    text-overflow: ellipsis;
-  }
-
-  input {
-    flex: 1;
-    min-width: 0;
-    margin-left: -1px; // 맞닿는 테두리가 두 줄로 보이지 않도록 겹침
-    padding: 0 14px;
-    border-radius: 0 999px 999px 0;
-  }
-
-  // 선택한 칸의 테두리가 옆 칸에 가려지지 않도록 위에 표시
-  select:focus,
-  input:focus {
-    position: relative;
-    z-index: 1;
-  }
-
-  select[aria-invalid="true"],
-  input[aria-invalid="true"] {
-    position: relative;
-    z-index: 1;
-  }
-
-  // 화살표는 선택칸이 위로 올라와도 보이도록 가장 위에 표시
-  .countryBox::after {
-    z-index: 2;
-  }
-}
-
-.field select[aria-invalid="true"],
-.field input[aria-invalid="true"] {
-  border-color: v.$color-auth-error;
-}
-
-// 입력값 오류 문구
-.error {
-  padding: 0 20px;
-  color: v.$color-auth-error;
-  font-size: 13px;
-}
-
 // 가입 버튼이 비활성인 이유 안내
 .hint {
   margin: 0;
@@ -234,19 +53,7 @@ fieldset.field {
   text-align: center;
 }
 
-// 처리 결과 안내 문구
-.notice {
-  font-size: 14px;
-  text-align: center;
-}
-
-// 인증번호 입력 화면의 제목과 설명
-.title {
-  margin: 0 0 v.$space-md;
-  font-size: 18px;
-  text-align: center;
-}
-
+// 인증번호 입력 화면의 설명
 .description {
   margin: 0;
   color: v.$color-auth-muted;
@@ -256,7 +63,7 @@ fieldset.field {
 }
 
 // 인증번호 입력창은 가운데 정렬
-.form .code {
+.code {
   text-align: center;
 }
 

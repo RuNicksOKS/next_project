@@ -20,15 +20,34 @@ from .throttles import AccountLookupThrottle, ResetLinkThrottle
 logger = logging.getLogger(__name__)
 
 
-# 코드적 해석: 실패 여부, 오류 코드, 안내 문구를 담은 Response를 지정한 상태 코드로 생성
-# 기능적 설명: 화면이 오류 코드로 상황을 구분할 수 있는 공통 실패 응답
 def error_response(code, message, status_code=status.HTTP_400_BAD_REQUEST):
+    """기능적 설명: 화면이 오류 코드로 상황을 구분할 수 있는 공통 실패 응답을 만든다.
+
+    코드적 해석: 실패 여부, 오류 코드, 안내 문구를 담은 응답을 지정한 상태 코드로 생성한다.
+
+    Args:
+        code: 화면이 구분에 쓰는 오류 코드.
+        message: 사용자에게 보여줄 안내 문구.
+        status_code: HTTP 상태 코드. 기본값은 400.
+
+    Returns:
+        실패 응답.
+    """
     return Response({'success': False, 'code': code, 'error': message}, status=status_code)
 
 
-# 코드적 해석: @ 앞부분의 길이에 따라 앞 0~2글자만 남기고 나머지를 *로 치환 (도메인은 유지)
-# 기능적 설명: 본인은 알아볼 수 있으면서 타인에게 전체 주소가 드러나지 않도록 이메일을 가림
 def mask_email(email):
+    """기능적 설명: 본인은 알아볼 수 있으면서 타인에게 전체 주소가 드러나지 않도록 이메일을 가린다.
+
+    코드적 해석: @ 앞부분의 길이에 따라 앞 0~2글자(5자 이상이면 2글자, 2~4자면 1글자, 그보다 짧으면 0글자)만 남기고
+    나머지를 *로 바꾼다. 도메인은 그대로 둔다.
+
+    Args:
+        email: 가릴 이메일.
+
+    Returns:
+        일부가 *로 가려진 이메일.
+    """
     local, domain = email.rsplit('@', 1)
 
     if len(local) >= 5:
@@ -42,10 +61,18 @@ def mask_email(email):
     return f"{local[:visible_length]}{'*' * hidden_length}@{domain}"
 
 
-# 코드적 해석: 해당 이메일의 기존 토큰을 지우고 새 토큰이 담긴 링크를 메일로 전송하며,
-#             전송에 실패하면 새 토큰을 삭제한 뒤 예외를 다시 발생시킴
-# 기능적 설명: 지정한 회원에게 비밀번호 재설정 링크 전달
 def send_reset_link(user):
+    """기능적 설명: 지정한 회원에게 비밀번호 재설정 링크를 메일로 전달한다.
+
+    코드적 해석: 해당 이메일의 기존 토큰을 지우고 새 토큰을 만들어, 토큰이 담긴 프론트엔드 재설정 주소를 메일로 보낸다.
+    전송에 실패하면 새 토큰을 삭제한 뒤 예외를 그대로 다시 발생시켜 호출한 쪽이 처리하게 한다.
+
+    Args:
+        user: 링크를 받을 회원.
+
+    Raises:
+        Exception: 메일 전송에 실패했을 때.
+    """
     PasswordResetToken.objects.filter(email=user.email).delete()
     reset_token = PasswordResetToken.objects.create(email=user.email)
     reset_url = f"{settings.FRONTEND_URL}/reset-password?token={reset_token.token}"
@@ -73,13 +100,21 @@ def send_reset_link(user):
         raise
 
 
-# 코드적 해석: 국가 코드와 번호가 모두 일치하는 회원을 찾아, 가린 이메일과 서명한 선택값 목록을 반환
-# 기능적 설명: 핸드폰 번호로 가입 이메일을 확인하는 API
-# 로그인 전 사용자가 호출하므로 세션 인증(CSRF 검사)을 적용하지 않음
 @api_view(['POST'])
 @authentication_classes([])
 @throttle_classes([AccountLookupThrottle])
 def lookup_reset_accounts(request):
+    """기능적 설명: 핸드폰 번호로 가입한 이메일을 확인하는 API.
+
+    코드적 해석: 입력값을 검사해 잘못되었으면 400을 반환한다. 국가 코드와 번호가 모두 일치하는 회원을 찾아
+    가린 이메일과 서명한 선택값의 목록을 반환한다. 로그인 전 사용자가 호출하므로 세션 인증(CSRF 검사)은 적용하지 않는다.
+
+    Args:
+        request: country와 phone을 담은 POST 요청.
+
+    Returns:
+        성공 시 계정 목록(가린 이메일, 선택값)을 담은 응답, 입력 오류 시 400 응답.
+    """
     serializer = AccountLookupSerializer(data=request.data)
     if not serializer.is_valid():
         return error_response('invalid_input', '입력값이 올바르지 않습니다.')
@@ -99,13 +134,22 @@ def lookup_reset_accounts(request):
     return Response({'success': True, 'accounts': accounts})
 
 
-# 코드적 해석: selection이면 지정된 회원에게 전송하고 실패를 알리며,
-#             email이면 계정 존재 여부나 전송 결과와 관계없이 같은 성공 응답을 반환
-# 기능적 설명: 비밀번호 재설정 링크 전송 API (이메일 입력 방식은 가입 여부를 노출하지 않음)
 @api_view(['POST'])
 @authentication_classes([])
 @throttle_classes([ResetLinkThrottle])
 def request_password_reset(request):
+    """기능적 설명: 비밀번호 재설정 링크를 메일로 보내는 API. 이메일 입력 방식은 가입 여부를 노출하지 않는다.
+
+    코드적 해석: 입력값을 검사해 잘못되었으면 400을 반환한다. selection 방식이면 선택값이 가리키는 회원에게
+    링크를 보내고 전송에 실패하면 500으로 알린다. email 방식이면 계정이 있을 때만 링크를 보내되,
+    계정 존재 여부나 전송 결과와 관계없이 항상 같은 성공 응답을 반환한다.
+
+    Args:
+        request: email 또는 selection 중 하나를 담은 POST 요청.
+
+    Returns:
+        성공 시 200, 입력 오류나 만료된 선택값은 400, selection 방식의 전송 실패는 500 응답.
+    """
     serializer = ResetLinkRequestSerializer(data=request.data)
     if not serializer.is_valid():
         if 'selection' in serializer.errors:
@@ -138,11 +182,21 @@ def request_password_reset(request):
     return Response({'success': True, 'message': '일치하는 계정이 있으면 재설정 링크를 보냈습니다.'})
 
 
-# 코드적 해석: 토큰 행을 잠근 트랜잭션 안에서 사용 여부와 만료를 확인하고, 비밀번호 저장과 사용 처리를 함께 수행
-# 기능적 설명: 재설정 링크의 토큰으로 새 비밀번호를 설정하는 API (토큰은 한 번만 사용 가능)
 @api_view(['POST'])
 @authentication_classes([])
 def reset_password(request):
+    """기능적 설명: 재설정 링크의 토큰으로 새 비밀번호를 설정하는 API. 토큰은 한 번만 사용할 수 있다.
+
+    코드적 해석: 입력값을 검사해 항목별 오류 코드를 반환한다. 통과하면 트랜잭션 안에서 사용되지 않은 토큰 행을 잠가 조회한다.
+    토큰이 없으면 오류, 만료되었으면 삭제 후 오류를 반환한다. 회원이 있으면 새 비밀번호를 저장하고 토큰을 사용 처리한다.
+    비밀번호 저장과 사용 처리는 함께 수행된다.
+
+    Args:
+        request: token, new_password, confirm_password를 담은 POST 요청.
+
+    Returns:
+        성공 시 200, 입력 오류나 유효하지 않거나 만료된 토큰은 오류 코드를 담은 400 응답.
+    """
     serializer = PasswordResetSerializer(data=request.data)
     if not serializer.is_valid():
         if 'new_password' in serializer.errors:

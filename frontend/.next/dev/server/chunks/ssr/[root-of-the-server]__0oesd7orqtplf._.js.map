@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/app/[locale]/(main)/feed/_components/FeedList.tsx"],"sourcesContent":["import { useTranslations } from \"next-intl\";\nimport styles from \"../_styles/feed.module.scss\";\n\nexport default function FeedList() {\n  const t = useTranslations(\"feed\");\n\n  return <div className={styles.container}>{t(\"title\")}</div>;\n}\n"],"names":["FeedList","t","className","container"],"mappings":";;;;;AAAA;AACA;;;;AAEe,SAASA;IACtB,MAAMC,IAAI,IAAA,iQAAe,EAAC;IAE1B,qBAAO,8OAAC;QAAIC,WAAW,uLAAM,CAACC,SAAS;kBAAGF,EAAE;;;;;;AAC9C"}},
-    {"offset": {"line": 34, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/app/[locale]/(main)/feed/_styles/feed.module.scss [app-rsc] (css module)"],"sourcesContent":["__turbopack_context__.v({\n  \"container\": \"feed-module-scss-module__N7cexW__container\",\n});\n"],"names":[],"mappings":"AAAA;AACA;AACA"}},
-    {"offset": {"line": 41, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/app/[locale]/(main)/feed/page.tsx"],"sourcesContent":["import FeedList from \"./_components/FeedList\";\n\nexport default function Page() {\n  return <FeedList />;\n}\n"],"names":["Page"],"mappings":";;;;;AAAA;;;AAEe,SAASA;IACtB,qBAAO,8OAAC,mLAAQ;;;;;AAClB"}},
-    {"offset": {"line": 67, "column": 0}, "map": {"version":3,"sources":["file:///usr/workspace/src/app/favicon.ico.mjs%20(structured%20image%20object)"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 256, height: 256 }\n"],"names":["src","width","height"],"mappings":";;;;AAAA;;uCACe;IAAEA,KAAAA,0IAAG;IAAEC,OAAO;IAAKC,QAAQ;AAAI"}}]
-}

@@ -1,0 +1,210 @@
+// 내 게시글 관리 창의 스타일
+@use "variables" as v;
+
+// 창 바탕: 전역 여백 초기화와 관계없이 화면 가운데에 배치하고, 내용이 길면 창 안에서 스크롤
+.dialog {
+  margin: auto;
+  width: min(560px, calc(100% - #{v.$space-md * 2}));
+  max-height: calc(100% - #{v.$space-lg * 2});
+  padding: v.$space-lg v.$space-md;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 12px;
+  background: v.$color-bg;
+  color: v.$color-text;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.title {
+  margin-bottom: v.$space-md;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.error {
+  margin-bottom: v.$space-sm;
+  color: v.$color-auth-error;
+  font-size: 13px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// 게시글 한 줄: 썸네일, 요약, 버튼. 좁은 화면에서는 버튼이 아래 줄로 내려감
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: v.$space-sm v.$space-md;
+  padding: v.$space-sm 0;
+  border-bottom: 1px solid v.$color-border;
+}
+
+// 썸네일과 요약을 묶은 버튼: 누르면 게시글 보기 창이 열림. 누르는 높이는 44px 이상
+.open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: v.$space-md;
+  min-width: 200px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover .text {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: 2px;
+  }
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: v.$color-auth-visual;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+}
+
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.meta {
+  color: v.$color-auth-muted;
+  font-size: 12px;
+}
+
+// 수정한 글에 날짜 아래 줄로 표시하는 "수정됨"
+.edited {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  gap: v.$space-sm;
+
+  button {
+    min-height: 44px;
+    padding: 0 v.$space-md;
+    border: 1px solid v.$color-border;
+    border-radius: v.$space-sm;
+    background: v.$color-bg;
+    color: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    &:focus-visible {
+      outline: 2px solid v.$color-auth-focus;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.danger {
+  border-color: v.$color-auth-error;
+  color: v.$color-auth-error;
+}
+
+// 불러오는 중, 빈 상태, 실패, 더 보기 안내
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$space-sm;
+  padding: v.$space-md;
+  text-align: center;
+}
+
+.more,
+.footer button {
+  min-height: 44px;
+  padding: 0 v.$space-md;
+  border: 1px solid v.$color-border;
+  border-radius: v.$space-sm;
+  background: v.$color-bg;
+  color: inherit;
+  cursor: pointer;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: v.$space-md;
+}
+
+// 삭제 확인창: 관리 창 위에 뜨는 작은 창
+.confirm {
+  margin: auto;
+  width: min(320px, calc(100% - #{v.$space-lg * 2}));
+  padding: v.$space-lg;
+  border: 0;
+  border-radius: 12px;
+  background: v.$color-bg;
+  color: v.$color-text;
+  text-align: center;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.confirmActions {
+  display: flex;
+  gap: v.$space-sm;
+  margin-top: v.$space-lg;
+
+  button {
+    flex: 1;
+    min-height: 44px;
+    padding: v.$space-sm;
+    border: 1px solid v.$color-border;
+    border-radius: v.$space-sm;
+    background: v.$color-bg;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .danger {
+    border-color: v.$color-auth-error;
+    background: v.$color-auth-error;
+    color: #fff;
+  }
+}

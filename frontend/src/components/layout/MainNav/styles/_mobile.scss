@@ -1,6 +1,7 @@
 // 모바일 스타일 (기본, 768px 미만): 하단에 고정한 메뉴
 @use "variables" as v;
 
+// 화면 아래에 고정한 메뉴 상자. 기기의 하단 안전 영역(홈 바 등)만큼 아래 여백을 더해 가려지지 않게 함
 .nav {
   position: fixed;
   right: 0;
@@ -12,10 +13,12 @@
   background: v.$color-bg;
 }
 
+// 로고는 PC 사이드바에서만 표시
 .navLogo {
   display: none;
 }
 
+// 메뉴 항목을 가로로 나열하고 같은 너비로 나눔
 .navList {
   display: flex;
   height: v.$nav-height;
@@ -25,6 +28,7 @@
   }
 }
 
+// 메뉴 항목 하나(링크 또는 비활성 버튼): 아이콘 아래에 이름을 두는 세로 배치
 .navItem {
   display: flex;
   flex-direction: column;
@@ -50,10 +54,12 @@
   }
 }
 
+// 현재 페이지에 해당하는 항목은 굵게 강조
 .navItemActive {
   font-weight: 700;
 }
 
+// 아이콘 크기 고정 (공간이 좁아져도 줄어들지 않음)
 .navIcon {
   flex-shrink: 0;
   width: 24px;
