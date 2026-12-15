@@ -55,12 +55,19 @@ next_project/
 │   │   │   ├── 📄 models.py       # Follow, Post(공개 규칙 visible_to 포함), PostImage 모델
 │   │   │   ├── 📄 payloads.py     # 응답용 데이터 구성 (공개 회원 정보, 게시글)
 │   │   │   └── 📄 urls.py         # 피드 API 라우팅
-│   │   ├── 📁 ai_chat/            # AI 채팅 (구현 전)
+│   │   ├── 📁 ai_chat/            # AI 채팅
+│   │   │   ├── 📁 chat/           # 채팅 API
+│   │   │   │   ├── 📄 views.py        # AI 채팅 API (대화 내용을 받아 답변 반환)
+│   │   │   │   ├── 📄 serializers.py  # 대화 내용 검사와 길이 줄이기
+│   │   │   │   └── 📄 throttles.py    # 요청 횟수 제한
 │   │   │   ├── 📁 migrations/
+│   │   │   ├── 📁 tests/          # test_chat.py
 │   │   │   ├── 📄 __init__.py
 │   │   │   ├── 📄 admin.py
 │   │   │   ├── 📄 apps.py
-│   │   │   ├── 📄 models.py       # 대화 및 메시지 데이터 모델
+│   │   │   ├── 📄 concurrency.py  # AI 서버 동시 처리 제어 (전체 동시 수, 회원별 1건)
+│   │   │   ├── 📄 llm.py          # Mac mini AI 서버(OpenAI 호환 API) 호출
+│   │   │   ├── 📄 models.py       # 대화 및 메시지 데이터 모델 (아직 구현 전)
 │   │   │   └── 📄 urls.py         # AI 채팅 API 라우팅
 │   │   └── 📄 __init__.py
 │   ├── 📁 common/                 # 여러 앱에서 사용하는 공통 기능

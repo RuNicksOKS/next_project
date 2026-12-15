@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * 기능적 설명: 모든 페이지를 감싸는 최상위 레이아웃으로, 문서 언어 지정과 다국어 번역 환경을 제공한다.
  * 코드적 해석: 현재 locale을 조회해 html의 lang 속성에 넣고, 하위 페이지를 NextIntlClientProvider로 감싸 클라이언트 컴포넌트에서도 번역을 쓸 수 있게 한다.
+ * body에는 브라우저 확장 프로그램이 추가하는 속성 때문에 생기는 하이드레이션 경고를 막는 설정을 둔다.
  *
  * @param props.children 하위 레이아웃 또는 페이지
  */
@@ -40,7 +41,8 @@ export default async function RootLayout({ children }: Props) {
 
   return (
     <html lang={locale}>
-      <body>
+      {/* 브라우저 확장 프로그램이 body에 붙이는 속성으로 생기는 하이드레이션 경고를 무시 (body 요소에만 적용) */}
+      <body suppressHydrationWarning>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

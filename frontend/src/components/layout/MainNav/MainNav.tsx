@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   },
   {
     key: "aiChat",
-    href: null,
+    href: "/chat",
     icon: <path d="M4 5h16v11H10l-5 4v-4H4z" />,
   },
   {

@@ -1,0 +1,18 @@
+// 태블릿 (768px 이상): 하단 메뉴가 없으므로 화면 전체 높이를 사용하고 여백과 말풍선 폭을 조정
+@use "mixins" as m;
+@use "variables" as v;
+
+@include m.tablet {
+  .chat {
+    height: 100dvh;
+  }
+
+  .messageList,
+  .inputForm {
+    padding: v.$space-lg;
+  }
+
+  .bubble {
+    max-width: 70%;
+  }
+}

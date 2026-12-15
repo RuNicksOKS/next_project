@@ -1,0 +1,17 @@
+{
+  "title": "AI Chat",
+  "messageListLabel": "Conversation",
+  "empty": "Ask the AI anything.",
+  "waiting": "The AI is writing a reply…",
+  "inputLabel": "Message input",
+  "placeholder": "Type a message (Shift+Enter for a new line)",
+  "send": "Send",
+  "loadError": "Could not verify your login status.",
+  "retry": "Try again",
+  "errors": {
+    "failed": "Could not get a reply. Please try again in a moment.",
+    "tooMany": "Too many requests. Please try again in a moment.",
+    "inProgress": "The previous reply is still being written. Please try again in a moment.",
+    "busy": "Too many users right now to reply. Please try again in a moment."
+  }
+}

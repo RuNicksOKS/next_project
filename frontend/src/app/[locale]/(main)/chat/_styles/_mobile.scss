@@ -1,0 +1,200 @@
+// 모바일 스타일 (기본): 하단 메뉴를 뺀 화면 높이를 채우고, 대화 영역만 스크롤
+@use "variables" as v;
+
+// 전체 틀: 상단 제목, 대화 영역, 입력창을 세로로 배치
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - #{v.$nav-height} - env(safe-area-inset-bottom));
+  background: v.$color-auth-surface;
+}
+
+.title {
+  padding: v.$space-md;
+  border-bottom: 1px solid v.$color-auth-line;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+// 대화 영역: 남은 높이를 모두 쓰고 넘치면 스크롤
+.messageList {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: v.$space-sm;
+  padding: v.$space-md;
+  overflow-y: auto;
+}
+
+// 말풍선 공통: 긴 단어도 줄바꿈되도록 처리
+.bubble {
+  max-width: 85%;
+  padding: 12px v.$space-md;
+  border-radius: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+// 회원 메시지: 오른쪽 정렬, 입력한 줄바꿈 유지
+.bubbleUser {
+  align-self: flex-end;
+  background: v.$color-auth-primary;
+  color: #fff;
+  white-space: pre-wrap;
+}
+
+// AI 응답: 왼쪽 정렬
+.bubbleAssistant {
+  align-self: flex-start;
+  border: 1px solid v.$color-auth-line;
+  background: v.$color-auth-field;
+}
+
+.empty,
+.status {
+  color: v.$color-auth-muted;
+}
+
+.empty {
+  margin: auto;
+  text-align: center;
+}
+
+.error {
+  color: v.$color-auth-error;
+}
+
+// 로그인 상태 조회 실패 안내: 화면 가운데에 안내 문구와 다시 시도 버튼 표시
+.sessionError {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: v.$space-md;
+  align-items: center;
+  justify-content: center;
+  color: v.$color-auth-muted;
+}
+
+.retryButton {
+  padding: 10px v.$space-lg;
+  border: 1px solid v.$color-auth-line;
+  border-radius: 999px;
+  background: v.$color-auth-field;
+  color: v.$color-auth-text;
+  cursor: pointer;
+
+  &:hover {
+    border-color: v.$color-auth-muted;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: 2px;
+  }
+}
+
+// AI 응답의 마크다운 요소 스타일
+.markdown {
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  p,
+  ul,
+  ol,
+  pre {
+    margin: v.$space-sm 0;
+  }
+
+  ul,
+  ol {
+    padding-left: v.$space-lg;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  a {
+    color: v.$color-auth-primary;
+    text-decoration: underline;
+  }
+
+  // 인라인 코드
+  code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(v.$color-auth-text, 0.08);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+
+  // 코드블록: 긴 줄은 줄바꿈하지 않고 가로 스크롤
+  pre {
+    padding: v.$space-md;
+    border-radius: 12px;
+    background: v.$color-auth-text;
+    color: #f3f0ea;
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      background: none;
+      color: inherit;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+// 입력 영역: 입력창과 전송 버튼을 가로로 배치
+.inputForm {
+  display: flex;
+  gap: v.$space-sm;
+  align-items: flex-end;
+  padding: v.$space-md;
+  border-top: 1px solid v.$color-auth-line;
+}
+
+// 입력창: 내용에 따라 높이가 늘어나고 최대 높이를 넘으면 스크롤
+.textarea {
+  flex: 1;
+  max-height: 160px;
+  padding: 12px 20px;
+  border: 1px solid v.$color-auth-line;
+  border-radius: 24px;
+  background: v.$color-auth-field;
+  color: inherit;
+  line-height: 1.5;
+  resize: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: v.$color-auth-muted;
+  }
+
+  &::placeholder {
+    color: v.$color-auth-muted;
+  }
+
+  &:focus {
+    border-color: v.$color-auth-focus;
+    background: v.$color-auth-surface;
+    box-shadow: 0 0 0 3px rgba(v.$color-auth-focus, 0.12);
+    outline: 2px solid transparent; // 고대비 모드에서는 포커스 테두리가 보이도록 유지
+  }
+}
+
+// 전송 버튼: 공통 버튼의 가로 100%를 해제해 내용 크기만큼만 차지
+.sendButton {
+  width: auto;
+  flex-shrink: 0;
+  padding: 0 v.$space-lg;
+}

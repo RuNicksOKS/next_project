@@ -15,6 +15,7 @@ Next.js 프론트엔드와 Django 백엔드, PostgreSQL 데이터베이스를 �
 - **TypeScript 6.0** - 타입 안전성
 - **Sass (SCSS) 1.108** - CSS Modules 기반 스타일링
 - **next-intl 4.16** - 다국어 (ko, ja, en)
+- **react-markdown 10.1** - AI 채팅 응답의 마크다운(목록, 코드블록 등) 표시
 - **ESLint 9** - 코드 품질 관리
 - **Node.js 26** - 실행 환경 (Docker 이미지 기준)
 
@@ -136,6 +137,8 @@ Next.js 프론트엔드와 Django 백엔드, PostgreSQL 데이터베이스를 �
 - `GET /api/test/users/<user_code>/profile/` - 회원 프로필 요약 (비로그인 가능 / `user`(id, user_code, nickname, profile_image_url만), `post_count`(조회자에게 공개된 글만), `follower_count`, `following_count`, `is_me`, `is_following` / 없는 회원 404)
 - `GET /api/test/users/<user_code>/posts/?page=1` - 회원의 게시글 목록 (비로그인 가능 / 최신순 12개씩, `has_next` 포함 / 없는 회원 404)
   - 공개 규칙: 전체 공개 글은 누구나, 팔로워 공개 글은 작성자 본인과 작성자를 팔로우한 회원만 볼 수 있습니다.
+- `POST /api/test/chat/` - AI 채팅 (JSON `messages`: `[{role, content}]`, `role`은 `user` 또는 `assistant`, 마지막은 `user` / `X-CSRFToken` 헤더 필수 / 메시지당 4000자 이하, 최대 100개 / 대화는 저장하지 않으며 서버가 최근 20개, 12,000자 이내로 줄여 AI에 전달 / 성공 200(`reply`: 마크다운 형식의 답변), 실패 400(`code`: `invalid_messages`, `message_too_long`), 비로그인 401, CSRF 검사 실패 403, 이전 요청 처리 중 409(`chat_in_progress`), 회원당 분당 20회 초과 시 429, 대기 시간 안에 AI 서버 자리가 나지 않으면 503(`ai_busy`), AI 서버에서 답변을 받지 못하면 502(`ai_unavailable`))
+  - AI 서버에는 전체 동시 처리 1건(`AI_CHAT_MAX_CONCURRENT`)만 보내고, 나머지는 최대 30초(`AI_CHAT_QUEUE_WAIT_SECONDS`) 기다립니다. 회원당 동시 요청은 1건입니다. 이 제한은 서버 프로세스 단위라 프로세스를 여러 개 띄우면 각각 적용됩니다.
 - `POST /api/test/users/<user_code>/follow/` - 팔로우, `DELETE`는 언팔로우 (`X-CSRFToken` 헤더 필수 / 반복 요청은 오류 없이 200, 응답에 `is_following`, `follower_count` / 자기 자신 400(`cannot_follow_self`), 없는 회원 404, 비로그인 401, 회원당 시간당 60회 초과 시 429)
 - `POST /api/test/lookup_reset_accounts/` - 번호로 가입 이메일 조회 (`country`, `phone` / 가린 이메일과 5분간 유효한 `selection` 목록, IP당 시간당 10회)
 - `POST /api/test/request_password_reset/` - 재설정 링크 전송 (`email` 또는 `selection` 중 하나, IP당 시간당 5회)
@@ -189,7 +192,11 @@ Next.js 프론트엔드와 Django 백엔드, PostgreSQL 데이터베이스를 �
 - 사진을 빼거나 게시글을 삭제하면 저장소의 사진 파일도 함께 지우며, 본인 글이 아니면 존재 여부를 알 수 없도록 404로 응답합니다.
 - 수정에 성공하면 수정 시각(`edited_at`)을 기록하고(같은 값으로 저장해도 기록), 수정한 글은 프로필 상세 창, 게시판 카드, 내 게시글 관리 창의 날짜·시간 아래에 "수정됨"을 표시합니다. 수정 이력(이전 내용)은 남기지 않습니다.
 - 로그인 후 화면의 공통 메뉴(`components/layout/MainNav`)는 게시판(`/{언어}/feed`), 쇼츠, AI챗, 프로필 순서입니다. 모바일은 하단, 태블릿·PC는 왼쪽에 표시합니다.
-- 쇼츠와 AI챗은 페이지를 만들기 전이라 메뉴가 비활성 상태입니다.
+- 쇼츠는 페이지를 만들기 전이라 메뉴가 비활성 상태입니다.
+- AI챗(`/{언어}/chat`)은 로그인한 회원이 쓰는 단일 대화창입니다. Enter로 전송, Shift+Enter로 줄바꿈하며, AI 응답은 한 번에 표시하고 마크다운(목록, 코드블록 등)으로 렌더링합니다. 비로그인이면 로그인 화면으로 이동합니다.
+  - 대화 내용은 화면에만 있고 서버에 저장하지 않습니다. 페이지를 떠나거나 새로고침하면 초기화되며, 메시지를 보낼 때마다 현재 대화 전체를 함께 보냅니다(서버는 최근 20개, 12,000자 이내로 줄여 AI에 전달). 이후 기억 기능을 추가할 예정입니다.
+  - 연결 구조: 프론트엔드 → Django(`POST /api/test/chat/`) → Mac mini의 프록시(토큰 확인) → `mlx_lm.server`(Qwen3-8B 4bit). 브라우저는 AI 서버에 직접 접속하지 않습니다.
+  - 화면의 오류 안내: 요청 횟수 초과(429), 이전 답변 작성 중(409), 사용자가 많음(503), 그 외 실패(502, 연결 오류 등)
 - 로그아웃 버튼은 개인계정 화면 오른쪽 상단에 있습니다.
 
 ### Django 관리자
@@ -260,6 +267,39 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 
 재설정 링크의 주소는 `FRONTEND_URL`(기본 `http://localhost:3000`)이므로 개발 PC에서만 열립니다. 자동 테스트(`manage.py test`)는 실제 메일을 보내지 않습니다.
 
+### AI 채팅 설정 (Mac mini AI 서버 연결)
+인터넷이 없는 Mac mini에서 `mlx_lm.server`를 실행하고, Django가 내부망으로 접속합니다. 서버에는 인증이 없으므로 앞단에 토큰을 확인하는 프록시를 둡니다.
+
+1. Mac mini에서 AI 서버를 자기 자신(`127.0.0.1`)에서만 받도록 실행합니다.
+   ```bash
+   export HF_HUB_OFFLINE=1
+   mlx_lm.server --model ./models/qwen3-8b-4bit --host 127.0.0.1 --port 8080
+   ```
+2. 저장소의 `ai_server/proxy.py`를 Mac mini로 옮겨(USB, `scp` 등) 프록시를 실행합니다. 표준 라이브러리만 사용하므로 별도 설치가 필요 없습니다.
+   ```bash
+   export AI_PROXY_TOKEN=$(openssl rand -hex 32)   # 이 값을 기록해 두었다가 Django의 AI_CHAT_API_TOKEN에 같은 값으로 입력
+   echo "$AI_PROXY_TOKEN"
+   python3 proxy.py --host 0.0.0.0 --port 8081
+   ```
+   - 토큰이 맞는 요청 중 `POST /v1/chat/completions`, `GET /v1/models`만 `127.0.0.1:8080`(AI 서버)으로 전달하고, 그 밖의 경로는 404, 토큰이 틀리면 401입니다. 요청은 1MB, 응답은 8MB까지입니다.
+   - 토큰은 실행 명령에 적지 않고 환경 변수(`AI_PROXY_TOKEN`, 16자 이상)로만 받습니다. 없거나 짧으면 실행되지 않습니다.
+   - 옵션: `--host`(기본 `0.0.0.0`, Wi-Fi IP를 지정하면 그 주소에서만 접속을 받음), `--port`(기본 8081), `--upstream`(기본 `http://127.0.0.1:8080`), `--upstream-timeout`(기본 180초)
+   - 테스트: `cd ai_server && python3 -m unittest`
+   - Mac mini의 IP는 `ipconfig getifaddr <Wi-Fi 인터페이스>`로 확인합니다(인터페이스 이름은 `networksetup -listallhardwareports`). 공유기에서 이 IP를 고정하세요.
+3. `backend/.env.dev`에 아래 값을 입력합니다 (전체 항목은 `backend/env.example` 참고). 토큰은 Git에 올리지 않습니다.
+   ```bash
+   AI_CHAT_BASE_URL=http://<Mac mini 내부망 IP>:8081
+   AI_CHAT_API_TOKEN=프록시에_설정한_토큰
+   AI_CHAT_MODEL=default_model
+   ```
+4. `docker-compose up -d backend-dev`로 컨테이너를 다시 만듭니다 (재시작만으로는 적용되지 않음).
+5. Django 컨테이너 안에서 연결을 확인합니다.
+   ```bash
+   docker exec backend-container-dev python -c "import urllib.request as r; q=r.Request('http://<Mac mini 내부망 IP>:8081/v1/models', headers={'Authorization':'Bearer 토큰'}); print(r.urlopen(q, timeout=10).status)"
+   ```
+- `AI_CHAT_BASE_URL`이 비어 있으면 AI 채팅은 항상 "답변을 받지 못했습니다"로 응답합니다.
+- 응답 대기 최대 시간 `AI_CHAT_TIMEOUT`(기본 120초), 최대 답변 길이 `AI_CHAT_MAX_TOKENS`(기본 1024)로 조정합니다.
+
 ### 프론트엔드 (frontend/.env)
 ```bash
 NODE_ENV=development
@@ -325,9 +365,8 @@ docker-compose exec frontend-dev npm test
 ### 새로운 API 엔드포인트 추가
 1. 뷰 함수 추가
    - `auth`: `backend/apps/auth/<기능>/views.py` (예: `login/views.py`)
-   - 그 외 앱: `backend/apps/<앱>/`에 기능별 파일을 만들어 추가 (구현 전 앱에는 아직 기능 파일이 없음)
+   - 그 외 앱: `backend/apps/<앱>/`에 기능별 파일을 만들어 추가 
 2. `backend/apps/<앱>/urls.py`에 URL 패턴 추가
-   - `ai_chat`은 첫 API를 추가할 때 `backend/config/urls.py`에도 연결
 3. 필요시 `backend/apps/<앱>/models.py`에 모델 추가
 4. 마이그레이션 실행: `python manage.py makemigrations && python manage.py migrate`
    - `auth` 앱은 라벨이 `api`이므로 앱을 지정할 때 `makemigrations api`처럼 사용

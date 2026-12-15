@@ -44,6 +44,16 @@
 │   │   │   │   ├── 📁 (main)/     # 메인 화면
 │   │   │   │   │   ├── 📁 _hooks/
 │   │   │   │   │   │   └── 📄 useUserPosts.ts       # 회원 게시글 페이지 단위 불러오기 (프로필, 내 게시글 관리 공용)
+│   │   │   │   │   ├── 📁 chat/               # AI 채팅 (단일 대화, 응답 한 번에 표시)
+│   │   │   │   │   │   ├── 📁 _components/
+│   │   │   │   │   │   │   ├── 📄 ChatView.tsx        # 로그인 확인, 대화 상태 관리(새로고침하면 초기화), 메시지 전송과 응답 처리
+│   │   │   │   │   │   │   ├── 📄 ChatMessageList.tsx # 대화 목록, 응답 대기/오류 표시, 자동 스크롤
+│   │   │   │   │   │   │   ├── 📄 ChatMessage.tsx     # 말풍선 한 개 (AI 응답은 마크다운 렌더링)
+│   │   │   │   │   │   │   └── 📄 ChatInput.tsx       # 입력창(Enter 전송, Shift+Enter 줄바꿈)과 전송 버튼
+│   │   │   │   │   │   ├── 📁 _services/
+│   │   │   │   │   │   │   └── 📄 chat.ts   # 메시지 타입, AI 응답 요청 API 호출
+│   │   │   │   │   │   ├── 📁 _styles/      # chat.module.scss, _mobile, _tablet, _pc
+│   │   │   │   │   │   └── 📄 page.tsx
 │   │   │   │   │   ├── 📁 feed/               # 게시판 (로그인 필요)
 │   │   │   │   │   │   ├── 📁 _components/
 │   │   │   │   │   │   │   ├── 📄 FeedList.tsx      # 로그인 확인 후 게시판 표시

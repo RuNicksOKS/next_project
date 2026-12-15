@@ -134,6 +134,7 @@ REST_FRAMEWORK = {
         'post_create': '30/hour',
         'post_modify': '60/hour',
         'follow': '60/hour',
+        'chat': '20/min',
     },
     # 클라이언트가 X-Forwarded-For를 바꿔 제한을 피하지 못하도록 접속 IP만 사용
     # nginx 같은 프록시를 앞에 두면 프록시 개수에 맞게 변경해야 함
@@ -172,3 +173,16 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@next.com')
 
 # 프론트엔드 URL 설정
 FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
+
+# AI 채팅: Mac mini의 AI 서버(OpenAI 호환 API) 연결 설정 (항목은 env.example 참고)
+# 서버 주소가 비어 있으면 AI 채팅은 답변을 받지 못한 것으로 처리
+AI_CHAT_BASE_URL = config('AI_CHAT_BASE_URL', default='')
+# AI 서버 앞단 프록시가 확인하는 토큰 (Authorization: Bearer로 전송)
+AI_CHAT_API_TOKEN = config('AI_CHAT_API_TOKEN', default='')
+AI_CHAT_MODEL = config('AI_CHAT_MODEL', default='default_model')
+# AI 서버 응답을 기다리는 최대 시간(초)과 한 번에 만들 수 있는 최대 답변 길이(토큰)
+AI_CHAT_TIMEOUT = config('AI_CHAT_TIMEOUT', default=120, cast=int)
+AI_CHAT_MAX_TOKENS = config('AI_CHAT_MAX_TOKENS', default=1024, cast=int)
+# AI 서버에 동시에 보낼 요청 수와, 자리가 날 때까지 기다려 주는 시간(초)
+AI_CHAT_MAX_CONCURRENT = config('AI_CHAT_MAX_CONCURRENT', default=1, cast=int)
+AI_CHAT_QUEUE_WAIT_SECONDS = config('AI_CHAT_QUEUE_WAIT_SECONDS', default=30, cast=int)

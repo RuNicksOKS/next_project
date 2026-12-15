@@ -23,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('apps.auth.urls')),
     path('api/', include('apps.feed.urls')),
+    path('api/', include('apps.ai_chat.urls')),
     path('api/', include('common.urls')),
 ]
 
