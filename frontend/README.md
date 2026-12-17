@@ -100,12 +100,12 @@
 │   │   │   │   └── 📄 layout.tsx  # 루트 레이아웃
 │   │   │   └── 📄 favicon.ico
 │   │   ├── 📁 components/         # 공통 컴포넌트
-│   │   │   ├── 📁 layout/         # AuthLayout/, MainLayout/
-│   │   │   └── 📁 ui/             # Button/, Input/, ImageCarousel/
+│   │   │   ├── 📁 layout/         # AuthLayout/, MainLayout/, MainNav/(공통 메뉴)
+│   │   │   └── 📁 ui/             # Button/, Input/, ImageCarousel/, Logo/
 │   │   ├── 📁 i18n/               # 다국어 설정
 │   │   │   ├── 📁 locales/        # ko/, ja/, en/ 번역 파일
 │   │   │   └── 📄 config.ts, navigation.ts, request.ts, routing.ts
-│   │   ├── 📁 styles/             # 전역 스타일 (SCSS)
+│   │   ├── 📁 styles/             # 전역 스타일, 공용 SCSS (변수, 믹스인, 화면 크기 기준, 인증 폼)
 │   │   ├── 📁 api/                # 여러 화면이 함께 쓰는 백엔드 API 호출
 │   │   │   ├── 📄 posts.ts        # 게시글 타입, 회원별 게시글 목록 API 호출 (프로필, 게시판 공용)
 │   │   │   └── 📄 session.ts      # 로그인 상태 확인, 로그아웃 API 호출
@@ -115,6 +115,8 @@
 │   ├── 📄 .dockerignore
 │   ├── 📄 .env                    # 환경 변수
 │   ├── 📄 Dockerfile
+│   ├── 📄 Dockerfile.prod         # 배포용 이미지
+│   ├── 📄 CLAUDE.md               # 프론트엔드 작업 규칙
 │   ├── 📄 eslint.config.mjs
 │   ├── 📄 next-env.d.ts
 │   ├── 📄 next.config.ts

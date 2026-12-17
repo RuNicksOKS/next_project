@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button/Button";
 import Input from "@/components/ui/Input/Input";
+import Logo from "@/components/ui/Logo/Logo";
 import { resetPassword, type ResetPasswordResult } from "../_services/resetPassword";
 import { PASSWORD_MAX_LENGTH, PASSWORD_PATTERN } from "../../register/_utils/validation";
 import styles from "../../_styles/auth-common.module.scss";
@@ -22,7 +23,6 @@ type Props = {
  */
 export default function ResetPasswordForm({ token }: Props) {
   const t = useTranslations("resetPassword");
-  const tCommon = useTranslations("common");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [result, setResult] = useState<ResetPasswordResult | null>(null);
@@ -95,7 +95,9 @@ export default function ResetPasswordForm({ token }: Props) {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.logo}>{tCommon("logo")}</h1>
+      <h1 className={styles.logo}>
+        <Logo />
+      </h1>
       <h2 className={styles.title}>{t("title")}</h2>
       {renderContent()}
       <nav className={styles.links}>

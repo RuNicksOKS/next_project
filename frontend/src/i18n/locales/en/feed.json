@@ -11,7 +11,6 @@
   },
   "edited": "Edited",
   "add": "Add post",
-  "logoAlt": "Logo",
   "compose": {
     "title": "Add post",
     "contentLabel": "Post content",
@@ -31,6 +30,7 @@
       "contentTooLong": "Keep your text within 2000 characters.",
       "tooManyImages": "You can upload up to 10 photos.",
       "tooLarge": "Each photo must be 15MB or smaller.",
+      "totalTooLarge": "Photos uploaded at once must total 30MB or less.",
       "invalidImage": "Only JPG, PNG and WebP photos can be uploaded.",
       "tooMany": "Too many requests. Please try again later.",
       "failed": "Could not post. Please try again.",

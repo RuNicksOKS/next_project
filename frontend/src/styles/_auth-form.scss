@@ -1,7 +1,7 @@
 @use "variables" as v;
 
 /// 기능적 설명: 로그인, 회원가입, 비밀번호 찾기 화면이 함께 쓰는 폼의 기본 레이아웃.
-/// 코드적 해석: 호출한 스타일 모듈 안에 container(전체 틀), logo(제목), form(입력 묶음), submit(제출 버튼), links(하단 링크) 클래스를 만들어 넣는다.
+/// 코드적 해석: 호출한 스타일 모듈 안에 container(전체 틀), logo(로고를 감싸는 제목), form(입력 묶음), submit(제출 버튼), links(하단 링크) 클래스를 만들어 넣는다.
 /// 각 모듈에서 @include로 한 번 호출하면 해당 모듈의 같은 이름 클래스에 적용된다.
 @mixin base {
   .container {
@@ -11,9 +11,9 @@
   }
 
   .logo {
+    display: flex;
+    justify-content: center;
     margin-bottom: v.$space-lg;
-    font-size: 24px;
-    text-align: center;
   }
 
   .form {

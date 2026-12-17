@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import Logo from "@/components/ui/Logo/Logo";
 import styles from "./styles/MainNav.module.scss";
 
 // href가 없는 메뉴는 페이지를 만들기 전이라 비활성으로 표시
@@ -50,12 +51,13 @@ const NAV_ITEMS = [
  */
 export default function MainNav() {
   const t = useTranslations("common.nav");
-  const tCommon = useTranslations("common");
   const pathname = usePathname();
 
   return (
     <nav className={styles.nav} aria-label={t("label")}>
-      <span className={styles.navLogo}>{tCommon("logo")}</span>
+      <div className={styles.navLogo}>
+        <Logo />
+      </div>
       <ul className={styles.navList}>
         {NAV_ITEMS.map((item) => {
           const isActive = item.href === pathname;

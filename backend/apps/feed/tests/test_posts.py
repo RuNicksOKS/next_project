@@ -963,3 +963,84 @@ class ModifyPostTests(FeedTestCase):
 
         self.assertEqual(first.status_code, 200)
         self.assertEqual(second.status_code, 429)
+
+
+class PostTotalSizeTests(FeedTestCase):
+    """기능적 설명: 한 번에 올리는 사진 합계 크기 제한의 검증.
+
+    코드적 해석: 상한과 같으면 성공, 1바이트 넘으면 실패하는지를 작성과 수정에서 확인한다.
+    큰 파일을 만들지 않도록 상한 값을 테스트 사진 크기에 맞춰 바꾼다.
+    """
+
+    def setUp(self):
+        """기능적 설명: 작성자로 로그인한 상태 준비.
+
+        코드적 해석: 준비 작업 뒤 작성자로 로그인한다.
+        """
+        super().setUp()
+        self.client, self.token = login('author@example.com')
+        self.photo_size = make_upload().size
+
+    def send(self, method, url):
+        """기능적 설명: 사진 두 장을 담은 요청을 보낸다.
+
+        코드적 해석: CSRF 토큰과 출처를 담아 multipart 요청을 보낸다.
+
+        Args:
+            method: 'post' 또는 'patch'.
+            url: 요청 주소.
+
+        Returns:
+            API 응답.
+        """
+        return getattr(self.client, method)(
+            url, {'images': [make_upload(), make_upload()]}, format='multipart',
+            HTTP_X_CSRFTOKEN=self.token, HTTP_ORIGIN=FRONTEND_ORIGIN,
+        )
+
+    def patch_limit(self, limit):
+        """기능적 설명: 합계 상한을 바꾼다.
+
+        코드적 해석: 검사 모듈의 MAX_TOTAL_SIZE를 주어진 값으로 대체한다.
+
+        Args:
+            limit: 적용할 상한(바이트).
+
+        Returns:
+            with 문에서 쓰는 patch 객체.
+        """
+        return patch('apps.feed.posts.serializers.MAX_TOTAL_SIZE', limit)
+
+    def test_create_at_limit_succeeds(self):
+        """기능적 설명: 합계가 상한과 같으면 작성 성공.
+
+        코드적 해석: 201 응답 확인.
+        """
+        with self.patch_limit(self.photo_size * 2):
+            self.assertEqual(self.send('post', POSTS_URL).status_code, 201)
+
+    def test_create_over_limit_fails(self):
+        """기능적 설명: 합계가 상한을 1바이트 넘으면 작성 실패.
+
+        코드적 해석: 400과 오류 코드, 저장된 게시글이 없음을 확인.
+        """
+        with self.patch_limit(self.photo_size * 2 - 1):
+            response = self.send('post', POSTS_URL)
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['code'], 'total_too_large')
+        self.assertFalse(Post.objects.exists())
+
+    def test_update_over_limit_fails(self):
+        """기능적 설명: 수정에서도 새 사진 합계가 상한을 넘으면 실패.
+
+        코드적 해석: 400과 오류 코드, 사진이 추가되지 않음을 확인.
+        """
+        post = Post.objects.create(author=self.author, content='글')
+
+        with self.patch_limit(self.photo_size * 2 - 1):
+            response = self.send('patch', f'{POSTS_URL}{post.pk}/')
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['code'], 'total_too_large')
+        self.assertFalse(PostImage.objects.exists())

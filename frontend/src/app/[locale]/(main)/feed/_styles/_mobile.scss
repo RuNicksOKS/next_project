@@ -49,12 +49,9 @@
   }
 }
 
-// 로고: 높이를 고정하고 너비는 비율에 맞춤
+// 로고는 헤더 가운데 열에 배치
 .logo {
   grid-column: 2;
-  display: block;
-  height: 32px;
-  width: auto;
 }
 
 .timeline {

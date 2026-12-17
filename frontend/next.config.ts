@@ -4,7 +4,24 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+// 배포 환경에서 /api 요청을 전달할 Django 주소 (빌드할 때 지정). 로컬 개발에서는 비워 둠
+const backendUrl = process.env.BACKEND_URL;
+
+// 브라우저가 화면과 API를 같은 주소로 사용해야 로그인 쿠키가 전달되므로, Next.js가 Django로 대신 요청함
+const backendProxyConfig: NextConfig = backendUrl
+  ? {
+      // Django API 주소 끝의 /가 지워지지 않도록 함
+      skipTrailingSlashRedirect: true,
+      // 긴 AI 답변이 끊기지 않도록 전달 대기 시간을 Django의 대기 시간보다 길게 둠 (기본 30초)
+      experimental: { proxyTimeout: 180_000 },
+      async rewrites() {
+        return [{ source: "/api/:path*/", destination: `${backendUrl}/api/:path*/` }];
+      },
+    }
+  : {};
+
 const nextConfig: NextConfig = {
+  ...backendProxyConfig,
   /* config options here */
   // 디버깅을 위한 설정
   serverExternalPackages: [],

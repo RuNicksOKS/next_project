@@ -11,7 +11,6 @@
   },
   "edited": "수정됨",
   "add": "게시글 추가",
-  "logoAlt": "로고",
   "compose": {
     "title": "게시글 추가",
     "contentLabel": "게시글 내용",
@@ -31,6 +30,7 @@
       "contentTooLong": "글은 2000자 이하로 작성해 주세요.",
       "tooManyImages": "사진은 10장까지 올릴 수 있습니다.",
       "tooLarge": "사진은 장당 15MB 이하만 올릴 수 있습니다.",
+      "totalTooLarge": "한 번에 올리는 사진은 합계 30MB 이하여야 합니다.",
       "invalidImage": "JPG, PNG, WebP 사진만 올릴 수 있습니다.",
       "tooMany": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
       "failed": "게시글을 올리지 못했습니다. 다시 시도해 주세요.",

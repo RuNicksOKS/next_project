@@ -20,6 +20,24 @@ class AiServerError(Exception):
     """
 
 
+def _open_ai_server(ai_request):
+    """기능적 설명: AI 서버로 요청을 보낸다.
+
+    코드적 해석: AI_CHAT_HTTP_PROXY가 있으면 이 요청만 그 프록시를 거치고, 없으면 그대로 접속한다.
+
+    Args:
+        ai_request: 보낼 요청.
+
+    Returns:
+        AI 서버의 응답.
+    """
+    if not settings.AI_CHAT_HTTP_PROXY:
+        return request.urlopen(ai_request, timeout=settings.AI_CHAT_TIMEOUT)
+
+    proxy_handler = request.ProxyHandler({'http': settings.AI_CHAT_HTTP_PROXY})
+    return request.build_opener(proxy_handler).open(ai_request, timeout=settings.AI_CHAT_TIMEOUT)
+
+
 def request_reply(messages):
     """기능적 설명: 대화 내용을 AI 서버에 보내 답변을 한 번에 받아온다.
 
@@ -58,7 +76,7 @@ def request_reply(messages):
     )
 
     try:
-        with request.urlopen(ai_request, timeout=settings.AI_CHAT_TIMEOUT) as response:
+        with _open_ai_server(ai_request) as response:
             body = json.loads(response.read(MAX_RESPONSE_BYTES))
         reply = body['choices'][0]['message']['content'].strip()
     except error.HTTPError as exc:

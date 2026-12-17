@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button/Button";
 import Input from "@/components/ui/Input/Input";
+import Logo from "@/components/ui/Logo/Logo";
 import BirthDateField, { type BirthParts } from "./BirthDateField";
 import VerifyEmailForm from "./VerifyEmailForm";
 import { sendVerificationCode, type SignupData } from "../_services/emailVerification";
@@ -177,7 +178,9 @@ export default function RegisterForm() {
 
   return (
     <div className={authStyles.container}>
-      <h1 className={authStyles.logo}>{tCommon("logo")}</h1>
+      <h1 className={authStyles.logo}>
+        <Logo />
+      </h1>
       {/* method="post": 스크립트 로딩 전에 제출되어도 입력값이 URL에 남지 않도록 지정 */}
       <form className={authStyles.form} method="post" onSubmit={handleSubmit} noValidate>
         <div className={authStyles.field}>

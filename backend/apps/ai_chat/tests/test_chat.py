@@ -388,6 +388,19 @@ class RequestReplyTests(SimpleTestCase):
             'model': 'default_model', 'messages': messages, 'max_tokens': 256, 'stream': False,
         })
 
+    @override_settings(AI_CHAT_HTTP_PROXY='http://localhost:1055')
+    def test_uses_configured_proxy(self):
+        """기능적 설명: 프록시 설정이 있으면 AI 요청이 그 프록시를 거치는지 확인.
+
+        코드적 해석: build_opener에 전달된 프록시 주소와 요청 전송을 확인.
+        """
+        with patch('apps.ai_chat.llm.request.build_opener') as mock_build:
+            mock_build.return_value.open.return_value = self.fake_response(self.completion('ok'))
+            self.assertEqual(request_reply([{'role': 'user', 'content': 'hi'}]), 'ok')
+
+        proxy_handler = mock_build.call_args.args[0]
+        self.assertEqual(proxy_handler.proxies, {'http': 'http://localhost:1055'})
+
     @override_settings(AI_CHAT_API_TOKEN='')
     def test_omits_authorization_without_token(self):
         """기능적 설명: 토큰이 없을 때 헤더 생략 확인.

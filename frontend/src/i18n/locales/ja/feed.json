@@ -11,7 +11,6 @@
   },
   "edited": "編集済み",
   "add": "投稿を追加",
-  "logoAlt": "ロゴ",
   "compose": {
     "title": "投稿を追加",
     "contentLabel": "投稿の内容",
@@ -31,6 +30,7 @@
       "contentTooLong": "テキストは2000文字以内で入力してください。",
       "tooManyImages": "写真は10枚までアップロードできます。",
       "tooLarge": "写真は1枚あたり15MB以下にしてください。",
+      "totalTooLarge": "一度にアップロードする写真は合計30MB以下にしてください。",
       "invalidImage": "JPG、PNG、WebPの写真のみアップロードできます。",
       "tooMany": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
       "failed": "投稿できませんでした。もう一度お試しください。",

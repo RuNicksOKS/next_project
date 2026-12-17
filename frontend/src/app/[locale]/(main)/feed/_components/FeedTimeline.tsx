@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import Logo from "@/components/ui/Logo/Logo";
 import ManagePostsDialog from "./ManagePostsDialog";
 import PostComposeDialog from "./PostComposeDialog";
 import { useFeedPosts } from "../_hooks/useFeedPosts";
@@ -121,9 +122,9 @@ export default function FeedTimeline({ myUserCode }: FeedTimelineProps) {
             </div>
           )}
         </div>
-        {/* 로고 파일은 public/images/logo.svg를 교체하면 바뀜. 정적 이미지라 next/image를 쓰지 않음 */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.logo} src="/images/logo.svg" alt={t("logoAlt")} />
+        <div className={styles.logo}>
+          <Logo />
+        </div>
       </header>
       <div className={styles.timeline}>
         {posts.map((post) => (

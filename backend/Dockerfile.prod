@@ -1,0 +1,31 @@
+# Cloud Run 배포용 백엔드 이미지 (로컬 개발은 Dockerfile 사용)
+FROM python:3.12.2-slim
+
+WORKDIR /usr/workspace
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV DJANGO_SETTINGS_MODULE=config.settings.prod
+
+# Mac mini AI 서버에 접속하기 위한 Tailscale (HTTPS 접속에 쓰는 인증서 목록 포함)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=docker.io/tailscale/tailscale:stable /usr/local/bin/tailscaled /usr/local/bin/tailscale /usr/local/bin/
+
+COPY pyproject.toml ./
+RUN pip install --no-cache-dir poetry && \
+    poetry config virtualenvs.create false && \
+    poetry install --only=main
+
+COPY . .
+
+# 관리자 화면의 정적 파일 모으기. 뒤의 값들은 빌드에만 쓰는 임시 값이며 이미지에 남지 않음
+RUN SECRET_KEY=build-only STORAGE_ENDPOINT_URL=http://build STORAGE_ACCESS_KEY=build \
+    STORAGE_SECRET_KEY=build STORAGE_BUCKET=build STORAGE_PUBLIC_DOMAIN=build \
+    python manage.py collectstatic --noinput
+
+# 관리자 권한(root) 없이 실행
+RUN useradd --create-home app
+USER app
+
+CMD ["bash", "entrypoint.prod.sh"]

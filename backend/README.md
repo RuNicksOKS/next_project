@@ -88,8 +88,13 @@ next_project/
 │   ├── 📁 media/                  # 업로드 파일 (실행 중 생성, Git과 이미지에서 제외)
 │   ├── 📄 .dockerignore
 │   ├── 📄 .env.dev                # 개발 환경 변수
-│   ├── 📄 Dockerfile
+│   ├── 📄 Dockerfile              # 개발용 이미지
+│   ├── 📄 Dockerfile.prod         # 배포용 이미지
 │   ├── 📄 entrypoint.sh           # 컨테이너 시작 스크립트
+│   ├── 📄 entrypoint.prod.sh      # 배포 컨테이너 시작 스크립트 (Tailscale 접속, gunicorn 실행)
+│   ├── 📄 release.sh              # 배포 시 1회 작업 (마이그레이션, 캐시 테이블, 관리자 계정)
+│   ├── 📄 CLAUDE.md               # 백엔드 작업 규칙
+│   ├── 📄 README.md
 │   ├── 📄 .env.stg                # 미사용 (빈 파일)
 │   ├── 📄 env.example             # 환경 변수 예시 (값 없이 항목과 설명)
 │   ├── 📄 manage.py

@@ -177,9 +177,11 @@ FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
 # AI 채팅: Mac mini의 AI 서버(OpenAI 호환 API) 연결 설정 (항목은 env.example 참고)
 # 서버 주소가 비어 있으면 AI 채팅은 답변을 받지 못한 것으로 처리
 AI_CHAT_BASE_URL = config('AI_CHAT_BASE_URL', default='')
-# AI 서버 앞단 프록시가 확인하는 토큰 (Authorization: Bearer로 전송)
+# AI 서버가 토큰을 확인할 때 쓰는 값 (Authorization: Bearer로 전송, 비어 있으면 보내지 않음)
 AI_CHAT_API_TOKEN = config('AI_CHAT_API_TOKEN', default='')
 AI_CHAT_MODEL = config('AI_CHAT_MODEL', default='default_model')
+# AI 요청만 거쳐 갈 HTTP 프록시 (Cloud Run의 Tailscale: http://localhost:1055). 비어 있으면 직접 접속
+AI_CHAT_HTTP_PROXY = config('AI_CHAT_HTTP_PROXY', default='')
 # AI 서버 응답을 기다리는 최대 시간(초)과 한 번에 만들 수 있는 최대 답변 길이(토큰)
 AI_CHAT_TIMEOUT = config('AI_CHAT_TIMEOUT', default=120, cast=int)
 AI_CHAT_MAX_TOKENS = config('AI_CHAT_MAX_TOKENS', default=1024, cast=int)

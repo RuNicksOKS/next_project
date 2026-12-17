@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import Logo from "@/components/ui/Logo/Logo";
 import EmailResetForm from "./EmailResetForm";
 import PhoneResetForm from "./PhoneResetForm";
 import styles from "../../_styles/auth-common.module.scss";
@@ -17,12 +18,13 @@ type Method = (typeof METHODS)[number];
  */
 export default function ForgotPasswordForm() {
   const t = useTranslations("forgotPassword");
-  const tCommon = useTranslations("common");
   const [method, setMethod] = useState<Method>("email");
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.logo}>{tCommon("logo")}</h1>
+      <h1 className={styles.logo}>
+        <Logo />
+      </h1>
       <div className={styles.form}>
         {/* 회원가입의 성별 선택과 같은 모양의 선택 컨트롤 */}
         <fieldset className={styles.field}>

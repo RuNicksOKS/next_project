@@ -1,0 +1,24 @@
+# Cloud Run 배포용 프론트엔드 이미지 (로컬 개발은 Dockerfile 사용)
+FROM node:26-slim AS build
+WORKDIR /usr/workspace
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+
+# 아래 값들은 빌드 결과에 고정되므로 바꾸려면 다시 빌드해야 함
+ARG BACKEND_URL
+ARG NEXT_PUBLIC_API_URL=/api
+ARG NEXT_PUBLIC_APP_NAME="Portfolio"
+ENV BACKEND_URL=$BACKEND_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME
+RUN test -n "$BACKEND_URL" || (echo "BACKEND_URL build argument is required" && exit 1)
+RUN npm run build && npm prune --omit=dev
+
+FROM node:26-slim
+WORKDIR /usr/workspace
+ENV NODE_ENV=production
+COPY --from=build /usr/workspace ./
+USER node
+# Cloud Run이 지정하는 PORT 환경 변수의 포트에서 실행
+CMD ["npm", "run", "start"]

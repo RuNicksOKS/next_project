@@ -39,6 +39,7 @@ ERROR_MESSAGES = {
     'too_many_images': f'사진은 {MAX_IMAGE_COUNT}장까지 올릴 수 있습니다.',
     'empty_post': '글 또는 사진을 하나 이상 입력해 주세요.',
     'file_too_large': '사진은 15MB 이하만 올릴 수 있습니다.',
+    'total_too_large': '한 번에 올리는 사진은 합계 30MB 이하여야 합니다.',
     'invalid_image': 'JPG, PNG, WebP 사진만 올릴 수 있습니다.',
     'invalid_image_id': '이 게시글의 사진이 아닙니다.',
 }

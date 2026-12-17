@@ -8,6 +8,8 @@ from ..models import Post
 MAX_CONTENT_LENGTH = 2000
 MAX_IMAGE_COUNT = 10
 MAX_FILE_SIZE = 15 * 1024 * 1024
+# 한 번에 올리는 새 사진의 합계 상한 (Cloud Run의 요청 크기 제한 32MB보다 작게 둠)
+MAX_TOTAL_SIZE = 30 * 1024 * 1024
 # 파일은 작아도 펼치면 메모리를 크게 쓰는 이미지를 막기 위한 가로x세로 상한
 MAX_PIXELS = 50_000_000
 ALLOWED_FORMATS = ('JPEG', 'PNG', 'WEBP')
@@ -90,6 +92,20 @@ def _clean_content(value):
     return value.strip() if isinstance(value, str) else ''
 
 
+def _is_total_too_large(uploads):
+    """기능적 설명: 새로 올리는 사진의 합계 크기가 상한을 넘는지 확인한다.
+
+    코드적 해석: 업로드 파일 크기를 모두 더해 MAX_TOTAL_SIZE보다 큰지 비교한다.
+
+    Args:
+        uploads: 업로드 파일 목록.
+
+    Returns:
+        상한을 넘으면 True.
+    """
+    return sum(upload.size for upload in uploads) > MAX_TOTAL_SIZE
+
+
 def validate_post_input(data, files):
     """기능적 설명: 게시글 작성 요청의 본문, 공개 범위, 사진 개수를 검사한다.
 
@@ -101,7 +117,7 @@ def validate_post_input(data, files):
 
     Returns:
         (검사된 값 dict, 오류 코드) 튜플. 성공이면 오류 코드는 None이고 dict에 content, visibility, uploads가 담긴다.
-        실패이면 dict가 None이고 오류 코드는 invalid_visibility, content_too_long, too_many_images, empty_post 중 하나이다.
+        실패이면 dict가 None이고 오류 코드는 invalid_visibility, content_too_long, too_many_images, empty_post, total_too_large 중 하나이다.
     """
     content = _clean_content(data.get('content', ''))
     visibility = data.get('visibility', Post.Visibility.PUBLIC)
@@ -110,6 +126,8 @@ def validate_post_input(data, files):
     error_code = _check_post_values(content, visibility, len(uploads))
     if error_code:
         return None, error_code
+    if _is_total_too_large(uploads):
+        return None, 'total_too_large'
 
     return {'content': content, 'visibility': visibility, 'uploads': uploads}, None
 
@@ -147,5 +165,7 @@ def validate_post_update(data, files, post):
     error_code = _check_post_values(content, visibility, final_count)
     if error_code:
         return None, error_code
+    if _is_total_too_large(uploads):
+        return None, 'total_too_large'
 
     return {'content': content, 'visibility': visibility, 'uploads': uploads, 'remove_ids': remove_ids}, None

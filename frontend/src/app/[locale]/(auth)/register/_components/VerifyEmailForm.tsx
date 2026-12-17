@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button/Button";
 import Input from "@/components/ui/Input/Input";
+import Logo from "@/components/ui/Logo/Logo";
 import { sendVerificationCode, signupWithCode, type SignupData } from "../_services/emailVerification";
 import authStyles from "../../_styles/auth-common.module.scss";
 import styles from "../_styles/register.module.scss";
@@ -32,7 +33,6 @@ type Message =
 export default function VerifyEmailForm({ signupData, onBack }: Props) {
   const { email } = signupData;
   const t = useTranslations("register");
-  const tCommon = useTranslations("common");
   const [code, setCode] = useState("");
   const [message, setMessage] = useState<Message | null>(null);
   const [pending, setPending] = useState<"verify" | "resend" | null>(null);
@@ -92,7 +92,9 @@ export default function VerifyEmailForm({ signupData, onBack }: Props) {
 
   return (
     <div className={authStyles.container}>
-      <h1 className={authStyles.logo}>{tCommon("logo")}</h1>
+      <h1 className={authStyles.logo}>
+        <Logo />
+      </h1>
       <h2 className={authStyles.title}>{t("verify.title")}</h2>
 
       {isCompleted ? (

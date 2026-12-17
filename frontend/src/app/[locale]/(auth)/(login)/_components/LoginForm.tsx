@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import Button from "@/components/ui/Button/Button";
 import Input from "@/components/ui/Input/Input";
+import Logo from "@/components/ui/Logo/Logo";
 import { fetchSession } from "@/api/session";
 import { login } from "../_services/login";
 import styles from "../_styles/login.module.scss";
@@ -80,7 +81,9 @@ export default function LoginForm() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.logo}>{tCommon("logo")}</h1>
+      <h1 className={styles.logo}>
+        <Logo />
+      </h1>
       {/* method="post": 스크립트 로딩 전에 제출되어도 비밀번호가 URL에 남지 않도록 지정 */}
       <form className={styles.form} method="post" onSubmit={handleSubmit} noValidate>
         <Input type="email" name="email" placeholder={tCommon("email")} aria-label={tCommon("email")} autoComplete="email" />

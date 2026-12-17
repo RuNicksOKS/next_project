@@ -7,6 +7,7 @@ export type PostFormError =
   | "contentTooLong"
   | "tooManyImages"
   | "tooLarge"
+  | "totalTooLarge"
   | "invalidImage"
   | "tooMany"
   | "notFound"
@@ -28,6 +29,8 @@ export type DeletePostResult =
 export const MAX_CONTENT_LENGTH = 2000;
 export const MAX_IMAGE_COUNT = 10;
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
+// 한 번에 올리는 새 사진의 합계 상한
+const MAX_TOTAL_SIZE = 30 * 1024 * 1024;
 
 // 서버의 오류 코드를 화면에 표시할 오류 종류로 바꾸는 표
 const POST_ERROR_BY_CODE: Record<string, PostFormError> = {
@@ -35,6 +38,7 @@ const POST_ERROR_BY_CODE: Record<string, PostFormError> = {
   content_too_long: "contentTooLong",
   too_many_images: "tooManyImages",
   file_too_large: "tooLarge",
+  total_too_large: "totalTooLarge",
   invalid_image: "invalidImage",
   not_found: "notFound",
 };
@@ -57,6 +61,8 @@ export function validatePostInput(content: string, keptImageCount: number, files
   if (trimmed.length > MAX_CONTENT_LENGTH) return "contentTooLong";
   if (imageCount > MAX_IMAGE_COUNT) return "tooManyImages";
   if (files.some((file) => file.size > MAX_FILE_SIZE)) return "tooLarge";
+  const totalSize = files.reduce((total, file) => total + file.size, 0);
+  if (totalSize > MAX_TOTAL_SIZE) return "totalTooLarge";
   return null;
 }
 
