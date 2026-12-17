@@ -1,6 +1,6 @@
 # 개발 가이드
 
-[README로 돌아가기](../README.md)
+[README로 돌아가기](../../README_ko.md)
 
 ## 새로운 API 엔드포인트 추가
 1. 뷰 함수 추가

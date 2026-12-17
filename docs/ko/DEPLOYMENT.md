@@ -1,6 +1,6 @@
 # 배포
 
-[README로 돌아가기](../README.md)
+[README로 돌아가기](../../README_ko.md)
 
 Google Cloud Run(도쿄, `asia-northeast1`)에 프론트엔드와 백엔드를 올리고, DB와 사진 저장은 Supabase(도쿄, `ap-northeast-1`), AI 채팅은 Tailscale로 Mac mini에 접속합니다.
 

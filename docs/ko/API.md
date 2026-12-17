@@ -1,6 +1,6 @@
 # API
 
-[README로 돌아가기](../README.md)
+[README로 돌아가기](../../README_ko.md)
 
 ## 엔드포인트
 - `GET /api/test/hello/` - Hello World API
@@ -34,7 +34,7 @@
   - `email` 방식은 가입 여부와 관계없이 같은 성공 응답을 반환
 - `POST /api/test/reset_password/` - 새 비밀번호 설정 (`token`, `new_password`, `confirm_password` / 링크는 1시간 유효, 1회 사용)
 
-가입 인증번호와 재설정 링크는 모든 환경에서 SMTP로 실제 발송합니다. 설정 방법은 [메일 발송 설정](../README.md#메일-발송-gmail)을 참고하세요.
+가입 인증번호와 재설정 링크는 모든 환경에서 SMTP로 실제 발송합니다. 설정 방법은 [메일 발송 설정](../../README_ko.md#메일-발송-gmail)을 참고하세요.
 
 요청 횟수는 개발 환경에서는 서버 프로세스의 메모리 캐시에, 배포 환경(`prod`)에서는 DB 캐시에 기록됩니다. 프록시를 앞에 두면 `NUM_PROXIES` 설정을 변경해야 합니다([배포 문서](DEPLOYMENT.md) 참고).
 
@@ -51,4 +51,4 @@
 
 ## Django 관리자
 - `GET /admin/` - Django 관리자 인터페이스
-  - 기본 계정은 없습니다. [관리자 계정 설정](../README.md#관리자-계정)을 참고하세요.
+  - 기본 계정은 없습니다. [관리자 계정 설정](../../README_ko.md#관리자-계정)을 참고하세요.
