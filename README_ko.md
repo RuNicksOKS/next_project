@@ -75,7 +75,7 @@ PGADMIN_DEFAULT_PASSWORD=<로그인 비밀번호>
 ```bash
 DEBUG=True
 SECRET_KEY=<임의의 긴 문자열>
-ALLOWED_HOSTS=localhost,127.0.0.1
+ALLOWED_HOSTS=localhost,127.0.0.1,backend-dev
 DATABASE_URL=postgresql://postgres:<DB 비밀번호>@db-dev:5432/next_project_db
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 FRONTEND_URL=http://localhost:3000
@@ -96,6 +96,7 @@ FRONTEND_URL=http://localhost:3000
 ```bash
 NODE_ENV=development
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
+SERVER_API_URL=http://backend-dev:8000/api
 NEXT_PUBLIC_APP_NAME=Portfolio
 ```
 
@@ -104,6 +105,7 @@ NEXT_PUBLIC_APP_NAME=Portfolio
 | `NODE_ENV` | Node.js 실행 모드 |
 | `NEXT_PUBLIC_API_URL` | 브라우저가 호출하는 API 주소 |
 | `NEXT_PUBLIC_APP_NAME` | 서비스 이름 |
+| `SERVER_API_URL` | 화면을 만들기 전에 서버가 세션을 확인하려고 호출하는 API 주소 |
 
 ### 메일 발송 (Gmail)
 가입 인증번호와 재설정 링크는 SMTP로 실제 발송합니다. Google 계정에서 2단계 인증을 켜고 앱 비밀번호를 발급한 뒤 `backend/.env.dev`에 입력합니다.

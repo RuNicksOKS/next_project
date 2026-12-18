@@ -50,10 +50,10 @@ gcloud run jobs execute backend-release --region $REGION --wait
 # 백엔드
 gcloud run deploy backend --image $REPO/backend --region $REGION --allow-unauthenticated --max-instances 1 --timeout 300
 
-# 프론트엔드 (BACKEND_URL은 위에서 배포한 백엔드 주소)
+# 프론트엔드 (BACKEND_URL, SERVER_API_URL에는 위에서 배포한 백엔드 주소 사용)
 docker build -f frontend/Dockerfile.prod --build-arg BACKEND_URL=https://<백엔드 주소> -t $REPO/frontend frontend
 docker push $REPO/frontend
-gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unauthenticated
+gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unauthenticated --update-env-vars SERVER_API_URL=https://<백엔드 주소>/api
 ```
 
 ## 4. 배포 후 확인

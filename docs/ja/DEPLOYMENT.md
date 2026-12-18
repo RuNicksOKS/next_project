@@ -50,10 +50,10 @@ gcloud run jobs execute backend-release --region $REGION --wait
 # バックエンド
 gcloud run deploy backend --image $REPO/backend --region $REGION --allow-unauthenticated --max-instances 1 --timeout 300
 
-# フロントエンド（BACKEND_URLは上でデプロイしたバックエンドのアドレス）
+# フロントエンド（BACKEND_URLとSERVER_API_URLには上でデプロイしたバックエンドのアドレスを使用）
 docker build -f frontend/Dockerfile.prod --build-arg BACKEND_URL=https://<バックエンドのアドレス> -t $REPO/frontend frontend
 docker push $REPO/frontend
-gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unauthenticated
+gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unauthenticated --update-env-vars SERVER_API_URL=https://<バックエンドのアドレス>/api
 ```
 
 ## 4. デプロイ後の確認

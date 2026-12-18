@@ -50,10 +50,10 @@ gcloud run jobs execute backend-release --region $REGION --wait
 # Backend
 gcloud run deploy backend --image $REPO/backend --region $REGION --allow-unauthenticated --max-instances 1 --timeout 300
 
-# Frontend (BACKEND_URL is the address of the backend deployed above)
+# Frontend (BACKEND_URL and SERVER_API_URL use the address of the backend deployed above)
 docker build -f frontend/Dockerfile.prod --build-arg BACKEND_URL=https://<backend address> -t $REPO/frontend frontend
 docker push $REPO/frontend
-gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unauthenticated
+gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unauthenticated --update-env-vars SERVER_API_URL=https://<backend address>/api
 ```
 
 ## 4. Checks after deployment

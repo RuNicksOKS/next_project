@@ -75,7 +75,7 @@ PGADMIN_DEFAULT_PASSWORD=<ログインパスワード>
 ```bash
 DEBUG=True
 SECRET_KEY=<ランダムな長い文字列>
-ALLOWED_HOSTS=localhost,127.0.0.1
+ALLOWED_HOSTS=localhost,127.0.0.1,backend-dev
 DATABASE_URL=postgresql://postgres:<DBパスワード>@db-dev:5432/next_project_db
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 FRONTEND_URL=http://localhost:3000
@@ -96,6 +96,7 @@ FRONTEND_URL=http://localhost:3000
 ```bash
 NODE_ENV=development
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
+SERVER_API_URL=http://backend-dev:8000/api
 NEXT_PUBLIC_APP_NAME=Portfolio
 ```
 
@@ -104,6 +105,7 @@ NEXT_PUBLIC_APP_NAME=Portfolio
 | `NODE_ENV` | Node.jsの実行モード |
 | `NEXT_PUBLIC_API_URL` | ブラウザが呼び出すAPIのアドレス |
 | `NEXT_PUBLIC_APP_NAME` | サービス名 |
+| `SERVER_API_URL` | ページを生成する前にサーバーがセッション確認のために呼び出すAPIのアドレス |
 
 ### メール送信 (Gmail)
 登録用の認証コードと再設定リンクはSMTPで実際に送信されます。Googleアカウントで2段階認証を有効にしてアプリパスワードを発行し、`backend/.env.dev`に入力します。

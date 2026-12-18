@@ -75,7 +75,7 @@ PGADMIN_DEFAULT_PASSWORD=<login password>
 ```bash
 DEBUG=True
 SECRET_KEY=<long random string>
-ALLOWED_HOSTS=localhost,127.0.0.1
+ALLOWED_HOSTS=localhost,127.0.0.1,backend-dev
 DATABASE_URL=postgresql://postgres:<DB password>@db-dev:5432/next_project_db
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 FRONTEND_URL=http://localhost:3000
@@ -96,6 +96,7 @@ The mail, admin account and AI Chat variables are described below. See [`backend
 ```bash
 NODE_ENV=development
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
+SERVER_API_URL=http://backend-dev:8000/api
 NEXT_PUBLIC_APP_NAME=Portfolio
 ```
 
@@ -104,6 +105,7 @@ NEXT_PUBLIC_APP_NAME=Portfolio
 | `NODE_ENV` | Node.js execution mode |
 | `NEXT_PUBLIC_API_URL` | API address called by the browser |
 | `NEXT_PUBLIC_APP_NAME` | Service name |
+| `SERVER_API_URL` | API address called by the server to check the session before rendering pages |
 
 ### Mail (Gmail)
 Sign-up verification codes and password reset links are actually sent over SMTP. Turn on 2-Step Verification in your Google account, issue an app password, and enter it in `backend/.env.dev`.
