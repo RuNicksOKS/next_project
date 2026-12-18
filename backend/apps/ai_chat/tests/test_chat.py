@@ -7,6 +7,7 @@ from urllib import error
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 from rest_framework.test import APIClient, APITestCase
+from rest_framework.throttling import SimpleRateThrottle
 
 from apps.auth.models import User
 
@@ -23,6 +24,7 @@ from ..llm import AiServerError, request_reply
 LOGIN_URL = '/api/test/login/'
 ME_URL = '/api/test/me/'
 CHAT_URL = '/api/test/chat/'
+GUEST_LOGIN_URL = '/api/test/guest_login/'
 PASSWORD = 'Old-pass1!'
 FRONTEND_ORIGIN = 'http://localhost:3000'
 REPLY_FUNCTION = 'apps.ai_chat.chat.views.request_reply'
@@ -272,6 +274,118 @@ class ChatApiTests(APITestCase):
 
         self.assertEqual(first.status_code, 200)
         self.assertEqual(second.status_code, 429)
+
+
+class GuestChatApiTests(APITestCase):
+    """기능적 설명: 게스트의 AI 채팅 API 검증.
+
+    코드적 해석: 게스트의 정상 사용, CSRF 검사, 대기 없는 거절, 개인 및 전체 요청 횟수 제한을 확인한다.
+    """
+
+    def setUp(self):
+        """기능적 설명: 게스트 브라우저 상태 준비.
+
+        코드적 해석: 요청 횟수 기록을 지우고 게스트 한 명을 만든다.
+        """
+        cache.clear()
+        self.client, self.token = self.enter_as_guest()
+
+    def enter_as_guest(self):
+        """기능적 설명: 새 게스트 브라우저를 만든다.
+
+        코드적 해석: 게스트 로그인 후 CSRF 토큰을 받는다.
+
+        Returns:
+            (클라이언트, CSRF 토큰) 튜플.
+        """
+        client = APIClient(enforce_csrf_checks=True)
+        client.post(GUEST_LOGIN_URL, {}, format='json')
+        return client, client.get(ME_URL).data['csrf_token']
+
+    def send(self, client=None, token=None):
+        """기능적 설명: 게스트의 채팅 요청.
+
+        코드적 해석: 지정한 게스트(없으면 기본 게스트)로 메시지 하나를 보낸다.
+
+        Args:
+            client: 게스트의 클라이언트.
+            token: 그 게스트의 CSRF 토큰.
+
+        Returns:
+            채팅 API의 응답.
+        """
+        return (client or self.client).post(
+            CHAT_URL, {'messages': [user_message('안녕')]}, format='json',
+            HTTP_X_CSRFTOKEN=token or self.token, HTTP_ORIGIN=FRONTEND_ORIGIN,
+        )
+
+    def test_returns_reply(self):
+        """기능적 설명: 게스트의 정상 응답 확인.
+
+        코드적 해석: 게스트 요청이 200과 답변을 받는지 확인.
+        """
+        with patch(REPLY_FUNCTION, return_value='AI 답변'):
+            response = self.send()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['reply'], 'AI 답변')
+
+    def test_requires_csrf_token(self):
+        """기능적 설명: 게스트의 CSRF 검사 확인.
+
+        코드적 해석: 토큰 없는 요청이 403이고 AI 서버를 호출하지 않는지 확인.
+        """
+        with patch(REPLY_FUNCTION) as mock_reply:
+            response = self.client.post(
+                CHAT_URL, {'messages': [user_message('안녕')]}, format='json', HTTP_ORIGIN=FRONTEND_ORIGIN,
+            )
+
+        self.assertEqual(response.status_code, 403)
+        mock_reply.assert_not_called()
+
+    def test_does_not_wait_when_server_is_busy(self):
+        """기능적 설명: 게스트는 대기하지 않는지 확인.
+
+        코드적 해석: 처리 자리가 없으면 대기 시간 0으로 확인한 뒤 503을 반환하는지 확인.
+        """
+        with patch.object(concurrency._slots, 'acquire', return_value=False) as mock_acquire:
+            response = self.send()
+
+        self.assertEqual(response.status_code, 503)
+        mock_acquire.assert_called_once_with(timeout=0)
+
+    def test_session_throttle_does_not_use_total_quota(self):
+        """기능적 설명: 개인 제한에 걸린 요청이 전체 횟수를 쓰지 않는지 확인.
+
+        코드적 해석: 개인 1회, 전체 2회로 낮춘 뒤 한 게스트가 반복 요청해도 다른 게스트는 한 번 보낼 수 있고,
+        전체 횟수를 모두 쓰면 새 게스트도 429인지 확인.
+        """
+        rates = {'guest_chat': '1/min', 'guest_chat_total': '2/hour'}
+        second_guest = self.enter_as_guest()
+        third_guest = self.enter_as_guest()
+
+        with patch.dict(SimpleRateThrottle.THROTTLE_RATES, rates), patch(REPLY_FUNCTION, return_value='ok'):
+            first = self.send()
+            repeated = [self.send() for _ in range(3)]
+            other = self.send(*second_guest)
+            over_total = self.send(*third_guest)
+
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual([response.status_code for response in repeated], [429, 429, 429])
+        self.assertEqual(other.status_code, 200)
+        self.assertEqual(over_total.status_code, 429)
+
+    def test_member_limit_is_not_applied_to_guest(self):
+        """기능적 설명: 게스트에게 회원용 제한을 적용하지 않는지 확인.
+
+        코드적 해석: 회원용 제한을 1회로 낮춰도 게스트는 두 번 보낼 수 있는지 확인.
+        """
+        with patch.object(ChatThrottle, 'get_rate', return_value='1/min'), patch(REPLY_FUNCTION, return_value='ok'):
+            first = self.send()
+            second = self.send()
+
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(second.status_code, 200)
 
 
 class ChatHistoryTests(SimpleTestCase):

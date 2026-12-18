@@ -7,13 +7,15 @@ import Button from "@/components/ui/Button/Button";
 import Input from "@/components/ui/Input/Input";
 import Logo from "@/components/ui/Logo/Logo";
 import { fetchSession } from "@/api/session";
+import { guestLogin } from "../_services/guestLogin";
 import { login } from "../_services/login";
 import styles from "../_styles/login.module.scss";
 
 /**
- * 기능적 설명: 이메일과 비밀번호를 입력받아 로그인하는 폼 화면.
+ * 기능적 설명: 이메일과 비밀번호를 입력받아 로그인하거나 게스트로 들어가는 폼 화면.
  * 코드적 해석: 화면이 표시되면 이미 로그인된 상태인지 확인해 프로필 화면으로 보내고,
  * 제출하면 입력값을 검사한 뒤 로그인을 요청해 성공 시 프로필로, 실패 시 오류 문구를 보여준다.
+ * 게스트 로그인 버튼을 누르면 입력 없이 게스트 상태로 게시판에 이동한다.
  */
 export default function LoginForm() {
   const t = useTranslations("login");
@@ -79,6 +81,26 @@ export default function LoginForm() {
     setIsPending(false);
   }
 
+  /**
+   * 기능적 설명: 게스트 로그인 버튼을 눌렀을 때 게스트로 들어간다.
+   * 코드적 해석: 요청 중 상태로 바꿔 게스트 로그인을 요청하고, 성공하면 /feed로 이동하며 실패하면 오류 문구를 표시한다.
+   */
+  async function handleGuestLogin() {
+    setErrorKey(null);
+    setIsPending(true);
+
+    const result = await guestLogin();
+
+    if (result === "success") {
+      // 이동이 끝날 때까지 버튼을 비활성 상태로 유지
+      router.replace("/feed");
+      return;
+    }
+
+    setErrorKey(result);
+    setIsPending(false);
+  }
+
   return (
     <div className={styles.container}>
       <h1 className={styles.logo}>
@@ -92,6 +114,7 @@ export default function LoginForm() {
           <p className={styles.error} role="alert">{t(`errors.${errorKey}`)}</p>
         )}
         <Button type="submit" className={styles.submit} disabled={isPending}>{t("submit")}</Button>
+        <button type="button" className={styles.guest} onClick={handleGuestLogin} disabled={isPending}>{t("guest")}</button>
       </form>
       <nav className={styles.links}>
         <Link href="/register">{t("register")}</Link>

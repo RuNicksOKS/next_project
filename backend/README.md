@@ -6,19 +6,19 @@ next_project/
 │   ├── 📁 apps/                   # 기능별 Django 앱
 │   │   ├── 📁 auth/               # 인증 및 회원 관리 (앱 라벨: api)
 │   │   │   ├── 📁 migrations/     # 데이터베이스 마이그레이션
-│   │   │   ├── 📁 tests/          # test_register.py, test_login.py, test_logout.py, test_forgot_password.py, test_profile_image.py, test_profile_nickname.py, test_user_code.py
+│   │   │   ├── 📁 tests/          # test_register.py, test_login.py, test_guest_login.py, test_logout.py, test_forgot_password.py, test_profile_image.py, test_profile_nickname.py, test_user_code.py
 │   │   │   ├── 📄 __init__.py
 │   │   │   ├── 📄 admin.py        # 관리자 설정
 │   │   │   ├── 📄 apps.py         # 앱 설정
 │   │   │   ├── 📄 models.py       # 회원 및 인증 데이터 모델
 │   │   │   ├── 📄 payloads.py     # 로그인, 프로필 응답이 함께 쓰는 회원 정보 데이터 구성
-│   │   │   ├── 📄 session.py      # 로그인 세션 관리, 세션 인증 클래스
+│   │   │   ├── 📄 session.py      # 로그인과 게스트 세션 관리, 세션 인증 클래스와 권한
 │   │   │   ├── 📄 urls.py         # 인증 API 라우팅
 │   │   │   ├── 📄 validators.py   # 회원가입, 비밀번호 찾기, 프로필이 함께 쓰는 입력값 검사 규칙
-│   │   │   ├── 📁 login/          # 로그인, 로그아웃
+│   │   │   ├── 📁 login/          # 로그인, 게스트 로그인, 로그아웃
 │   │   │   │   ├── 📄 __init__.py
-│   │   │   │   ├── 📄 views.py        # 로그인 API, 로그인 상태 확인 API, 로그아웃 API
-│   │   │   │   └── 📄 throttles.py    # 로그인 시도 횟수 제한
+│   │   │   │   ├── 📄 views.py        # 로그인 API, 게스트 로그인 API, 로그인 상태 확인 API, 로그아웃 API
+│   │   │   │   └── 📄 throttles.py    # 로그인 시도와 게스트 로그인 횟수 제한
 │   │   │   ├── 📁 register/       # 회원가입
 │   │   │   │   ├── 📄 __init__.py
 │   │   │   │   ├── 📄 views.py        # 회원가입 API, 가입 인증번호 전송 API

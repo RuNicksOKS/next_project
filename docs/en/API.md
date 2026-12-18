@@ -9,7 +9,8 @@
 - `POST /api/test/signup/` - Sign up (`email`, `password`, `confirmPassword`, `username` (name), `nickname`, `gender`, `birthDate`, `country`, `phone`, `verification_code` / 201 on success, 400 on failure)
   - The verification code is checked only by this API. It is discarded as soon as sign-up succeeds, and also after 5 wrong attempts (`code`: `too_many_attempts`). Once discarded, a new code must be requested.
 - `POST /api/test/login/` - Log in (`email`, `password` / JSON only / 200 on success, 401 on mismatch, 400 on missing input, 415 if not JSON / 5 per minute per IP including successes, 429 when exceeded)
-- `GET /api/test/me/` - Your own information and CSRF token (`user`, `csrf_token` / 401 if not logged in)
+- `POST /api/test/guest_login/` - Guest login (JSON only / ends any existing login / 200 on success, 415 if not JSON / 10 per minute per IP, 429 when exceeded)
+- `GET /api/test/me/` - Login state and CSRF token (`is_guest`, `user` (`null` for guests), `csrf_token` / 401 if neither a member nor a guest)
 - `POST /api/test/logout/` - Log out (`X-CSRFToken` header required / 200 on success, 401 if not logged in, 403 if the CSRF check fails)
 - `POST /api/test/profile/image/` - Change your profile photo (multipart `image` / `X-CSRFToken` header required / JPG, PNG, WebP, up to 15MB / 200 on success, 400 on failure (`code`: `file_required`, `file_too_large`, `invalid_image`), 401 if not logged in, 403 if the CSRF check fails)
 - `DELETE /api/test/profile/image/` - Delete your profile photo (`X-CSRFToken` header required)
@@ -22,11 +23,11 @@
   - 60 per hour per member for edits and deletions combined, 429 when exceeded
   - `edited_at` in a post response is the last edit time, or `null` if never edited.
   - `images` in a post response has the form `[{id, url}]`; put an `id` in `remove_image_ids` to delete that photo.
-- `GET /api/test/feed/?page=1` - Board post list (login required / all members' public posts, your own posts and followers-only posts of members you follow, newest first, 12 per page, includes `has_next` / 401 if not logged in)
+- `GET /api/test/feed/?page=1` - Board post list (member or guest / members get all members' public posts, your own posts and followers-only posts of members you follow, guests get public posts only, newest first, 12 per page, includes `has_next` / 401 if neither)
 - `GET /api/test/users/<user_code>/profile/` - Member profile summary (no login needed / `user` (only id, user_code, nickname, profile_image_url), `post_count` (only posts visible to the viewer), `follower_count`, `following_count`, `is_me`, `is_following` / 404 for an unknown member)
 - `GET /api/test/users/<user_code>/posts/?page=1` - A member's posts (no login needed / newest first, 12 per page, includes `has_next` / 404 for an unknown member)
   - Visibility rule: public posts are visible to anyone; followers-only posts only to the author and members who follow the author.
-- `POST /api/test/chat/` - AI Chat (JSON `messages`: `[{role, content}]`, `role` is `user` or `assistant`, the last one is `user` / `X-CSRFToken` header required / up to 4000 characters per message, up to 100 messages / the conversation is not saved, and the server trims it to the latest 20 messages within 12,000 characters before sending it to the AI / 200 on success (`reply`: answer in Markdown), 400 on failure (`code`: `invalid_messages`, `message_too_long`), 401 if not logged in, 403 if the CSRF check fails, 409 while a previous request is being processed (`chat_in_progress`), 429 above 20 per minute per member, 503 if no AI server slot opens within the wait time (`ai_busy`), 502 if no answer is received from the AI server (`ai_unavailable`))
+- `POST /api/test/chat/` - AI Chat (member or guest / JSON `messages`: `[{role, content}]`, `role` is `user` or `assistant`, the last one is `user` / `X-CSRFToken` header required / up to 4000 characters per message, up to 100 messages / the conversation is not saved, and the server trims it to the latest 20 messages within 12,000 characters before sending it to the AI / 200 on success (`reply`: answer in Markdown), 400 on failure (`code`: `invalid_messages`, `message_too_long`), 401 if neither a member nor a guest, 403 if the CSRF check fails, 409 while a previous request is being processed (`chat_in_progress`), 429 above 20 per minute per member, or for guests above 5 per minute per session or 60 per hour for all guests combined, 503 if no AI server slot opens within the wait time (guests do not wait) (`ai_busy`), 502 if no answer is received from the AI server (`ai_unavailable`))
   - Only 1 request at a time is sent to the AI server overall (`AI_CHAT_MAX_CONCURRENT`); others wait up to 30 seconds (`AI_CHAT_QUEUE_WAIT_SECONDS`). Each member can have 1 request at a time. These limits are per server process, so with multiple processes each applies its own.
 - `POST /api/test/users/<user_code>/follow/` - Follow; `DELETE` unfollows (`X-CSRFToken` header required / repeated requests return 200 without error, response has `is_following`, `follower_count` / 400 for yourself (`cannot_follow_self`), 404 for an unknown member, 401 if not logged in, 429 above 60 per hour per member)
 - `POST /api/test/lookup_reset_accounts/` - Look up sign-up emails by phone number (`country`, `phone` / list of masked emails and `selection` values valid for 5 minutes, 10 per hour per IP)
@@ -39,9 +40,10 @@ Sign-up verification codes and reset links are actually sent over SMTP in every 
 Request counts are stored in the server process memory cache in development, and in the DB cache in deployment (`prod`). If a proxy is placed in front, change the `NUM_PROXIES` setting (see the [deployment document](DEPLOYMENT.md)).
 
 ## Staying logged in
-- Django sessions (stored in the DB) are used. The session cookie is HttpOnly and SameSite=Lax, and lasts 2 weeks from login. In `stg` and `prod` it is sent only over HTTPS.
+- Django sessions (stored in the DB) are used. The session cookie is HttpOnly and SameSite=Lax, and lasts 2 weeks from login. A guest session lasts one day. In `stg` and `prod` it is sent only over HTTPS.
 - Resetting a password logs out all existing sessions of that account.
 - APIs that require login specify `MemberSessionAuthentication` and `IsAuthenticated` (the CSRF check applies to non-GET requests). The origins allowed for CSRF are the same as `CORS_ALLOWED_ORIGINS`.
+- APIs that guests also use (`me`, `feed`, `chat`) specify `MemberOrGuestSessionAuthentication` and `IsMemberOrGuest`. A guest is not treated as an authenticated member, so the other APIs that require login return 401 to guests.
 - The frontend must set `credentials: "include"` on `fetch`. In development, use `http://localhost:3000`. With `127.0.0.1` it becomes a different site from the API (`localhost:8000`) and the login is not kept.
 
 ## User code

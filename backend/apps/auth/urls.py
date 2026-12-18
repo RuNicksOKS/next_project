@@ -10,6 +10,7 @@ from .register import views as register_views
 urlpatterns = [
     path('test/signup/', register_views.signup, name='test-signup'),
     path('test/login/', login_views.login, name='test-login'),
+    path('test/guest_login/', login_views.guest_login, name='test-guest-login'),
     path('test/me/', login_views.current_user, name='test-me'),
     path('test/logout/', login_views.logout, name='test-logout'),
     path('test/profile/image/', profile_views.profile_image, name='test-profile-image'),

@@ -58,4 +58,4 @@ gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unaut
 
 ## 4. 배포 후 확인
 - 로그인, 사진 업로드, 메일 발송, 관리자 화면(`<백엔드 주소>/admin/`), AI 채팅
-- **접속 IP 판단(`NUM_PROXIES`)**: 기본값 `0`에서는 여러 사용자가 같은 IP로 보여 로그인 횟수 제한(분당 5회)을 함께 씁니다. 실제 `X-Forwarded-For` 값을 확인해 조정해야 하며, 백엔드 주소로 직접 접속해 IP를 속일 수 없는지도 확인해야 합니다.
+- **접속 IP 판단(`NUM_PROXIES`)**: 기본값 `0`에서는 여러 사용자가 같은 IP로 보여 로그인(분당 5회)과 게스트 로그인(분당 10회) 횟수 제한을 함께 씁니다. 실제 `X-Forwarded-For` 값을 확인해 조정해야 하며, 백엔드 주소로 직접 접속해 IP를 속일 수 없는지도 확인해야 합니다.

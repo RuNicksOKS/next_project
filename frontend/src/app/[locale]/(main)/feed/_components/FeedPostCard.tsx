@@ -6,8 +6,8 @@ import styles from "../_styles/feed.module.scss";
 
 type FeedPostCardProps = {
   post: Post;
-  // 로그인한 회원의 유저코드 (본인 글이면 본인 프로필로 연결하기 위해 사용)
-  myUserCode: string;
+  // 로그인한 회원의 유저코드 (본인 글이면 본인 프로필로 연결하기 위해 사용, 게스트는 null)
+  myUserCode: string | null;
 };
 
 /**
@@ -17,7 +17,7 @@ type FeedPostCardProps = {
  * 수정한 글이면 날짜 아래에 "수정됨"을 함께 표시한다. 그 아래에 사진(여러 장이면 ImageCarousel로 드래그해 넘겨 봄)과 글을 줄바꿈을 유지해 표시한다. 작성 시각은 현재 언어의 날짜 형식을 따른다.
  *
  * @param props.post 표시할 게시글
- * @param props.myUserCode 로그인한 회원의 유저코드
+ * @param props.myUserCode 로그인한 회원의 유저코드 (게스트는 null)
  */
 export default function FeedPostCard({ post, myUserCode }: FeedPostCardProps) {
   const t = useTranslations("feed");

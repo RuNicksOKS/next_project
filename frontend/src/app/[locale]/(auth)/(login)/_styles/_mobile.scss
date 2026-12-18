@@ -11,3 +11,30 @@
   font-size: 14px;
   text-align: center;
 }
+
+// 게스트 로그인 버튼: 로그인 버튼보다 눈에 덜 띄는 테두리형
+.guest {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 v.$space-md;
+  border: 1px solid v.$color-auth-primary;
+  border-radius: 999px;
+  background: transparent;
+  color: v.$color-auth-primary;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: v.$color-auth-visual;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-auth-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

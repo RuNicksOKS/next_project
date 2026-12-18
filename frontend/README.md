@@ -11,6 +11,7 @@
 │   │   │   │   │   ├── 📁 (login)/            # 로그인
 │   │   │   │   │   │   ├── 📁 _components/LoginForm.tsx
 │   │   │   │   │   │   ├── 📁 _services/
+│   │   │   │   │   │   │   ├── 📄 guestLogin.ts  # 게스트 로그인 API 호출
 │   │   │   │   │   │   │   └── 📄 login.ts  # 로그인 API 호출
 │   │   │   │   │   │   ├── 📁 _styles/        # login.module.scss, _mobile, _tablet, _pc
 │   │   │   │   │   │   └── 📄 page.tsx
@@ -46,7 +47,7 @@
 │   │   │   │   │   │   └── 📄 useUserPosts.ts       # 회원 게시글 페이지 단위 불러오기 (프로필, 내 게시글 관리 공용)
 │   │   │   │   │   ├── 📁 chat/               # AI 채팅 (단일 대화, 응답 한 번에 표시)
 │   │   │   │   │   │   ├── 📁 _components/
-│   │   │   │   │   │   │   ├── 📄 ChatView.tsx        # 로그인 확인, 대화 상태 관리(새로고침하면 초기화), 메시지 전송과 응답 처리
+│   │   │   │   │   │   │   ├── 📄 ChatView.tsx        # 로그인(게스트 포함) 확인, 대화 상태 관리(새로고침하면 초기화), 메시지 전송과 응답 처리
 │   │   │   │   │   │   │   ├── 📄 ChatMessageList.tsx # 대화 목록, 응답 대기/오류 표시, 자동 스크롤
 │   │   │   │   │   │   │   ├── 📄 ChatMessage.tsx     # 말풍선 한 개 (AI 응답은 마크다운 렌더링)
 │   │   │   │   │   │   │   └── 📄 ChatInput.tsx       # 입력창(Enter 전송, Shift+Enter 줄바꿈)과 전송 버튼
@@ -54,9 +55,9 @@
 │   │   │   │   │   │   │   └── 📄 chat.ts   # 메시지 타입, AI 응답 요청 API 호출
 │   │   │   │   │   │   ├── 📁 _styles/      # chat.module.scss, _mobile, _tablet, _pc
 │   │   │   │   │   │   └── 📄 page.tsx
-│   │   │   │   │   ├── 📁 feed/               # 게시판 (로그인 필요)
+│   │   │   │   │   ├── 📁 feed/               # 게시판 (회원, 게스트)
 │   │   │   │   │   │   ├── 📁 _components/
-│   │   │   │   │   │   │   ├── 📄 FeedList.tsx      # 로그인 확인 후 게시판 표시
+│   │   │   │   │   │   │   ├── 📄 FeedList.tsx      # 로그인(게스트 포함) 확인 후 게시판 표시
 │   │   │   │   │   │   │   ├── 📄 FeedTimeline.tsx  # 상단(+ 메뉴, 로고), 게시글 카드 목록, 더 보기
 │   │   │   │   │   │   │   ├── 📄 PostComposeDialog.tsx         # 게시글 작성/수정창(글, 사진, 공개 범위)
 │   │   │   │   │   │   │   ├── 📄 PostComposeDialog.module.scss # 작성/수정창 스타일
@@ -108,8 +109,10 @@
 │   │   ├── 📁 styles/             # 전역 스타일, 공용 SCSS (변수, 믹스인, 화면 크기 기준, 인증 폼)
 │   │   ├── 📁 api/                # 여러 화면이 함께 쓰는 백엔드 API 호출
 │   │   │   ├── 📄 posts.ts        # 게시글 타입, 회원별 게시글 목록 API 호출 (프로필, 게시판 공용)
-│   │   │   ├── 📄 serverSession.ts # 로그인이 필요한 페이지의 서버 세션 확인
+│   │   │   ├── 📄 serverSession.ts # 회원 전용 페이지와 회원·게스트 페이지의 서버 세션 확인
 │   │   │   └── 📄 session.ts      # 로그인 상태 확인, 로그아웃 API 호출
+│   │   ├── 📁 hooks/              # 여러 화면이 함께 쓰는 커스텀 훅
+│   │   │   └── 📄 useIsGuest.ts   # 게스트 여부 확인 (공통 메뉴, 팔로우 버튼 공용)
 │   │   ├── 📁 validation/         # 여러 화면이 함께 쓰는 입력값 검사 규칙
 │   │   │   └── 📄 nickname.ts     # 닉네임 규칙 (회원가입, 프로필 편집 공용)
 │   │   └── 📄 proxy.ts            # 언어 라우팅 미들웨어

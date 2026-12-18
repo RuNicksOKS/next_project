@@ -1,5 +1,6 @@
 {
   "submit": "ログイン",
+  "guest": "ゲストとしてログイン",
   "register": "新規登録",
   "forgotPassword": "パスワードをお忘れの方",
   "errors": {

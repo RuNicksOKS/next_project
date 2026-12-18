@@ -58,4 +58,4 @@ gcloud run deploy frontend --image $REPO/frontend --region $REGION --allow-unaut
 
 ## 4. Checks after deployment
 - Login, photo upload, mail sending, admin site (`<backend address>/admin/`), AI Chat
-- **Client IP detection (`NUM_PROXIES`)**: with the default `0`, different users appear to share one IP and therefore share the login limit (5 per minute). Check the actual `X-Forwarded-For` value and adjust it, and also make sure the IP cannot be spoofed by connecting to the backend address directly.
+- **Client IP detection (`NUM_PROXIES`)**: with the default `0`, different users appear to share one IP and therefore share the login (5 per minute) and guest login (10 per minute) limits. Check the actual `X-Forwarded-For` value and adjust it, and also make sure the IP cannot be spoofed by connecting to the backend address directly.

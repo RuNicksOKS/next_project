@@ -1,4 +1,5 @@
 # AI 채팅 API
+from django.conf import settings
 from rest_framework import status
 from rest_framework.decorators import (
     api_view,
@@ -6,15 +7,18 @@ from rest_framework.decorators import (
     permission_classes,
     throttle_classes,
 )
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from apps.auth.session import MemberSessionAuthentication
+from apps.auth.session import (
+    Guest,
+    IsMemberOrGuest,
+    MemberOrGuestSessionAuthentication,
+)
 
 from ..concurrency import MemberBusyError, ServerBusyError, reserve_ai_turn
 from ..llm import AiServerError, request_reply
 from .serializers import MAX_MESSAGE_LENGTH, validate_chat_messages
-from .throttles import ChatThrottle
+from .throttles import ChatThrottle, GuestChatThrottle
 
 ERROR_MESSAGES = {
     'invalid_messages': '대화 내용이 올바르지 않습니다.',
@@ -45,15 +49,15 @@ def _error_response(code, http_status):
 
 
 @api_view(['POST'])
-@authentication_classes([MemberSessionAuthentication])
-@permission_classes([IsAuthenticated])
-@throttle_classes([ChatThrottle])
+@authentication_classes([MemberOrGuestSessionAuthentication])
+@permission_classes([IsMemberOrGuest])
+@throttle_classes([ChatThrottle, GuestChatThrottle])
 def chat(request):
-    """기능적 설명: 로그인한 회원이 현재 대화 내용을 보내 AI의 답변을 한 번에 받는 API.
+    """기능적 설명: 회원 또는 게스트가 현재 대화 내용을 보내 AI의 답변을 한 번에 받는 API.
 
-    코드적 해석: 세션 인증과 CSRF 검사를 통과한 회원만 사용할 수 있다. 대화 내용은 서버에 저장하지 않고 요청에 담긴 것만 사용한다.
-    대화 내용을 검사한 뒤 AI 서버 사용 차례를 확보하고 답변을 요청한다. 같은 회원의 이전 요청이 처리 중이면 409,
-    대기 시간 안에 차례가 나지 않으면 503, AI 서버에서 답변을 받지 못하면 502를 반환한다.
+    코드적 해석: 세션 인증과 CSRF 검사를 통과한 회원과 게스트만 사용할 수 있다. 대화 내용은 서버에 저장하지 않고 요청에 담긴 것만 사용한다.
+    대화 내용을 검사한 뒤 AI 서버 사용 차례를 확보하고 답변을 요청한다. 게스트는 회원의 순서를 밀지 않도록
+    자리가 없으면 기다리지 않는다. 같은 요청자의 이전 요청이 처리 중이면 409, 대기 시간 안에 차례가 나지 않으면 503, AI 서버에서 답변을 받지 못하면 502를 반환한다.
 
     Args:
         request: JSON 형식의 messages([{role, content}], 마지막은 user)를 담은 POST 요청.
@@ -65,8 +69,13 @@ def chat(request):
     if error_code:
         return _error_response(error_code, status.HTTP_400_BAD_REQUEST)
 
+    if isinstance(request.user, Guest):
+        wait_seconds = 0
+    else:
+        wait_seconds = settings.AI_CHAT_QUEUE_WAIT_SECONDS
+
     try:
-        with reserve_ai_turn(request.user.pk):
+        with reserve_ai_turn(request.user.pk, wait_seconds):
             reply = request_reply(messages)
     except MemberBusyError:
         return _error_response('chat_in_progress', status.HTTP_409_CONFLICT)

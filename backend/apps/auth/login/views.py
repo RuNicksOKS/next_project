@@ -1,4 +1,4 @@
-# 로그인 API, 로그인 상태 확인 API, 로그아웃 API
+# 로그인 API, 게스트 로그인 API, 로그인 상태 확인 API, 로그아웃 API
 from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from rest_framework import status
@@ -15,8 +15,15 @@ from rest_framework.response import Response
 
 from ..models import User
 from ..payloads import user_data
-from ..session import MemberSessionAuthentication, start_member_session
-from .throttles import LoginThrottle
+from ..session import (
+    Guest,
+    IsMemberOrGuest,
+    MemberOrGuestSessionAuthentication,
+    MemberSessionAuthentication,
+    start_guest_session,
+    start_member_session,
+)
+from .throttles import GuestLoginThrottle, LoginThrottle
 
 
 @api_view(['POST'])
@@ -71,25 +78,57 @@ def login(request):
     }, status=status.HTTP_200_OK)
 
 
+@api_view(['POST'])
+@authentication_classes([])
+@throttle_classes([GuestLoginThrottle])
+def guest_login(request):
+    """기능적 설명: 계정 없이 게스트로 들어오는 API.
+
+    코드적 해석: JSON 요청인지 확인하고 아니면 415를 반환한다. 다른 사이트의 JSON 요청은 CORS 사전 검사에서
+    막히므로, 외부 폼 전송으로 방문자의 로그인을 게스트로 바꿀 수 없다. 확인되면 게스트 세션을 시작한다.
+    IP별 요청 횟수 제한이 적용된다.
+
+    Args:
+        request: JSON 형식의 POST 요청.
+
+    Returns:
+        성공 시 200, JSON 요청이 아니면 415 응답.
+    """
+    # 본문이 없는 요청은 parser_classes가 거르지 못하므로 형식을 직접 확인
+    if request.content_type.split(';')[0].strip() != 'application/json':
+        return Response({
+            'success': False,
+            'error': 'JSON 요청만 받습니다.'
+        }, status=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
+
+    start_guest_session(request._request)
+
+    return Response({'success': True}, status=status.HTTP_200_OK)
+
+
 @never_cache
 @api_view(['GET'])
-@authentication_classes([MemberSessionAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([MemberOrGuestSessionAuthentication])
+@permission_classes([IsMemberOrGuest])
 def current_user(request):
     """기능적 설명: 화면이 로그인 상태를 확인하고, 로그아웃 등에 필요한 CSRF 토큰을 받는 API.
 
-    코드적 해석: 세션 인증을 통과한 회원의 정보와 CSRF 토큰을 반환한다. 로그인 상태가 바뀌어도
-    오래된 응답이 쓰이지 않도록 응답 캐시를 금지하며, 비로그인은 401로 응답한다.
+    코드적 해석: 세션 인증을 통과한 회원의 정보와 CSRF 토큰을 반환한다. 게스트는 회원 정보 없이(user가 null)
+    is_guest를 참으로 반환한다. 로그인 상태가 바뀌어도 오래된 응답이 쓰이지 않도록 응답 캐시를 금지하며,
+    회원도 게스트도 아니면 401로 응답한다.
 
     Args:
         request: 세션 쿠키를 가진 요청.
 
     Returns:
-        회원 정보와 csrf_token을 담은 200 응답.
+        is_guest, user, csrf_token을 담은 200 응답.
     """
+    is_guest = isinstance(request.user, Guest)
+
     return Response({
         'success': True,
-        'user': user_data(request.user, request),
+        'is_guest': is_guest,
+        'user': None if is_guest else user_data(request.user, request),
         'csrf_token': get_token(request._request)
     }, status=status.HTTP_200_OK)
 

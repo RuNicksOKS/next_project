@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import Logo from "@/components/ui/Logo/Logo";
+import { useIsGuest } from "@/hooks/useIsGuest";
 import styles from "./styles/MainNav.module.scss";
 
 // href가 없는 메뉴는 페이지를 만들기 전이라 비활성으로 표시
@@ -44,14 +45,24 @@ const NAV_ITEMS = [
   },
 ] as const;
 
+// 게스트에게 프로필 메뉴 대신 보여주는 로그인 메뉴
+const LOGIN_ITEM = {
+  key: "login",
+  href: "/",
+  icon: <path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4" />,
+} as const;
+
 /**
- * 기능적 설명: 로그인 후 화면에서 공통으로 사용하는 메뉴.
+ * 기능적 설명: 로그인(게스트 포함) 후 화면에서 공통으로 사용하는 메뉴.
  * 코드적 해석: 메뉴 목록을 순서대로 그리면서 현재 경로와 일치하는 항목을 강조하고 현재 페이지로 표시한다.
+ * 게스트에게는 프로필 대신 로그인 메뉴를 보여준다.
  * 경로가 없는 항목은 누를 수 없는 비활성 버튼으로 그린다. 화면 너비에 따라 CSS가 하단 탭(모바일), 아이콘 메뉴(태블릿), 사이드바(PC)로 바꿔 보여준다.
  */
 export default function MainNav() {
   const t = useTranslations("common.nav");
   const pathname = usePathname();
+  const isGuest = useIsGuest();
+  const items = NAV_ITEMS.map((item) => (isGuest && item.key === "profile" ? LOGIN_ITEM : item));
 
   return (
     <nav className={styles.nav} aria-label={t("label")}>
@@ -59,7 +70,7 @@ export default function MainNav() {
         <Logo />
       </div>
       <ul className={styles.navList}>
-        {NAV_ITEMS.map((item) => {
+        {items.map((item) => {
           const isActive = item.href === pathname;
           // 링크와 비활성 버튼이 같은 모양(아이콘 + 이름)을 쓰도록 내용을 한 번만 만들어 공유
           const content = (

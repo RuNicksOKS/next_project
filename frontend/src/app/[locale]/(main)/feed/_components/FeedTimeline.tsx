@@ -11,17 +11,19 @@ import FeedPostCard from "./FeedPostCard";
 import styles from "../_styles/feed.module.scss";
 
 type FeedTimelineProps = {
-  myUserCode: string;
+  // 게스트는 null
+  myUserCode: string | null;
 };
 
 /**
  * 기능적 설명: 게시판 상단 영역(+ 메뉴 버튼, 가운데 로고)과 게시글 목록. 게시글 카드를 최신순으로 나열한다.
  * 코드적 해석: 상단 왼쪽의 + 버튼을 누르면 "새 글 작성"과 "내 게시글 관리" 메뉴가 열린다(바깥을 누르거나 Esc로 닫음).
+ * 게스트에게는 + 버튼을 보여주지 않는다.
  * 새 글 작성은 작성 창을, 내 게시글 관리는 수정, 삭제 창을 연다. 작성, 수정, 삭제에 성공하면 게시판을 첫 페이지부터 다시 불러온다.
  * 게시글을 불러와 카드로 표시한다. 불러오는 중이 아닌데 게시글이 없으면 빈 상태 안내를,
  * 다음 페이지가 있으면 더 보기 버튼을, 실패했으면 다시 시도 버튼을 표시한다. 서버가 로그인 상태가 아니라고 응답하면 로그인 화면으로 이동한다.
  *
- * @param props.myUserCode 로그인한 회원의 유저코드
+ * @param props.myUserCode 로그인한 회원의 유저코드 (게스트는 null)
  */
 export default function FeedTimeline({ myUserCode }: FeedTimelineProps) {
   const t = useTranslations("feed");
@@ -82,46 +84,48 @@ export default function FeedTimeline({ myUserCode }: FeedTimelineProps) {
   return (
     <>
       <header className={styles.header}>
-        <div ref={menuAreaRef} className={styles.menuArea}>
-          <button
-            ref={addButtonRef}
-            type="button"
-            className={styles.addPost}
-            onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
-            aria-label={t("add")}
-            aria-haspopup="menu"
-            aria-expanded={isMenuOpen}
-            title={t("add")}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-          {isMenuOpen && (
-            <div className={styles.menu} role="menu">
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  setIsComposing(true);
-                }}
-              >
-                {t("menu.create")}
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  setIsManaging(true);
-                }}
-              >
-                {t("menu.manage")}
-              </button>
-            </div>
-          )}
-        </div>
+        {myUserCode && (
+          <div ref={menuAreaRef} className={styles.menuArea}>
+            <button
+              ref={addButtonRef}
+              type="button"
+              className={styles.addPost}
+              onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+              aria-label={t("add")}
+              aria-haspopup="menu"
+              aria-expanded={isMenuOpen}
+              title={t("add")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            {isMenuOpen && (
+              <div className={styles.menu} role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setIsComposing(true);
+                  }}
+                >
+                  {t("menu.create")}
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setIsManaging(true);
+                  }}
+                >
+                  {t("menu.manage")}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
         <div className={styles.logo}>
           <Logo />
         </div>
@@ -145,7 +149,7 @@ export default function FeedTimeline({ myUserCode }: FeedTimelineProps) {
         )}
       </div>
       {isComposing && <PostComposeDialog onClose={() => setIsComposing(false)} onSaved={reload} />}
-      {isManaging && <ManagePostsDialog myUserCode={myUserCode} onClose={() => setIsManaging(false)} onChanged={reload} />}
+      {isManaging && myUserCode && <ManagePostsDialog myUserCode={myUserCode} onClose={() => setIsManaging(false)} onChanged={reload} />}
     </>
   );
 }

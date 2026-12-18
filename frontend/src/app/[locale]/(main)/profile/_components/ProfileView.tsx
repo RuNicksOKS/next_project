@@ -10,7 +10,7 @@ import styles from "../_styles/profile.module.scss";
 
 /**
  * 기능적 설명: 로그인한 회원만 볼 수 있는 개인계정 화면.
- * 코드적 해석: 화면이 표시되면 로그인 상태를 조회한다. 비로그인이면 로그인 화면으로 이동하고, 조회에 실패하면 재시도 안내를 보여준다.
+ * 코드적 해석: 화면이 표시되면 로그인 상태를 조회한다. 비로그인이거나 게스트면 로그인 화면으로 이동하고, 조회에 실패하면 재시도 안내를 보여준다.
  * 회원 정보는 백엔드가 세션을 확인한 경우에만 내려오므로, 확인 전에는 로딩 문구만 표시하고 성공하면 로그아웃 버튼, 프로필과 게시물 영역(OwnProfileContent)을 보여준다.
  */
 export default function ProfileView() {
@@ -28,13 +28,13 @@ export default function ProfileView() {
 
     /**
      * 기능적 설명: 로그인 상태를 조회해 상태에 맞게 화면을 처리한다.
-     * 코드적 해석: 세션을 조회한 뒤 결과에 따라 비로그인이면 로그인 화면으로 이동, 오류면 오류 표시, 그 외에는 회원 정보를 저장한다.
+     * 코드적 해석: 세션을 조회한 뒤 결과에 따라 비로그인이거나 게스트면 로그인 화면으로 이동, 오류면 오류 표시, 그 외에는 회원 정보를 저장한다.
      */
     async function loadSession() {
       const session = await fetchSession();
       if (!isActive) return;
 
-      if (session.status === "anonymous") {
+      if (session.status === "anonymous" || session.status === "guest") {
         router.replace("/");
       } else if (session.status === "error") {
         setHasError(true);

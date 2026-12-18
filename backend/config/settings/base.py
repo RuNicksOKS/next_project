@@ -129,12 +129,16 @@ REST_FRAMEWORK = {
         'password_reset_request': '5/hour',
         'verification_email': '5/hour',
         'login': '5/min',
+        'guest_login': '10/min',
         'profile_image': '20/hour',
         'profile_nickname': '20/hour',
         'post_create': '30/hour',
         'post_modify': '60/hour',
         'follow': '60/hour',
         'chat': '20/min',
+        # 게스트의 AI 채팅: 게스트 세션별 제한과 모든 게스트를 합친 제한
+        'guest_chat': '5/min',
+        'guest_chat_total': '60/hour',
     },
     # 클라이언트가 X-Forwarded-For를 바꿔 제한을 피하지 못하도록 접속 IP만 사용
     # nginx 같은 프록시를 앞에 두면 프록시 개수에 맞게 변경해야 함
@@ -155,6 +159,8 @@ CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 # 로그인 세션: 브라우저를 닫아도 로그인 시점부터 2주 동안 유지
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+# 게스트 세션은 게스트로 들어온 시점부터 하루 동안 유지
+GUEST_SESSION_AGE = 60 * 60 * 24
 # 화면 스크립트에서 세션 쿠키를 읽지 못하게 하고, 다른 사이트에서 보낸 요청에는 쿠키를 싣지 않음
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'

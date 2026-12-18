@@ -16,6 +16,7 @@ https://frontend-399662011617.asia-northeast1.run.app
 
 ## Features
 - **Accounts**: sign-up with an email verification code, log in and log out, password recovery (by email, or by looking up the account with a phone number)
+- **Guest**: view public posts and use AI Chat without an account
 - **Profile**: edit your profile photo and nickname, view other members' profiles
 - **Board**: create, edit and delete posts with text and photos (up to 10), choose the audience (everyone / followers)
 - **Follow**: follow and unfollow, see followers-only posts

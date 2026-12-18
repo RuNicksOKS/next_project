@@ -15,16 +15,17 @@
 
 ## Navigation
 - A successful login takes you to your profile screen, `/{locale}/profile`.
-- Opening your profile screen while logged out redirects to the login screen, and opening the login screen while logged in redirects to your profile screen.
+- "Continue as guest" on the login screen takes you to the board `/{locale}/feed` without an account. Guests can only view public posts, view other members' profiles and use AI Chat, and the menu shows "Log in" instead of "Profile". The guest state lasts one day.
+- Opening your profile screen while logged out or as a guest redirects to the login screen, and opening the login screen while logged in redirects to your profile screen.
 - Another member's profile is at `/{locale}/profile/{user code}` (nicknames can be duplicated, so the user code is used). A member number or a badly formed code gives 404. It can be viewed without logging in, and your own code redirects to `/{locale}/profile`.
 
 ## Board
-- The board (`/{locale}/feed`) shows all members' public posts, your own posts and followers-only posts of members you follow, newest first, as cards. It loads 12 at a time, and "Load more" loads the next ones.
+- The board (`/{locale}/feed`) shows all members' public posts, your own posts and followers-only posts of members you follow, newest first, as cards. Guests see public posts only. It loads 12 at a time, and "Load more" loads the next ones.
 - Clicking a card's author opens that member's profile, or your own profile for your post. With several photos, drag sideways (touch swipe or mouse drag) to browse them; dots matching the number of photos show the position instead of a scrollbar. The same photo slider (`ImageCarousel`) is used in the board's post view and the profile post detail.
-- The `+` button at the top left opens the "New post" and "Manage my posts" menu (close it by clicking outside or pressing Esc). After a post is created, or edited or deleted in the management window, the board is reloaded from the start.
+- The `+` button at the top left opens the "New post" and "Manage my posts" menu (close it by clicking outside or pressing Esc). Guests do not have the `+` button. After a post is created, or edited or deleted in the management window, the board is reloaded from the start.
 - The "Manage my posts" window shows all your posts regardless of audience, and clicking a post's thumbnail or summary opens a window showing it as it appears on the board. Each post can be edited ("Edit") or deleted ("Delete", with confirmation). In the edit window you can change the text and audience, remove existing photos or add new ones (up to 10 in total; photo order cannot be changed).
 - The top of the board has no title text and shows the logo in the center. The logo on the authentication screens, the main menu (PC) and the board header uses the common component `components/ui/Logo`, and changes when you replace `frontend/public/images/logo.svg`.
-- Opening it while logged out redirects to the login screen.
+- Opening it while logged out (guests excluded) redirects to the login screen.
 
 ## Posts and follows
 - Upload text and photos (up to 10) with the `+` button on the board (no creating, editing or deleting on the profile screen). Text only, photos only or both are possible, and you choose the audience ("Everyone" / "Followers only").
@@ -36,7 +37,7 @@
 - A successful edit records the edit time (`edited_at`), even if the same values are saved, and edited posts show "Edited" under the date and time in the profile detail window, board cards and the post management window. Edit history (previous content) is not kept.
 - The common menu on logged-in screens (`components/layout/MainNav`) is, in order, Board (`/{locale}/feed`), Shorts, AI Chat and Profile. It is shown at the bottom on mobile and on the left on tablet and PC.
 - The Shorts menu is disabled because its page has not been built yet.
-- AI Chat (`/{locale}/chat`) is a single conversation window for logged-in members. Enter sends and Shift+Enter adds a new line. AI replies are shown all at once and rendered as Markdown (lists, code blocks and so on). Logged-out users are redirected to the login screen.
+- AI Chat (`/{locale}/chat`) is a single conversation window for members and guests. Enter sends and Shift+Enter adds a new line. AI replies are shown all at once and rendered as Markdown (lists, code blocks and so on). Visitors who are neither are redirected to the login screen.
   - The conversation exists only on screen and is not saved on the server. It resets when you leave or refresh the page, and the whole current conversation is sent with each message (the server trims it to the latest 20 messages within 12,000 characters before sending it to the AI). A memory feature is planned.
   - Connection: frontend → Django (`POST /api/test/chat/`) → Tailscale → `mlx_lm.server` on the Mac mini (Qwen3-8B 4bit). The browser never connects to the AI server directly.
   - Error messages on screen: too many requests (429), previous reply still being written (409), too many users (503), other failures (502, connection errors and so on)

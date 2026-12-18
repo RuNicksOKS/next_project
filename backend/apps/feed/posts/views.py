@@ -18,7 +18,11 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from apps.auth.models import User
-from apps.auth.session import MemberSessionAuthentication
+from apps.auth.session import (
+    IsMemberOrGuest,
+    MemberOrGuestSessionAuthentication,
+    MemberSessionAuthentication,
+)
 
 from ..models import Post, PostImage
 from ..payloads import post_data
@@ -320,20 +324,20 @@ def _page_response(request, posts):
 
 
 @api_view(['GET'])
-@authentication_classes([MemberSessionAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([MemberOrGuestSessionAuthentication])
+@permission_classes([IsMemberOrGuest])
 def feed(request):
     """기능적 설명: 게시판에 표시할 게시글 목록을 조회하는 API.
 
-    코드적 해석: 세션 인증을 통과한 회원만 호출할 수 있다. 모든 회원의 전체 공개 글, 본인이 쓴 글,
-    본인이 팔로우하는 회원의 팔로워 공개 글을 최신순으로 12개씩 나눠 반환한다.
+    코드적 해석: 회원과 게스트만 호출할 수 있다. 회원에게는 모든 회원의 전체 공개 글, 본인이 쓴 글,
+    본인이 팔로우하는 회원의 팔로워 공개 글을, 게스트에게는 전체 공개 글만 최신순으로 12개씩 나눠 반환한다.
     공개 규칙은 다른 목록 API와 같은 visible_to()를 사용한다.
 
     Args:
         request: page 쿼리 값을 담을 수 있는 GET 요청.
 
     Returns:
-        200과 게시글 목록, 비로그인이면 401 응답.
+        200과 게시글 목록, 회원도 게스트도 아니면 401 응답.
     """
     return _page_response(request, Post.objects.visible_to(request.user))
 

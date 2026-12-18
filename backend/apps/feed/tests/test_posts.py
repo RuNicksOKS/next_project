@@ -557,6 +557,19 @@ class FeedTests(FeedTestCase):
         """
         self.assertEqual(APIClient().get(FEED_URL).status_code, 401)
 
+    def test_guest_sees_only_public_posts(self):
+        """기능적 설명: 게스트의 게시판 구성 확인.
+
+        코드적 해석: 게스트로 조회하면 전체 공개 글만 나오는지 확인.
+        """
+        client = APIClient()
+        client.post('/api/test/guest_login/', {}, format='json')
+
+        response = client.get(FEED_URL)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([post['content'] for post in response.data['posts']], ['낯선이 전체', '작성자 전체'])
+
     def test_pagination_boundary(self):
         """기능적 설명: 페이지 경계 확인.
 
