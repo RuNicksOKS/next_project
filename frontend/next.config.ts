@@ -12,8 +12,9 @@ const backendProxyConfig: NextConfig = backendUrl
   ? {
       // Django API 주소 끝의 /가 지워지지 않도록 함
       skipTrailingSlashRedirect: true,
-      // 긴 AI 답변이 끊기지 않도록 전달 대기 시간을 Django의 대기 시간보다 길게 둠 (기본 30초)
-      experimental: { proxyTimeout: 180_000 },
+      // Django에서 아무것도 오지 않을 때 기다리는 시간 (기본 30초). 스트리밍 응답은 내용이 올 때마다 다시 셈.
+      // Django의 AI 대기 시간(60초)이 지난 뒤 오류를 전달할 수 있도록 5초 여유를 둠
+      experimental: { proxyTimeout: 65_000 },
       async rewrites() {
         return [{ source: "/api/:path*/", destination: `${backendUrl}/api/:path*/` }];
       },

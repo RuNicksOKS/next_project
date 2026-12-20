@@ -160,7 +160,7 @@ DjangoがTailscale経由でMac miniの`mlx_lm.server`に接続します。Mac mi
    docker-compose exec backend-dev python -c "import urllib.request as r; print(r.urlopen('http://<Mac miniのTailscale IP>:8080/v1/models', timeout=10).status)"
    ```
 
-`AI_CHAT_BASE_URL`が空の場合、AIチャットは返信を受け取れません。応答の待ち時間は`AI_CHAT_TIMEOUT`（デフォルト120秒）、返信の長さは`AI_CHAT_MAX_TOKENS`（デフォルト1024）で調整します。
+`AI_CHAT_BASE_URL`が空の場合、AIチャットは返信を受け取れません。返信はストリーミングで表示します。AIサーバーから何も届かないときの待ち時間は`AI_CHAT_TIMEOUT`（デフォルト60秒）、返信全体の最大時間は`AI_CHAT_MAX_SECONDS`（デフォルト240秒）、返信の長さは`AI_CHAT_MAX_TOKENS`（デフォルト1024）で調整します。
 
 ## 実行方法
 ```bash

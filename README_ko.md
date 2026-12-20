@@ -160,7 +160,7 @@ Django가 Tailscale로 Mac mini의 `mlx_lm.server`에 접속합니다. Mac mini�
    docker-compose exec backend-dev python -c "import urllib.request as r; print(r.urlopen('http://<Mac mini Tailscale IP>:8080/v1/models', timeout=10).status)"
    ```
 
-`AI_CHAT_BASE_URL`이 비어 있으면 AI 채팅은 답변을 받지 못합니다. 응답 대기 시간은 `AI_CHAT_TIMEOUT`(기본 120초), 답변 길이는 `AI_CHAT_MAX_TOKENS`(기본 1024)로 조정합니다.
+`AI_CHAT_BASE_URL`이 비어 있으면 AI 채팅은 답변을 받지 못합니다. 답변은 스트리밍으로 표시합니다. AI 서버에서 아무것도 오지 않을 때 기다리는 시간은 `AI_CHAT_TIMEOUT`(기본 60초), 답변 전체의 최대 시간은 `AI_CHAT_MAX_SECONDS`(기본 240초), 답변 길이는 `AI_CHAT_MAX_TOKENS`(기본 1024)로 조정합니다.
 
 ## 실행 방법
 ```bash

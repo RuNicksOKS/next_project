@@ -60,7 +60,8 @@ def reserve_ai_turn(member_id, wait_seconds):
     """
     lock_key = member_lock_key(member_id)
     lock_seconds = (
-        settings.AI_CHAT_TIMEOUT + settings.AI_CHAT_QUEUE_WAIT_SECONDS + MEMBER_LOCK_MARGIN_SECONDS
+        settings.AI_CHAT_MAX_SECONDS + settings.AI_CHAT_TIMEOUT
+        + settings.AI_CHAT_QUEUE_WAIT_SECONDS + MEMBER_LOCK_MARGIN_SECONDS
     )
     # add는 키가 없을 때만 저장하므로, 동시에 두 요청이 와도 하나만 통과
     if not cache.add(lock_key, True, timeout=lock_seconds):

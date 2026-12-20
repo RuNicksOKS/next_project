@@ -24,5 +24,5 @@ else
 fi
 
 # AI 채팅의 동시 처리 제한이 프로세스 단위이므로 워커는 1개로 두고 스레드로 처리
-# 제한 시간은 AI 응답 대기(기본 120초)와 대기 순번(30초)보다 길게 둠
-exec gunicorn config.wsgi --bind "0.0.0.0:${PORT:-8080}" --workers 1 --threads 8 --timeout 200
+# 제한 시간은 AI 답변 전체 시간(기본 240초)과 대기 순번(30초)을 고려해 Cloud Run의 제한(300초)에 맞춤
+exec gunicorn config.wsgi --bind "0.0.0.0:${PORT:-8080}" --workers 1 --threads 8 --timeout 300

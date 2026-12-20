@@ -18,6 +18,9 @@ RUN npm run build && npm prune --omit=dev
 FROM node:26-slim
 WORKDIR /usr/workspace
 ENV NODE_ENV=production
+# 서버가 시작할 때 next.config.ts를 다시 읽으므로, 전달 대기 시간 설정이 적용되려면 실행 단계에도 필요함
+ARG BACKEND_URL
+ENV BACKEND_URL=$BACKEND_URL
 COPY --from=build /usr/workspace ./
 USER node
 # Cloud Run이 지정하는 PORT 환경 변수의 포트에서 실행
